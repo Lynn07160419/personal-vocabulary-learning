@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { getChatGPTUser } from '@/app/chatgpt-auth';
-import { initialState, type Snapshot, type StudyState, StudyError } from './learning';
+import { initialState, stateSchema, type Snapshot, type StudyState, StudyError } from './learning';
 export function database():D1Database{const db=(env as unknown as {DB?:D1Database}).DB;if(!db)throw new StudyError('学习记录暂时无法连接，请稍后重试',503);return db;}
 export async function authorize(){
  const u=await getChatGPTUser();if(!u)throw new StudyError('请先登录你的 ChatGPT 账号',401);
@@ -14,7 +14,7 @@ export async function authorize(){
 }
 export async function readSnapshot(id:string):Promise<Snapshot>{
  const row=await database().prepare('SELECT revision,payload FROM notebook WHERE user_id=?').bind(id).first<{revision:number,payload:string}>();
- return row?{revision:row.revision,state:JSON.parse(row.payload)}:{revision:0,state:initialState()};
+ return row?{revision:row.revision,state:stateSchema.parse(JSON.parse(row.payload))}:{revision:0,state:initialState()};
 }
 export async function saveSnapshot(id:string,expected:number,state:StudyState):Promise<boolean>{
  const payload=JSON.stringify(state);

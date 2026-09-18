@@ -10,20 +10,48 @@ const dateString=z.string().datetime();
 const cardSchema=z.object({due:dateString,stability:z.number().finite().nonnegative(),difficulty:z.number().finite().nonnegative(),elapsed_days:z.number().finite().nonnegative(),scheduled_days:z.number().finite().nonnegative(),reps:z.number().int().nonnegative(),lapses:z.number().int().nonnegative(),learning_steps:z.number().int().nonnegative(),state:z.number().int().min(0).max(3),last_review:dateString.optional()});
 export type SavedCard=z.infer<typeof cardSchema>;
 const progressSchema=z.object({card:cardSchema,failures:z.number().int().nonnegative(),paused:z.boolean(),version:z.number().int().nonnegative()});
-const reviewSchema=z.object({id:z.string(),wordId:z.string(),skill:z.enum(['meaning','spelling','listening']),at:dateString,grade:z.number().int().min(1).max(4),independent:z.boolean(),delayed:z.boolean(),answer:z.string().max(2000),hinted:z.boolean()});
+const reviewSchema=z.object({id:z.string(),wordId:z.string(),skill:z.enum(['meaning','spelling','listening']),at:dateString,grade:z.number().int().min(1).max(4),independent:z.boolean(),delayed:z.boolean(),answer:z.string().max(2000),hinted:z.boolean(),sessionId:z.string().uuid().optional()});
+const feelingSchema=z.enum(['easy','right','hard']);
+export type Feeling=z.infer<typeof feelingSchema>;
+export const feelingNames:Record<Feeling,string>={easy:'轻松',right:'刚好',hard:'吃力'};
+const feedbackSchema=z.object({sessionId:z.string().uuid(),at:dateString,feeling:feelingSchema,newTarget:z.number().int().min(0).max(10)});
 const settingsSchema=z.object({minutes:z.number().int().min(3).max(30),newLimit:z.number().int().min(0).max(10),listening:z.boolean(),cetDate:z.string().max(10),medicalDate:z.string().max(10)});
-export const stateSchema=z.object({schema:z.literal(1),words:z.array(wordSchema).max(3000),cards:z.record(progressSchema),introduced:z.record(dateString),reviews:z.array(reviewSchema).max(100000),settings:settingsSchema,operations:z.array(z.string()).max(2000)}).superRefine((s,ctx)=>{
+export const stateSchema=z.object({schema:z.literal(1),words:z.array(wordSchema).max(3000),cards:z.record(progressSchema),introduced:z.record(dateString),reviews:z.array(reviewSchema).max(100000),feedback:z.array(feedbackSchema).max(10000).default([]),settings:settingsSchema,operations:z.array(z.string()).max(2000)}).superRefine((s,ctx)=>{
  const ids=new Set(s.words.map(w=>w.id));if(ids.size!==s.words.length)ctx.addIssue({code:'custom',message:'词条 ID 重复'});
  for(const k of Object.keys(s.cards)){const [id,skill]=k.split('::');if(!ids.has(id)||!skills.includes(skill as Skill))ctx.addIssue({code:'custom',message:'复习状态引用无效词条'});}
  for(const r of s.reviews)if(!ids.has(r.wordId))ctx.addIssue({code:'custom',message:'答题记录引用无效词条'});
  for(const id of Object.keys(s.introduced))if(!ids.has(id))ctx.addIssue({code:'custom',message:'新词记录引用无效词条'});
  if(new Set(s.reviews.map(r=>r.id)).size!==s.reviews.length)ctx.addIssue({code:'custom',message:'答题记录 ID 重复'});
+ if(new Set(s.feedback.map(f=>f.sessionId)).size!==s.feedback.length)ctx.addIssue({code:'custom',message:'同一轮反馈重复'});
+ for(const f of s.feedback)if(!s.reviews.some(r=>r.sessionId===f.sessionId&&r.at<=f.at))ctx.addIssue({code:'custom',message:'反馈没有对应的练习记录'});
 });
 export type StudyState=z.infer<typeof stateSchema>;
 export type Snapshot={revision:number;state:StudyState};
-export const initialState=():StudyState=>({schema:1,words:structuredClone(seedWords),cards:{},introduced:{},reviews:[],settings:{minutes:10,newLimit:5,listening:false,cetDate:'',medicalDate:''},operations:[]});
+export const initialState=():StudyState=>({schema:1,words:structuredClone(seedWords),cards:{},introduced:{},reviews:[],feedback:[],settings:{minutes:10,newLimit:5,listening:false,cetDate:'',medicalDate:''},operations:[]});
 export const dayKey=(d:Date)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 export const cardKey=(id:string,skill:Skill)=>id+'::'+skill;
+// Conservative product rules, not a fitted memory model. FSRS still owns due dates.
+// Use seven completed Shanghai days so today's corrections cannot inflate evidence
+// or keep changing the workload mid-session. Feedback applies from the next round.
+export function adaptivePlan(s:StudyState,now=new Date(),deck:Deck|'all'='all'){
+ const midnight=new Date(dayKey(now)+'T00:00:00+08:00').getTime(),since=midnight-7*86400000;
+ const enabled=s.settings.listening?skills:skills.slice(0,2);
+ const seen=new Set<string>();
+ const evidence=s.reviews.filter(r=>r.delayed&&enabled.includes(r.skill)&&new Date(r.at).getTime()>=since&&new Date(r.at).getTime()<midnight).sort((a,b)=>a.at.localeCompare(b.at)).filter(r=>{const key=cardKey(r.wordId,r.skill)+'::'+dayKey(new Date(r.at));if(seen.has(key))return false;seen.add(key);return true;});
+ const correct=evidence.filter(r=>r.independent&&!r.hinted).length,rate=evidence.length>=5?correct/evidence.length:null;
+ const limit=s.settings.newLimit;
+ const memoryCap=rate===null||rate>=.8?limit:rate<.6?Math.floor(limit/2):Math.max(0,limit-1);
+ const recent=(s.feedback??[]).filter(f=>new Date(f.at).getTime()<=now.getTime()&&new Date(f.at).getTime()>now.getTime()-7*86400000).sort((a,b)=>b.at.localeCompare(a.at))[0];
+ const newTarget=Math.min(memoryCap,recent?.newTarget??limit);
+ const reasons:string[]=[];
+ if(rate===null)reasons.push(`近 7 个完整日有 ${evidence.length} 次跨日回忆，未满 5 次；暂不据此增减新词。`);
+ else reasons.push(`近 7 个完整日跨日独立想起 ${correct}/${evidence.length} 次；${memoryCap<limit?'先减少新词，留力气复习':'遗忘情况允许按设定上限安排'}。`);
+ if(recent)reasons.push(`最近反馈「${feelingNames[recent.feeling]}」，新词节奏目标为 ${Math.min(limit,recent.newTarget)} 个；同时遵守遗忘情况与设置上限。`);
+ const eligible=new Set(s.words.filter(w=>deck==='all'||w.decks.includes(deck)).map(w=>w.id));
+ const focusStats=enabled.map(skill=>{const events=evidence.filter(r=>r.skill===skill&&eligible.has(r.wordId));return {skill,n:events.length,failed:events.filter(r=>!r.independent||r.hinted).length};}).filter(x=>x.n>=3&&x.failed/x.n>=.2).sort((a,b)=>b.failed/b.n-a.failed/a.n||b.failed-a.failed);
+ const focus=focusStats[0]?.skill??null;
+ return {newTarget,limit,focus,samples:evidence.length,correct,reasons,feedback:recent,focusReason:focus?`${skillNames[focus]}跨日未独立想起 ${focusStats[0].failed}/${focusStats[0].n} 次，优先安排已到期的这类练习。`:'能力样本不足或差异不明显，按到期顺序均衡练习。'};
+}
 export const spellingCorrect=(w:Word,answer:string)=>[w.term,...w.variants].some(v=>normalize(v)===normalize(answer));
 export function blankExample(w:Word,index:number){const text=w.examples[index%Math.max(1,w.examples.length)]??'';const terms=[w.term,...w.variants].sort((a,b)=>b.length-a.length);let out=text;for(const term of terms){const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');out=out.replace(new RegExp(escaped,'gi'),'_____');}return out===text?'':out;}
 export function parseImport(text:string,deck:Deck,existing:Word[]){
@@ -35,20 +63,29 @@ export function queue(s:StudyState,deck:Deck|'all',now=new Date(),weak=false):Ta
  const allowed=s.settings.listening?skills:skills.slice(0,2);
  const words=s.words.filter(w=>w.meaning.trim()&&(deck==='all'||w.decks.includes(deck)));
  const studiedToday=Object.values(s.introduced).filter(d=>dayKey(new Date(d))===dayKey(now)).length;
- const remaining=Math.max(0,s.settings.newLimit-studiedToday);
+ const plan=adaptivePlan(s,now,deck);
+ const remaining=Math.max(0,plan.newTarget-studiedToday);
  const tasks:Task[]=[];
  for(const w of words){if(!s.introduced[w.id])continue;for(const skill of allowed){
  const p=s.cards[cardKey(w.id,skill)];if(p?.paused)continue;
  if((weak&&p&&p.card.lapses>0)||(!weak&&(!p||new Date(p.card.due)<=now))) tasks.push({word:w,skill,fresh:false,version:p?.version??0});
  }}
  tasks.sort((a,b)=>(s.cards[cardKey(a.word.id,a.skill)]?0:1)-(s.cards[cardKey(b.word.id,b.skill)]?0:1)||(s.cards[cardKey(a.word.id,a.skill)]?.card.due??'').localeCompare(s.cards[cardKey(b.word.id,b.skill)]?.card.due??''));
+ if(!weak&&plan.focus){
+ // After two focus reviews today, give another due ability a turn. Preserve
+ // earliest-due order inside each group; never pull future cards forward.
+ const recent=s.reviews.filter(r=>dayKey(new Date(r.at))===dayKey(now)&&words.some(w=>w.id===r.wordId)).slice(-2);
+ const otherTurn=recent.length===2&&recent.every(r=>r.skill===plan.focus);
+ tasks.sort((a,b)=>Number((b.skill===plan.focus)!==otherTurn)-Number((a.skill===plan.focus)!==otherTurn));
+ }
  if(!weak&&remaining>0){const unstudied=words.filter(w=>!s.introduced[w.id]);const ordered:Word[]=[];const med=unstudied.filter(w=>w.decks.includes('medical')),cet=unstudied.filter(w=>!w.decks.includes('medical'));const today=s.words.filter(w=>s.introduced[w.id]&&dayKey(new Date(s.introduced[w.id]))===dayKey(now));let preferCet=today.filter(w=>w.decks.includes('cet6')).length<=today.filter(w=>w.decks.includes('medical')).length;while(med.length||cet.length){const primary=preferCet?cet:med,secondary=preferCet?med:cet;ordered.push((primary.length?primary:secondary).shift()!);preferCet=!preferCet;}tasks.push(...ordered.slice(0,remaining).map(word=>({word,skill:'meaning' as Skill,fresh:true,version:0})));}
  return tasks;
 }
 const base={operationId:z.string().uuid(),revision:z.number().int().nonnegative()};
 export const actionSchema=z.discriminatedUnion('type',[
 z.object({...base,type:z.literal('introduce'),wordId:z.string()}),
-z.object({...base,type:z.literal('review'),wordId:z.string(),skill:z.enum(['meaning','spelling','listening']),cardVersion:z.number().int().nonnegative(),grade:z.number().int().min(1).max(4),answer:z.string().max(2000),hinted:z.boolean()}),
+z.object({...base,type:z.literal('review'),wordId:z.string(),skill:z.enum(['meaning','spelling','listening']),cardVersion:z.number().int().nonnegative(),grade:z.number().int().min(1).max(4),answer:z.string().max(2000),hinted:z.boolean(),sessionId:z.string().uuid().optional()}),
+z.object({...base,type:z.literal('feedback'),sessionId:z.string().uuid(),feeling:feelingSchema}),
 z.object({...base,type:z.literal('save-word'),word:wordSchema}),
 z.object({...base,type:z.literal('import'),rows:z.array(z.object({term:z.string().trim().min(1).max(160),meaning:z.string().max(1000)})).max(500),deck:z.enum(['medical','cet6'])}),
 z.object({...base,type:z.literal('settings'),settings:settingsSchema}),
@@ -63,7 +100,7 @@ export function transition(previous:StudyState,action:Action,now=new Date()):Stu
  if(!w||!w.meaning.trim())throw new StudyError('请先完善这个词的释义');
  if(!s.introduced[w.id]){
  const count=Object.values(s.introduced).filter(v=>dayKey(new Date(v))===dayKey(now)).length;
- if(count>=s.settings.newLimit)throw new StudyError('今天的新词额度已用完，可以继续复习');
+ if(count>=adaptivePlan(s,now).newTarget)throw new StudyError('今天自适应计划的新词额度已用完，可以继续复习');
  s.introduced[w.id]=now.toISOString();}
  }else if(action.type==='review'){
  if(!w||!s.introduced[w.id])throw new StudyError('请先完成新词学习');
@@ -78,7 +115,13 @@ export function transition(previous:StudyState,action:Action,now=new Date()):Stu
  const next=scheduler.next(input as Card,now,grade as Rating.Again|Rating.Hard|Rating.Good|Rating.Easy).card;
  const failures=independent?0:(p?.failures??0)+1;
  s.cards[key]={card:JSON.parse(JSON.stringify(next)),failures,paused:failures>=3,version:(p?.version??0)+1};
- s.reviews.push({id:action.operationId,wordId:w.id,skill:action.skill,at:now.toISOString(),grade,independent,delayed:!!old?.last_review&&now.getTime()-new Date(old.last_review).getTime()>=86400000,answer:action.answer,hinted:action.hinted});
+ s.reviews.push({id:action.operationId,wordId:w.id,skill:action.skill,at:now.toISOString(),grade,independent,delayed:!!old?.last_review&&now.getTime()-new Date(old.last_review).getTime()>=86400000,answer:action.answer,hinted:action.hinted,...(action.sessionId?{sessionId:action.sessionId}:{})});
+ }else if(action.type==='feedback'){
+ s.feedback??=[];
+ if(!s.reviews.some(r=>r.sessionId===action.sessionId))throw new StudyError('完成至少一次回忆练习后，才能记录本轮感受');
+ const existing=s.feedback.find(f=>f.sessionId===action.sessionId);
+ if(existing&&existing.feeling!==action.feeling)throw new StudyError('这轮感受已在另一处保存，请查看最新计划',409);
+ if(!existing){const current=adaptivePlan(s,now).newTarget;const target=Math.max(0,Math.min(s.settings.newLimit,current+(action.feeling==='hard'?-2:action.feeling==='easy'?1:0)));s.feedback.push({sessionId:action.sessionId,at:now.toISOString(),feeling:action.feeling,newTarget:target});}
  }else if(action.type==='save-word'){
  const found=s.words.findIndex(w=>w.id===action.word.id);
  if(found>=0)s.words[found]=action.word;else s.words.push(action.word);

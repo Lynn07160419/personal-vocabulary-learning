@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+const base='http://127.0.0.1:8787/api/study';
+const owner={'oai-authenticated-user-id':'local_seedy','oai-authenticated-user-email':'seedy@sites.test'};
+assert.equal((await fetch(base)).status,401);
+assert.equal((await fetch(base,{headers:{'oai-authenticated-user-id':'different-test-user','oai-authenticated-user-email':'outsider@example.invalid'}})).status,403);
+let r=await fetch(base,{headers:owner});assert.equal(r.status,200);const original=await r.json();
+const post=a=>fetch(base,{method:'POST',headers:{...owner,'Content-Type':'application/json',Origin:'http://127.0.0.1:8787'},body:JSON.stringify(a)});
+const backup=JSON.parse(JSON.stringify(original.state));
+let res=await post({type:'restore',state:{...backup,schema:99},revision:original.revision,operationId:crypto.randomUUID()});assert.equal(res.status,400);
+assert.equal((await(await fetch(base,{headers:owner})).json()).revision,original.revision);
+res=await post({type:'restore',state:backup,revision:original.revision,operationId:crypto.randomUUID()});assert.equal(res.status,200);const restored=await res.json();
+assert.deepEqual(restored.state.words,backup.words);assert.deepEqual(restored.state.cards,backup.cards);assert.deepEqual(restored.state.reviews,backup.reviews);assert.deepEqual(restored.state.introduced,backup.introduced);
+console.log('PASS built Worker: anonymous 401, non-owner 403, owner 200, invalid backup no-write, valid backup exact restore');

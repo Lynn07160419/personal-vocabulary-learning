@@ -1,0 +1,25 @@
+import { authorize,readSnapshot,saveSnapshot } from '@/lib/storage';
+import { actionSchema,transition,StudyError } from '@/lib/learning';
+export const dynamic='force-dynamic';
+const json=(value:unknown,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'private, no-store'}});
+function failure(e:unknown){if(e instanceof StudyError)return json({error:e.message},e.status);console.error('Study request failed',e instanceof Error?e.message:'unknown');return json({error:'保存服务暂时不可用。输入会保留，请稍后重试。'},503);}
+export async function GET(){try{const u=await authorize();return json(await readSnapshot(u.userId));}catch(e){return failure(e);}}
+export async function POST(req:Request){
+ try{
+ const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)throw new StudyError('请求来源不匹配',403);
+ if(!req.headers.get('content-type')?.includes('application/json'))throw new StudyError('只接受 JSON 请求',415);
+ if(Number(req.headers.get('content-length')??0)>2500000)throw new StudyError('文件过大',413);
+ const raw=await req.text();if(raw.length>2500000)throw new StudyError('文件过大',413);
+ const parsed=actionSchema.safeParse(JSON.parse(raw));if(!parsed.success)throw new StudyError('提交格式不正确，请检查输入');
+ const a=parsed.data,u=await authorize(),current=await readSnapshot(u.userId);
+ if(current.state.operations.includes(a.operationId)||current.state.reviews.some(r=>r.id===a.operationId))return json(current);
+ if(current.revision!==a.revision)throw new StudyError('另一台设备已更新记录。请刷新；你的输入仍保留。',409);
+ const next=transition(current.state,a);
+ if(!await saveSnapshot(u.userId,a.revision,next)){
+ const latest=await readSnapshot(u.userId);
+ if(latest.state.operations.includes(a.operationId)||latest.state.reviews.some(r=>r.id===a.operationId))return json(latest);
+ throw new StudyError('保存时遇到新的更新，请刷新后再试',409);
+ }
+ return json({revision:current.revision+1,state:next});
+ }catch(e){return failure(e);}
+}

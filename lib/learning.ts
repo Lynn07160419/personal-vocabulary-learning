@@ -1,6 +1,7 @@
 import { createEmptyCard, fsrs, Rating, type Card } from 'ts-fsrs';
 import { z } from 'zod';
 import { seedWords, normalize, type Word, type Deck, type Skill } from './vocabulary';
+import {campusSchema,campusEventSchema,initialCampus,advanceCampus} from './campus';
 export type { Word, Deck, Skill };
 export const skills:Skill[]=['meaning','spelling','listening'];
 export const skillNames:Record<Skill,string>={meaning:'识义',spelling:'拼写',listening:'听辨'};
@@ -16,7 +17,7 @@ export type Feeling=z.infer<typeof feelingSchema>;
 export const feelingNames:Record<Feeling,string>={easy:'轻松',right:'刚好',hard:'吃力'};
 const feedbackSchema=z.object({sessionId:z.string().uuid(),at:dateString,feeling:feelingSchema,newTarget:z.number().int().min(0).max(10)});
 const settingsSchema=z.object({minutes:z.number().int().min(3).max(30),newLimit:z.number().int().min(0).max(10),listening:z.boolean(),cetDate:z.string().max(10),medicalDate:z.string().max(10)});
-export const stateSchema=z.object({schema:z.literal(1),words:z.array(wordSchema).max(3000),cards:z.record(progressSchema),introduced:z.record(dateString),reviews:z.array(reviewSchema).max(100000),feedback:z.array(feedbackSchema).max(10000).default([]),settings:settingsSchema,operations:z.array(z.string()).max(2000)}).superRefine((s,ctx)=>{
+export const stateSchema=z.object({schema:z.literal(1),campus:campusSchema.default(initialCampus),words:z.array(wordSchema).max(3000),cards:z.record(progressSchema),introduced:z.record(dateString),reviews:z.array(reviewSchema).max(100000),feedback:z.array(feedbackSchema).max(10000).default([]),settings:settingsSchema,operations:z.array(z.string()).max(2000)}).superRefine((s,ctx)=>{
  const ids=new Set(s.words.map(w=>w.id));if(ids.size!==s.words.length)ctx.addIssue({code:'custom',message:'词条 ID 重复'});
  for(const k of Object.keys(s.cards)){const [id,skill]=k.split('::');if(!ids.has(id)||!skills.includes(skill as Skill))ctx.addIssue({code:'custom',message:'复习状态引用无效词条'});}
  for(const r of s.reviews)if(!ids.has(r.wordId))ctx.addIssue({code:'custom',message:'答题记录引用无效词条'});
@@ -27,7 +28,7 @@ export const stateSchema=z.object({schema:z.literal(1),words:z.array(wordSchema)
 });
 export type StudyState=z.infer<typeof stateSchema>;
 export type Snapshot={revision:number;state:StudyState};
-export const initialState=():StudyState=>({schema:1,words:structuredClone(seedWords),cards:{},introduced:{},reviews:[],feedback:[],settings:{minutes:10,newLimit:5,listening:false,cetDate:'',medicalDate:''},operations:[]});
+export const initialState=():StudyState=>({schema:1,campus:initialCampus(),words:structuredClone(seedWords),cards:{},introduced:{},reviews:[],feedback:[],settings:{minutes:10,newLimit:5,listening:false,cetDate:'',medicalDate:''},operations:[]});
 export const dayKey=(d:Date)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 export const cardKey=(id:string,skill:Skill)=>id+'::'+skill;
 // Conservative product rules, not a fitted memory model. FSRS still owns due dates.
@@ -86,6 +87,7 @@ export const actionSchema=z.discriminatedUnion('type',[
 z.object({...base,type:z.literal('introduce'),wordId:z.string()}),
 z.object({...base,type:z.literal('review'),wordId:z.string(),skill:z.enum(['meaning','spelling','listening']),cardVersion:z.number().int().nonnegative(),grade:z.number().int().min(1).max(4),answer:z.string().max(2000),hinted:z.boolean(),sessionId:z.string().uuid().optional()}),
 z.object({...base,type:z.literal('feedback'),sessionId:z.string().uuid(),feeling:feelingSchema}),
+z.object({...base,type:z.literal('campus'),event:campusEventSchema}),
 z.object({...base,type:z.literal('save-word'),word:wordSchema}),
 z.object({...base,type:z.literal('import'),rows:z.array(z.object({term:z.string().trim().min(1).max(160),meaning:z.string().max(1000)})).max(500),deck:z.enum(['medical','cet6'])}),
 z.object({...base,type:z.literal('settings'),settings:settingsSchema}),
@@ -122,6 +124,8 @@ export function transition(previous:StudyState,action:Action,now=new Date()):Stu
  const existing=s.feedback.find(f=>f.sessionId===action.sessionId);
  if(existing&&existing.feeling!==action.feeling)throw new StudyError('这轮感受已在另一处保存，请查看最新计划',409);
  if(!existing){const current=adaptivePlan(s,now).newTarget;const target=Math.max(0,Math.min(s.settings.newLimit,current+(action.feeling==='hard'?-2:action.feeling==='easy'?1:0)));s.feedback.push({sessionId:action.sessionId,at:now.toISOString(),feeling:action.feeling,newTarget:target});}
+ }else if(action.type==='campus'){
+ try{s.campus=advanceCampus(s.campus,action.event,now);}catch(e){throw new StudyError(e instanceof Error?e.message:'故事记录无法保存',409);}
  }else if(action.type==='save-word'){
  const found=s.words.findIndex(w=>w.id===action.word.id);
  if(found>=0)s.words[found]=action.word;else s.words.push(action.word);

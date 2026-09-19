@@ -7,6 +7,7 @@ const context=await browser.newContext({viewport:{width:1440,height:1050}});
 const page=await context.newPage();
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto('http://localhost:5173/');
+await page.getByRole('tab',{name:'今日学习',exact:true}).click();
 await page.getByRole('button',{name:'开始今天的 10 分钟'}).waitFor();
 const read=()=>context.request.get('http://localhost:5173/api/study').then(r=>r.json());
 const send=async a=>{const r=await context.request.post('http://localhost:5173/api/study',{data:a});return {status:r.status(),data:await r.json()}};

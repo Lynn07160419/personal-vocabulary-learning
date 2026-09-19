@@ -6,13 +6,13 @@ const browser=await chromium.launch({headless:true,channel:'chrome'});
 const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const origin='http://localhost:5173';
-await page.goto(origin);await page.getByRole('button',{name:'开始今天的 10 分钟'}).waitFor();
+await page.goto(origin);await page.getByRole('tab',{name:'今日学习',exact:true}).click();await page.getByRole('button',{name:'开始今天的 10 分钟'}).waitFor();
 const read=()=>context.request.get(origin+'/api/study').then(r=>r.json());
 const send=async a=>{const r=await context.request.post(origin+'/api/study',{data:a});return {status:r.status(),data:await r.json()};};
 const baseline=await read();
 try{
  let result=await send({type:'restore',state:{...baseline.state,cards:{},introduced:{},reviews:[],feedback:[],operations:[]},revision:baseline.revision,operationId:crypto.randomUUID()});assert.equal(result.status,200);
- await page.reload();await page.getByRole('button',{name:'开始今天的 10 分钟'}).waitFor();
+ await page.reload();await page.getByRole('tab',{name:'今日学习',exact:true}).click();await page.getByRole('button',{name:'开始今天的 10 分钟'}).waitFor();
  await page.screenshot({path:'/tmp/lynn-focus-home.png',fullPage:true,animations:'disabled'});
  await page.getByRole('button',{name:'开始今天的 10 分钟'}).click();
  await page.getByRole('button',{name:'认识这个词'}).waitFor();

@@ -13,6 +13,29 @@
 - 词义依靠揭晓答案后的自评；没有伪装成 AI 的关键词语义评分。
 - 场景练习是理解活动，不计入独立回忆统计。全站不提供诊疗建议。
 
+## 校园故事 · 熄灯以后
+
+- 默认进入第一章原创校园小故事：接受搭档邀约，自选宿舍、图书馆和咖啡店的走访顺序，收集至少两处材料，在编辑桌决定标题、采用的材料与时间分配，保存可下载的私人报道。选择改变报道内容，不逐步弹出对错判定。
+- 情境中的人物、采访与问卷数字均为虚构，不代表用户的真实经历、现实调查或医学建议。当前是一个手写分支章节，不是无限 AI 生成剧情。
+- evidence、privacy、assess、allocate 可在对话中点读，采访本收纳已收集材料。阅读、查词及剧情选择不改动 FSRS、答题事件或新词额度；结尾可自愿练习故事词，仍遵守全局每日额度和到期时间，各能力分别评分。
+- 路线、收集材料和已保存报道进入原 D1 JSON，沿用版本冲突与幂等保护，完整备份包含故事。旧数据默认初始化故事，不重置原词库或记忆进度。编辑框未提交草稿保存在当前浏览器，保存报道后才跨设备同步。
+- node_modules/.bin/tsx --test tests/campus.test.ts：状态转换、材料合法性、旧备份兼容、记忆记录隔离与额度。
+- node tests/campus-browser.mjs：分支走访、点词、断网刷新重试、编辑草稿、冲突防覆盖、第二设备、备份、报道下载及手机 / 200% 字号。测试仅操作并恢复本地数据。
+
+插画为内置 ImageGen 全新生成（generate 模式，无外部付费 API）；网站资源 public/campus-evening.png。原始输出：/Users/lynn/.codex/generated_images/01a0b978-826d-7d70-885a-3a00ce50d6f6/exec-66859473-6bee-40a0-a952-46595ca3012c.png。
+
+最终生成提示词：
+
+```text
+Use case: illustration-story
+Asset type: landscape scene backdrop and cover for an interactive Chinese university-campus vocabulary story.
+Primary request: A cinematic gently painterly contemporary Chinese university campus at blue hour in early autumn, illuminated library on one side, dormitory windows beyond trees and a small campus cafe at courtyard edge, students as a few tiny natural silhouettes, bicycle racks and paths.
+Lighting/mood: Relatable everyday college atmosphere, tranquil but alive.
+Color palette: Crisp rich indigo/navy/teal with warm amber window lights.
+Composition/framing: Wide landscape composition about 16:9.
+Constraints: Create exactly one original illustration. No text, no lettering, no logos, no UI, no giant characters. Not a specific real school, not a collage.
+```
+
 ## 每日计划自适应
 
 - 结束一轮并完成至少一次回忆后，可自愿选择「轻松 / 刚好 / 吃力」，也可跳过或直接退出。感受与单词 FSRS 评分分开保存，不改写答题或卡片进度。
@@ -24,7 +47,7 @@
 
 ## 专注学习界面
 
-- 首页只保留词库选择、到期量、新词额度和开始按钮；自适应细节折叠收纳。练习时隐藏导航、侧栏与大标题，一次只处理一个任务。
+- 「今日学习」页只保留词库选择、到期量、新词额度和开始按钮；自适应细节折叠收纳。练习时隐藏导航、侧栏与大标题，一次只处理一个任务。
 - 新词分「语境 → 释义 → 隐藏答案回忆」三步；识义可默答或展开书写，拼写保留严格校验。核对答案后仍需诚实自评，不把揭晓本身当成成功。
 - 保存评分后展示服务器实际返回的 FSRS 下次日期（上海时区）或暂停补学提示，由用户点击继续；刷新不会再次计分。每 3 次回忆后可跳过的情境小练习与能力评分分开，时间到了不追加情境。
 - 计时进度仅表示已用时间，完成次数不是掌握词数。每 5 次给轻量提示，无扣血、断签惩罚或排名。支持键盘 Enter / 空格推进、揭晓后 1–4 自评；输入框与中文输入法不触发全局快捷键。支持减少动态效果系统偏好。

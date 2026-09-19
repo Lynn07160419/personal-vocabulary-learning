@@ -9,7 +9,8 @@ export const campusSchema=z.object({
  lead:z.enum(['careful','headline']).nullable(),
  evidence:z.array(z.enum(evidenceIds)).max(3),
  budget:z.enum(['quiet','followup']).nullable(),reply:z.string().max(400),
- publishedAt:z.string().datetime().nullable()
+ publishedAt:z.string().datetime().nullable(),
+ answers:z.object({dorm:z.enum(['listen','check']).optional(),library:z.enum(['listen','check']).optional(),cafe:z.enum(['listen','check']).optional()}).default({})
 }).superRefine((s,c)=>{
  if(new Set(s.visited).size!==s.visited.length||new Set(s.evidence).size!==s.evidence.length)c.addIssue({code:'custom',message:'重复的故事记录'});
  if(s.step==='interview'&&!s.place)c.addIssue({code:'custom',message:'缺少采访地点'});
@@ -20,11 +21,12 @@ export const campusSchema=z.object({
  if(s.evidence.includes('rumor')&&!s.visited.includes('cafe'))c.addIssue({code:'custom',message:'还未获得论坛材料'});
 });
 export type CampusState=z.infer<typeof campusSchema>;
-export const initialCampus=():CampusState=>({step:'inbox',place:null,visited:[],approach:null,lead:null,evidence:[],budget:null,reply:'',publishedAt:null});
+export const initialCampus=():CampusState=>({step:'inbox',place:null,visited:[],approach:null,lead:null,evidence:[],budget:null,reply:'',publishedAt:null,answers:{}});
 export const campusEventSchema=z.discriminatedUnion('kind',[
  z.object({kind:z.literal('accept'),approach:z.enum(['voices','numbers'])}),
  z.object({kind:z.literal('visit'),place:z.enum(places)}),
  z.object({kind:z.literal('collect')}),z.object({kind:z.literal('map')}),
+ z.object({kind:z.literal('respond'),choice:z.enum(['listen','check'])}),
  z.object({kind:z.literal('desk')}),
  z.object({kind:z.literal('publish'),lead:z.enum(['careful','headline']),evidence:z.array(z.enum(evidenceIds)).min(1).max(3),budget:z.enum(['quiet','followup']),reply:z.string().trim().max(400)}),
  z.object({kind:z.literal('edit')})
@@ -36,8 +38,9 @@ export function advanceCampus(current:CampusState,event:CampusEvent,now=new Date
  switch(event.kind){
   case 'accept':if(s.step!=='inbox')return invalid();s.approach=event.approach;s.step='map';break;
   case 'visit':if(s.step!=='map')return invalid();s.place=event.place;s.step='interview';break;
+  case 'respond':if(s.step!=='interview'||!s.place)return invalid();s.answers[s.place]=event.choice;break;
   case 'collect':if(s.step!=='interview'||!s.place)return invalid();if(!s.visited.includes(s.place))s.visited.push(s.place);s.step='map';s.place=null;break;
-  case 'map':if(s.step!=='interview'&&s.step!=='desk')return invalid();s.step='map';s.place=null;break;
+  case 'map':if(s.step!=='interview'&&s.step!=='desk'&&s.step!=='done')return invalid();s.step='map';s.place=null;break;
   case 'desk':if(s.step!=='map'||s.visited.length<2)return invalid();s.step='desk';break;
   case 'publish':if(s.step!=='desk')return invalid();s.lead=event.lead;s.evidence=[...new Set(event.evidence)];s.budget=event.budget;s.reply=event.reply;s.publishedAt=now.toISOString();s.step='done';break;
   case 'edit':if(s.step!=='done')return invalid();s.step='desk';break;

@@ -15,6 +15,33 @@
 
 ## 校园故事 · 熄灯以后
 
+### 视觉小说与英文互动
+
+- 校园全景与 Lin Cheng 原创立绘承载对话；底部对话框逐段推进。三个走访地点各有两种英文问题与不同回应，收集材料后回编辑桌形成私人报道。
+- 剧情提问、回应选项、角色回答、材料及报道正文均为英文。中文只在主动点开对话提示或查词时出现；全站的设置和记忆复习界面仍保留中文。
+- 对话分支保存在 D1 原故事状态的 answers 字段；旧故事与备份默认空对象，已有路线、报告原文和学习状态不变。可从已完成页 Walk around again 重访，不清空采访材料。未保存的自由留言仍为当前设备临时草稿。
+- Cinema view 隐藏外围导航、放大学习场景，Exit cinema view 可退出；不要求浏览器全屏权限，不锁定滚动。支持触控、键盘焦点与减少动画；朗读由用户触发，无背景自动播放。
+- 当前仍为一个人工编排的分支章节，不是生成式聊天。剧情不计为掌握；原来的 FSRS 和每日自适应未改变。
+
+人物资源 public/lin-cheng.png，内置 ImageGen generate 模式，一次生成，保留真实透明通道。原始输出：/Users/lynn/.codex/generated_images/01a0b9c0-ec90-7213-b180-b80ec70cfe84/exec-7d926236-d6ff-4f00-a85c-c202320fa8b3.png。
+
+最终人物提示词：
+
+```text
+Use case: illustration-story
+Asset type: transparent PNG character sprite for a contemporary campus-life visual novel.
+Primary request: Exactly one original character illustration, one pose only, of the fictional Chinese university student Lin Cheng, an adult aged 21, a friendly and thoughtful campus magazine partner.
+Scene/backdrop: Genuinely transparent background with alpha; isolated character only, no scenery and no background color or checkerboard drawn into the image.
+Subject: Short dark hair, gentle attentive expression, simple navy overshirt worn open over a cream T-shirt, messenger bag strap across the torso, holding a small paper notebook naturally. Grounded adult anatomy and proportions.
+Style/medium: Contemporary gentle painterly illustration with anime-leaning visual novel character design, expressive refined face, softly textured clothing, polished character sprite.
+Composition/framing: Portrait canvas; three-quarter body framed from the full head to upper thighs, all hair, head, shoulders, elbows and hands safely within frame. Natural relaxed pose suitable for overlay on the right of a twilight campus background, looking gently toward the viewer and slightly left.
+Lighting/mood: Soft twilight illumination with warm amber evening rim light, friendly thoughtful calm.
+Color palette: Rich navy and teal, cream shirt, warm amber light.
+Constraints: One character, one pose, transparent PNG alpha. No scenery, text, lettering, logos, watermark, frame, border, panel, extra people, chibi proportions or detached props.
+```
+
+### 基础故事规则
+
 - 默认进入第一章原创校园小故事：接受搭档邀约，自选宿舍、图书馆和咖啡店的走访顺序，收集至少两处材料，在编辑桌决定标题、采用的材料与时间分配，保存可下载的私人报道。选择改变报道内容，不逐步弹出对错判定。
 - 情境中的人物、采访与问卷数字均为虚构，不代表用户的真实经历、现实调查或医学建议。当前是一个手写分支章节，不是无限 AI 生成剧情。
 - evidence、privacy、assess、allocate 可在对话中点读，采访本收纳已收集材料。阅读、查词及剧情选择不改动 FSRS、答题事件或新词额度；结尾可自愿练习故事词，仍遵守全局每日额度和到期时间，各能力分别评分。

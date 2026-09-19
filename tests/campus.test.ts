@@ -2,7 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initialState,transition,stateSchema,queue,type Action} from '../lib/learning';
 import {initialCampus,advanceCampus,campusReport,campusWords,type CampusEvent} from '../lib/campus';
+import {scenes,englishReport} from '../lib/campus-dialogue';
 const act=(event:CampusEvent)=>({type:'campus',event,revision:0,operationId:crypto.randomUUID()}) as Action;
+test('English dialogue branches persist independently of memory; existing stories migrate safely',()=>{
+ let s=initialState();assert.throws(()=>transition(s,act({kind:'respond',choice:'check'})));
+ s=transition(s,act({kind:'accept',approach:'voices'}));s=transition(s,act({kind:'visit',place:'dorm'}));
+ s=transition(s,act({kind:'respond',choice:'listen'}));assert.equal(s.campus.answers.dorm,'listen');
+ s=transition(s,act({kind:'respond',choice:'check'}));assert.equal(stateSchema.parse(JSON.parse(JSON.stringify(s))).campus.answers.dorm,'check');
+ assert.deepEqual(s.reviews,[]);assert.deepEqual(s.cards,{});assert.deepEqual(s.introduced,{});
+ const legacy=JSON.parse(JSON.stringify(s));delete legacy.campus.answers;assert.deepEqual(stateSchema.parse(legacy).campus.answers,{});
+ for(const scene of Object.values(scenes)){assert.notEqual(scene.choices.listen.answer,scene.choices.check.answer);for(const text of [scene.opening,scene.clue,...Object.values(scene.choices).flatMap(c=>[c.question,c.answer])])assert.doesNotMatch(text,/[\u4e00-\u9fff]/);}
+ assert.doesNotMatch(englishReport(s.campus).ending,/[\u4e00-\u9fff]/);
+});
 test('story choices preserve cards, reviews and new-word quota; old backups initialize story',()=>{
  let s=initialState();const baseline=structuredClone(s);s=transition(s,act({kind:'accept',approach:'voices'}));
  for(const place of ['dorm','library'] as const){s=transition(s,act({kind:'visit',place}));s=transition(s,act({kind:'collect'}));}

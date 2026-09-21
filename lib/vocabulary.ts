@@ -11,6 +11,13 @@ AI-driven|adj.|由人工智能驱动的|AI-driven tools|The lab evaluates AI-dri
 algorithm|n.|算法|a learning algorithm|The algorithm groups similar survey responses.|An algorithm cannot decide our ethical priorities.
 anatomy|n.|解剖学；身体结构|human anatomy|The students learn human anatomy with models.|Understanding anatomy helps readers interpret the diagram.
 antibiotic|n.|抗生素|antibiotic resistance|The seminar focused on antibiotic resistance.|The label identifies the medicine as an antibiotic.
+bacterial|adj.|细菌的；由细菌引起的|bacterial infection|The doctor explained how a bacterial infection differs from a viral infection.|Some bacterial infections respond to antibiotics.
+penicillin|n.|青霉素|a dose of penicillin|Penicillin transformed the treatment of many bacterial infections.|The patient reported a history of penicillin allergy.
+resistant|adj.|抵抗……的；耐药的|antibiotic-resistant bacteria|The study examines antibiotic-resistant bacteria.|Some bacteria become resistant when antibiotics are overused.
+replicate|v.|（病毒、分子）自我复制|replicate inside a host cell|Viruses replicate inside host cells.|The experiment examines how genetic material can replicate.
+prescription|n.|处方|a prescription drug|The pharmacist checked the prescription carefully.|The patient needs a prescription for this medicine.
+pharmacy|n.|药店；药房|community pharmacy|She collected the medicine from a local pharmacy.|The pharmacy provides advice on how to take the medicine.
+pinpoint|v.|查明；准确指出|pinpoint the cause|The researchers are trying to pinpoint the cause of the outbreak.|Further testing may help pinpoint the source of the infection.
 artery|n.|动脉|pulmonary artery|An artery carries blood away from the heart.|The diagram labels a major artery.
 assess|v.|评估|assess the evidence|We need to assess the quality of the evidence.|The committee will assess each proposal fairly.
 at the dawn of|phr.|在……的开端|at the dawn of a new era|They were working at the dawn of a new era.|The article describes medicine at the dawn of digital change.
@@ -187,6 +194,23 @@ vein|n.|静脉|a deep vein|A vein carries blood toward the heart.|The diagram la
 ventricular septum|n.|室间隔|the ventricular septum|The ventricular septum separates the two ventricles.|The model shows the ventricular septum clearly.
 virtual trial|n.|虚拟试验|a virtual trial|A virtual trial uses simulated conditions.|The class discussed the limits of a virtual trial.
 X-ray|n.|X 射线；X 光片|a chest X-ray|The instructor displayed a chest X-ray.|The report refers to an X-ray image.
+
+course after course|phr.|一个又一个疗程|course after course of treatment|The patient received course after course of treatment.|Repeated treatment requires careful review of the diagnosis.
+urinary tract|n.|尿道；尿路|urinary tract infection|The clinician asked about symptoms of a urinary tract infection.|The urinary tract includes the kidneys, ureters, bladder, and urethra.
+is notorious for|phr.|以……著称|be notorious for resistance|The strain is notorious for resistance to several antibiotics.|The hospital is notorious for long waiting times.
+penetrate|v.|深入；渗入|penetrate the tissue|The drug must penetrate the tissue to reach the infection.|The researchers studied how the substance penetrates the skin.
+immune response|n.|免疫反应|trigger an immune response|Vaccination can trigger an immune response.|The paper measures the immune response after exposure.
+sepsis|n.|脓毒症；脓毒病；败血症|signs of sepsis|Early recognition of signs of sepsis is essential.|The protocol helps clinicians identify possible sepsis.
+catheter|n.|导管|insert a catheter|The nurse explained why the catheter was needed.|The catheter was removed when it was no longer necessary.
+prescribed|adj.|规定的；处方的|take the prescribed dose|The patient should take the prescribed dose as directed.|Never change a prescribed regimen without medical advice.
+regimen|n.|治疗方案；用药方案|a treatment regimen|The doctor adjusted the treatment regimen.|A complex regimen can be difficult for patients to follow.
+remedy|n.|治疗；疗法；补救办法|a traditional remedy|The article distinguishes a proven treatment from a traditional remedy.|No single remedy works for every condition.
+dental|adj.|牙科的；牙齿的|dental procedure|The patient received a routine dental procedure.|Good dental care helps prevent infection.
+procedure|n.|程序；操作；手术|a surgical procedure|The consent form explains the procedure.|The procedure was completed without complications.
+stumbled across|phr.|偶然遇到；无意中发现|stumble across a case report|The student stumbled across a useful case report in the database.|Researchers sometimes stumble across unexpected findings.
+coma|n.|昏迷|fall into a coma|The patient fell into a coma after the accident.|The team monitored the patient closely while in a coma.
+glimmer|n.|微光；一丝迹象|a glimmer of hope|The new data offered a glimmer of hope.|There was a glimmer of improvement after treatment.
+combat|v./n.|对抗；战斗|combat infection|The program aims to combat antibiotic resistance.|Public health measures help combat the spread of infection.
 `;
 
 const cet = `

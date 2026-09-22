@@ -45,3 +45,9 @@ next-env.d.ts
 /.codex/
 /outputs/
 /work/
+
+# Server private data must never be committed
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

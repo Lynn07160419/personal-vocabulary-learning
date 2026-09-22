@@ -1,0 +1,184 @@
+- acute
+- acute kidney injury
+- adept
+- adjunct
+- AI-driven
+- algorithm
+- anatomy
+- antibiotic
+- artery
+- assess
+- at the dawn of
+- bandwidth
+- bedside
+- bias
+- biology
+- biometric
+- biopsy
+- blood clot
+- blood vessel
+- by heart
+- captivate
+- cardiologist
+- cardiology
+- cardiomegaly
+- cardiomyopathy
+- chronic
+- cirrhosis
+- clinical
+- clinical skills
+- clinician
+- cluster
+- co-pilot
+- cognitive
+- compelling
+- complement
+- consultation
+- continuous
+- dawn
+- dazzling
+- deep learning
+- democratize
+- deployment
+- dermatologist
+- dermatosis
+- detectable
+- diagnosis
+- diagnostic
+- diagnostician
+- dietician
+- documentation
+- drudgery
+- drug discovery
+- electrocardiogram
+- electroencephalogram
+- electrolysis
+- electromyogram
+- electromyography
+- electronic scribe
+- electrotherapy
+- elusive
+- embolus
+- empathetic
+- endeavor
+- envision
+- epidemiology
+- err
+- ethical concerns
+- expertise
+- eye contact
+- fabricate
+- fibroma
+- fibromyalgia
+- fibrosarcoma
+- fibrosis
+- flip through
+- fount of information
+- generative AI
+- genetic disorder
+- genetic screening
+- genomics
+- glean
+- habitually
+- hallmark
+- heart attack
+- heart failure
+- human touch
+- humanism
+- humanity
+- hype
+- hypertensive
+- hypertrophic cardiomyopathy
+- illness script
+- imaging
+- impairment
+- impede
+- implement
+- incentive
+- inevitably
+- informed decision
+- integrate
+- intellectual property
+- intensify
+- intensive care unit
+- intern year
+- internist
+- ischemic stroke
+- judgment
+- liberate
+- life-threatening
+- liver fibrosis
+- mechanism
+- misdiagnosis
+- misinformation
+- myalgia
+- myocardium
+- myopathy
+- natural language processing
+- neurologist
+- neuropathy
+- neurosis
+- normotensive
+- notoriously
+- observation
+- offload
+- ophthalmologist
+- ophthalmology
+- ophthalmoplegia
+- ophthalmoscope
+- paperwork
+- pathologist
+- pattern recognition
+- pediatrician
+- pericardium
+- physician
+- plumb
+- pneumonia
+- privacy
+- psychopathy
+- pulmonary artery
+- pulmonary embolism
+- pulmonologist
+- pulmonology
+- radiologist
+- radiology
+- regulatory
+- reliable
+- remain to be seen
+- replica
+- restore
+- retinal
+- retinopathy
+- rounds
+- script
+- sophisticated
+- specialized expertise
+- strike a balance
+- subacute
+- subtle
+- supervision
+- surveillance
+- susceptible
+- symbiosis
+- symptom
+- synthesize
+- take stock
+- technician
+- telltale
+- thought process
+- thrombus
+- time-consuming
+- trade-off
+- transparent
+- tuberculosis
+- tumor
+- urinalysis
+- urinary
+- urinary tract infection
+- urination
+- urine
+- utility
+- vein
+- ventricular septum
+- virtual trial
+- X-ray

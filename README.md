@@ -1,3 +1,7 @@
+## ECS 服务器版
+
+本地服务器迁移说明见 [deploy/SERVER.md](deploy/SERVER.md)，进度见 [SERVER_MIGRATION_STATUS.md](SERVER_MIGRATION_STATUS.md)。以下为原 Sites 版本说明，不能当作 ECS 部署步骤。
+
 # 拾词 · 六级与医学英语
 
 仅供所有者使用的个人词汇网页。学习记录保存在 Sites D1，浏览器存储只保存尚未同步的操作草稿。没有实时 AI 请求、广告、排行榜或断签惩罚。

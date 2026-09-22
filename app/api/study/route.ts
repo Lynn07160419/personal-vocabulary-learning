@@ -1,12 +1,13 @@
+import {session,validWrite} from '../../../server/security.mjs';
 import { authorize,readSnapshot,saveSnapshot } from '@/lib/storage';
 import { actionSchema,transition,StudyError } from '@/lib/learning';
 export const dynamic='force-dynamic';
 const json=(value:unknown,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'private, no-store'}});
 function failure(e:unknown){if(e instanceof StudyError)return json({error:e.message},e.status);console.error('Study request failed',e instanceof Error?e.message:'unknown');return json({error:'保存服务暂时不可用。输入会保留，请稍后重试。'},503);}
-export async function GET(){try{const u=await authorize();return json(await readSnapshot(u.userId));}catch(e){return failure(e);}}
+export async function GET(req:Request){try{const u=await authorize();return json({...await readSnapshot(u.userId),csrf:session(req.headers)?.csrf});}catch(e){return failure(e);}}
 export async function POST(req:Request){
  try{
- const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)throw new StudyError('请求来源不匹配',403);
+ if(!session(req.headers))throw new StudyError('请先登录',401);if(!validWrite(req.headers))throw new StudyError('请求安全校验失败，请刷新',403);
  if(!req.headers.get('content-type')?.includes('application/json'))throw new StudyError('只接受 JSON 请求',415);
  if(Number(req.headers.get('content-length')??0)>2500000)throw new StudyError('文件过大',413);
  const raw=await req.text();if(raw.length>2500000)throw new StudyError('文件过大',413);

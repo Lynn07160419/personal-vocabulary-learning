@@ -1,0 +1,22 @@
+[Unit]
+Description=Personal vocabulary learning
+After=network.target
+[Service]
+Type=simple
+User=personal-vocabulary
+Group=personal-vocabulary
+WorkingDirectory=/var/www/personal-vocabulary-learning
+EnvironmentFile=/etc/personal-vocabulary-learning/env
+Environment=NODE_ENV=production
+Environment=PORT=3100
+ExecStart=/usr/bin/node scripts/start-server.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/personal-vocabulary-learning
+[Install]
+WantedBy=multi-user.target

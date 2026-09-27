@@ -7,11 +7,13 @@ let connection;
 export function config(){
  const origin=new URL(process.env.APP_ORIGIN||'http://127.0.0.1:3100');
  if(origin.pathname!=='/'||origin.search||origin.hash||origin.username||origin.password)throw Error('APP_ORIGIN must be a root origin');
+ const publicShared=process.env.PUBLIC_SHARED_MODE==='1';
+ if(!['http:','https:'].includes(origin.protocol))throw Error('Invalid origin scheme');
  const local=['127.0.0.1','localhost','[::1]'].includes(origin.hostname);
- if(origin.protocol!=='https:'&&!(process.env.ALLOW_LOCAL_HTTP==='1'&&local))throw Error('HTTPS required; local HTTP must be explicitly enabled');
+ if(origin.protocol!=='https:'&&!publicShared&&!(process.env.ALLOW_LOCAL_HTTP==='1'&&local))throw Error('HTTPS required; local HTTP must be explicitly enabled');
  const dir=process.env.APP_DATA_DIR;
  if(!dir||!dir.startsWith('/')||resolve(dir).startsWith(projectRoot+sep)||resolve(dir)===projectRoot)throw Error('APP_DATA_DIR must be absolute and outside the repository');
- return {origin:origin.origin,secure:origin.protocol==='https:',dir};
+ return {origin:origin.origin,secure:origin.protocol==='https:',publicShared,dir};
 }
 export function database(){
  if(connection)return connection;

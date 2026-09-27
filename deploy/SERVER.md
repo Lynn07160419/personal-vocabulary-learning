@@ -63,3 +63,27 @@ npm run lint
 ```
 
 生产集成测试使用临时仓库外 SQLite 和真实 next start，绑定 127.0.0.1:3100。必须先确认端口空闲。旧 browser 脚本仍依赖 Sites/本机 Chrome，不要用于生产库；需要后续移植浏览器回归。首次真正上线前完成 Linux、TLS 代理、跨设备浏览器验收。
+
+## 显式公开共享模式（2026-09-27）
+
+用户已选择公开共享，无密码使用。安全默认仍为私有，只有设置 `PUBLIC_SHARED_MODE=1` 才公开。切换前应由维护人员离线备份：**原私有笔记将立即向所有访问者开放查看和修改**，不会复制成新的空库，也不会删除 owner 表。仍使用 notebook 的 user_id=owner。重新关闭此开关需要原所有者账号才能登录。
+
+公开配置示意（不是已部署地址）：
+
+```
+PUBLIC_SHARED_MODE=1
+APP_ORIGIN=http://YOUR_SERVER_IP:YOUR_PUBLIC_PORT
+APP_DATA_DIR=/var/lib/personal-vocabulary-learning
+PORT=3100
+NODE_ENV=production
+```
+
+空库无需 owner:create；主页公开并提示共享和 HTTP 未加密。HTTP IP 根路径可使用，但通信可被监听或篡改，不得输入任何隐私。APP_ORIGIN 必须准确等于浏览器访问的协议、主机和端口；不支持 /vocabulary/。实际监听始终为 127.0.0.1:3100，公网入口待另行规划，本次未修改 Nginx。不能占用 info-hub 的 3000/3001。
+
+公开模式不创建登录 session，登录/登出接口禁用。写请求采用严格 Origin 等于 APP_ORIGIN、拒绝 Sec-Fetch-Site=cross-site、只接受 JSON；缺失 Origin 也拒绝。不依赖登录 CSRF Token。它防止普通跨站浏览器写入，**不能阻止直接 HTTP 客户端伪造 Origin**；公开用户本来就有修改权限。全进程每分钟最多 600 次读、120 次写，重启重置；这是基础流量保护，不是 DDoS 防护，恶意使用可能让其他访客暂时无法写入。
+
+请求体按流式字节数限制 2.5 MB，保留字段校验、revision CAS 和 operationId 幂等。所有人仍可通过学习界面导出共用学习 JSON，或通过原恢复功能覆盖共用学习数据；该 JSON 不包含账户密码哈希和会话。SQLite 原始文件、服务端备份和管理工具没有 HTTP 接口，只允许维护人员本机 CLI 操作。
+
+构建可用 `npm run build:server -- --webpack`。外部协调任务报告旧服务器版本曾在 800 MiB 内存、NODE_OPTIONS=--max-old-space-size=600、CPUQuota=50% 下通过 webpack 构建；**本次公开模式新版只在本地验证，未在该服务器重新验收**。可在之后授权部署阶段沿用限制复测。
+
+新增验收：`npm run test:public`，与 test:server 顺序执行（都使用临时数据库和 3100）。未执行真实浏览器交互、ECS、新公网入口或 Nginx 验收。

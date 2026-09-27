@@ -2,6 +2,7 @@ import {database,config} from '../../../../server/database.mjs';
 import {validOrigin,verifyPassword,issueSession,cookie} from '../../../../server/security.mjs';
 export const runtime='nodejs';
 export async function POST(req:Request){
+ if(config().publicShared)return new Response('公开模式不提供登录',{status:404});
  if(!validOrigin(req.headers))return new Response('请求来源无效',{status:403});
  const raw=await req.text();if(raw.length>4096)return new Response('请求过大',{status:413});
  const form=new URLSearchParams(raw),username=form.get('username')||'',password=form.get('password')||'';

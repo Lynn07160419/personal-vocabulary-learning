@@ -19,7 +19,8 @@
     "typecheck": "tsc --noEmit --incremental false",
     "test:unit": "tsx --test tests/*.test.ts",
     "test:server": "node --test tests/server.test.mjs",
-    "import:server": "tsx scripts/import-server.ts"
+    "import:server": "tsx scripts/import-server.ts",
+    "test:public": "node --test tests/public-server.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

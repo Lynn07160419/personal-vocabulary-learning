@@ -1,3 +1,4 @@
+import { createId } from './id';
 import {writingSchema,initialWriting} from './writing';
 import { createEmptyCard, fsrs, Rating, type Card } from 'ts-fsrs';
 import { z } from 'zod';
@@ -135,7 +136,7 @@ export function transition(previous:StudyState,action:Action,now=new Date()):Stu
  if(found>=0)s.words[found]=action.word;else s.words.push(action.word);
  }else if(action.type==='import'){
  for(const row of action.rows){const found=s.words.find(w=>normalize(w.term)===normalize(row.term));if(found){if(!found.decks.includes(action.deck))found.decks.push(action.deck);continue;}
- s.words.push({id:crypto.randomUUID(),term:row.term,meaning:row.meaning,pos:'',decks:[action.deck],examples:[],collocation:'',roots:'',variants:[],note:'',source:'个人导入'});
+ s.words.push({id:createId(),term:row.term,meaning:row.meaning,pos:'',decks:[action.deck],examples:[],collocation:'',roots:'',variants:[],note:'',source:'个人导入'});
  }
  }else if(action.type==='settings'){for(const d of [action.settings.cetDate,action.settings.medicalDate])if(d&&!/^\d{4}-\d{2}-\d{2}$/.test(d))throw new StudyError('考试日期格式不正确');s.settings=action.settings;
  }else if(action.type==='resume'){const p=s.cards[cardKey(action.wordId,action.skill)];if(p){p.paused=false;p.failures=0;p.card.due=now.toISOString();p.version++;}

@@ -19,7 +19,7 @@ test('public production: empty DB, shared writes, CAS, idempotency, limits and e
  const read=async()=>{const r=await fetch(origin+'/api/study');assert.equal(r.status,200);return r.json()};
  const post=(body,headers={Origin:origin,'Content-Type':'application/json'})=>fetch(origin+'/api/study',{method:'POST',headers,body:typeof body==='string'?body:JSON.stringify(body)});
  try{
-  const page=await fetch(origin+'/');assert.equal(page.status,200);assert.match(await page.text(),/公开共享/);
+  const page=await fetch(origin+'/');assert.equal(page.status,200);assert.match(await page.text(),/公开共用/);
   snapshot=await read();assert.equal(snapshot.publicShared,true);assert.equal(snapshot.revision,0);
   const a={type:'settings',settings:{...snapshot.state.settings,minutes:17},revision:0,operationId:randomUUID()};
   assert.equal((await post(a,{Origin:'https://evil.test','Content-Type':'application/json'})).status,403);

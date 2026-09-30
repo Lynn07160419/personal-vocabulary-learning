@@ -1,3 +1,5 @@
+import {storyLearningSchema,initialStoryLearning,storyTasks,storyChapterSchema} from './story-learning';
+import {storyBeat} from './story-scenes';
 import { createId } from './id';
 import {writingSchema,initialWriting} from './writing';
 import { createEmptyCard, fsrs, Rating, type Card } from 'ts-fsrs';
@@ -19,7 +21,9 @@ export type Feeling=z.infer<typeof feelingSchema>;
 export const feelingNames:Record<Feeling,string>={easy:'轻松',right:'刚好',hard:'吃力'};
 const feedbackSchema=z.object({sessionId:z.string().uuid(),at:dateString,feeling:feelingSchema,newTarget:z.number().int().min(0).max(10)});
 const settingsSchema=z.object({minutes:z.number().int().min(3).max(30),newLimit:z.number().int().min(0).max(10),listening:z.boolean(),cetDate:z.string().max(10),medicalDate:z.string().max(10)});
-export const stateSchema=z.object({schema:z.literal(1),writing:z.array(writingSchema).max(520).default(initialWriting),campus:campusSchema.default(initialCampus),words:z.array(wordSchema).max(3000),cards:z.record(progressSchema),introduced:z.record(dateString),reviews:z.array(reviewSchema).max(100000),feedback:z.array(feedbackSchema).max(10000).default([]),settings:settingsSchema,operations:z.array(z.string()).max(2000)}).superRefine((s,ctx)=>{
+export const stateSchema=z.object({schema:z.literal(1),storyLearning:storyLearningSchema.default(initialStoryLearning),writing:z.array(writingSchema).max(520).default(initialWriting),campus:campusSchema.default(initialCampus),words:z.array(wordSchema).max(3000),cards:z.record(progressSchema),introduced:z.record(dateString),reviews:z.array(reviewSchema).max(100000),feedback:z.array(feedbackSchema).max(10000).default([]),settings:settingsSchema,operations:z.array(z.string()).max(2000)}).superRefine((s,ctx)=>{
+ for(const e of s.storyLearning.events)if(!s.words.some(w=>w.id===e.wordId))ctx.addIssue({code:'custom',message:'遇词记录引用无效词条'});
+ if(new Set(s.storyLearning.events.map(e=>e.id)).size!==s.storyLearning.events.length)ctx.addIssue({code:'custom',message:'遇词记录 ID 重复'});
  const ids=new Set(s.words.map(w=>w.id));if(ids.size!==s.words.length)ctx.addIssue({code:'custom',message:'词条 ID 重复'});
  for(const k of Object.keys(s.cards)){const [id,skill]=k.split('::');if(!ids.has(id)||!skills.includes(skill as Skill))ctx.addIssue({code:'custom',message:'复习状态引用无效词条'});}
  for(const r of s.reviews)if(!ids.has(r.wordId))ctx.addIssue({code:'custom',message:'答题记录引用无效词条'});
@@ -30,7 +34,7 @@ export const stateSchema=z.object({schema:z.literal(1),writing:z.array(writingSc
 });
 export type StudyState=z.infer<typeof stateSchema>;
 export type Snapshot={revision:number;state:StudyState};
-export const initialState=():StudyState=>({schema:1,writing:initialWriting(),campus:initialCampus(),words:structuredClone(seedWords),cards:{},introduced:{},reviews:[],feedback:[],settings:{minutes:10,newLimit:5,listening:false,cetDate:'',medicalDate:''},operations:[]});
+export const initialState=():StudyState=>({schema:1,storyLearning:initialStoryLearning(),writing:initialWriting(),campus:initialCampus(),words:structuredClone(seedWords),cards:{},introduced:{},reviews:[],feedback:[],settings:{minutes:10,newLimit:5,listening:false,cetDate:'',medicalDate:''},operations:[]});
 export const dayKey=(d:Date)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 export const cardKey=(id:string,skill:Skill)=>id+'::'+skill;
 // Conservative product rules, not a fitted memory model. FSRS still owns due dates.
@@ -86,6 +90,10 @@ export function queue(s:StudyState,deck:Deck|'all',now=new Date(),weak=false):Ta
 }
 const base={operationId:z.string().uuid(),revision:z.number().int().nonnegative()};
 export const actionSchema=z.discriminatedUnion('type',[
+z.object({...base,type:z.literal('story-select'),chapter:storyChapterSchema}),
+z.object({...base,type:z.literal('story-answer'),chapter:storyChapterSchema,step:z.number().int().min(0).max(2),mode:z.enum(['meaning','choice','spelling']).default('spelling'),answer:z.string().trim().min(1).max(2000),hinted:z.boolean(),choice:z.number().int().min(0).max(1)}),
+z.object({...base,type:z.literal('story-next'),chapter:storyChapterSchema,step:z.number().int().min(0).max(2)}),
+z.object({...base,type:z.literal('story-restart'),chapter:storyChapterSchema}),
 z.object({...base,type:z.literal('introduce'),wordId:z.string()}),
 z.object({...base,type:z.literal('review'),wordId:z.string(),skill:z.enum(['meaning','spelling','listening']),cardVersion:z.number().int().nonnegative(),grade:z.number().int().min(1).max(4),answer:z.string().max(2000),hinted:z.boolean(),sessionId:z.string().uuid().optional()}),
 z.object({...base,type:z.literal('feedback'),sessionId:z.string().uuid(),feeling:feelingSchema}),
@@ -101,7 +109,42 @@ export type Action=z.infer<typeof actionSchema>;
 export class StudyError extends Error{constructor(message:string,public status=400){super(message);}}
 export function transition(previous:StudyState,action:Action,now=new Date()):StudyState{
  const s=structuredClone(previous);const w='wordId' in action?s.words.find(w=>w.id===action.wordId):undefined;
- if(action.type==='introduce'){
+ if(s.operations.includes(action.operationId))return s;
+ if(action.type==='story-select'){s.storyLearning.active=action.chapter;
+ }else if(action.type==='story-restart'){s.storyLearning.progress[action.chapter]={flow:'story' as const,stage:0,step:0,ready:false,choice:null};
+ }else if(action.type==='story-next'){
+ const p=s.storyLearning.progress[action.chapter];if(!p||p.step!==action.step||!p.ready)throw new StudyError('请先完成当前故事题目',409);
+ const count=storyTasks[action.chapter].length;
+ s.storyLearning.progress[action.chapter]=p.flow==='story'
+ ?{flow:'story',stage:p.step<count-1?p.stage:Math.min(2,p.stage+1),step:p.step<count-1?p.step+1:p.stage<2?0:count,ready:false,choice:null}
+ :p.stage<2?{stage:p.stage+1,step:p.step,ready:false,choice:p.choice}:{stage:0,step:p.step+1,ready:false,choice:null};
+ }else if(action.type==='story-answer'){
+ const p=s.storyLearning.progress[action.chapter]??{flow:'story' as const,stage:0,step:0,ready:false,choice:null};
+ if(p.step!==action.step||p.ready)throw new StudyError('故事进度已更新，请刷新',409);
+ const mode=action.mode??'spelling';
+ const expectedMode=['meaning','choice','spelling'][p.stage];
+ if((action.mode??'spelling')!==expectedMode)throw new StudyError('请按认识、选词、拼写的顺序学习',409);
+ const task=storyTasks[action.chapter][action.step];
+ let word=s.words.find(w=>normalize(w.term)===normalize(task.term));
+ if(!word){const seed=seedWords.find(w=>normalize(w.term)===normalize(task.term))!;word={...structuredClone(seed),id:createId()};s.words.push(word);}
+ const correct=normalize(action.answer)===normalize(task.term);
+ const earlier=s.storyLearning.events.filter(e=>e.chapter===action.chapter&&e.step===action.step&&new Date(e.at).getTime()>now.getTime()-86400000);
+ const hinted=mode!=='spelling'||action.hinted||!s.introduced[word.id]||earlier.some(e=>!e.correct||e.hinted);
+ const key=cardKey(word.id,'spelling'),progress=s.cards[key];
+ const newAllowed=Object.values(s.introduced).filter(v=>dayKey(new Date(v))===dayKey(now)).length<adaptivePlan(s,now).newTarget;
+ const scheduled=mode==='spelling'&&(!s.introduced[word.id]?newAllowed:!progress||new Date(progress.card.due)<=now)&&!progress?.paused;
+ if(scheduled){
+ s.introduced[word.id]??=now.toISOString();
+ const old=progress?.card;const grade=correct&&!hinted?3:1;
+ const input=old?{...old,due:new Date(old.due),last_review:old.last_review?new Date(old.last_review):undefined}:createEmptyCard(now);
+ const next=scheduler.next(input as Card,now,grade as Rating.Again|Rating.Good).card;
+ const failures=grade===3?0:(progress?.failures??0)+1;
+ s.cards[key]={card:JSON.parse(JSON.stringify(next)),failures,paused:failures>=3,version:(progress?.version??0)+1};
+ s.reviews.push({id:action.operationId,wordId:word.id,skill:'spelling',at:now.toISOString(),grade,independent:grade===3,delayed:!!old?.last_review&&now.getTime()-new Date(old.last_review).getTime()>=86400000,answer:action.answer,hinted});
+ }
+ s.storyLearning.events.push({id:action.operationId,chapter:action.chapter,step:action.step,wordId:word.id,term:word.term,sentence:p.flow==='story'?storyBeat(action.chapter,action.step,p.stage).sentence:task.sentence.replace('____',task.term),answer:action.answer,mode:action.mode??'spelling',correct,hinted,scheduled,at:now.toISOString()});
+ s.storyLearning.active=action.chapter;s.storyLearning.progress[action.chapter]={...p,ready:true,choice:action.choice};
+ }else if(action.type==='introduce'){
  if(!w||!w.meaning.trim())throw new StudyError('请先完善这个词的释义');
  if(!s.introduced[w.id]){
  const count=Object.values(s.introduced).filter(v=>dayKey(new Date(v))===dayKey(now)).length;

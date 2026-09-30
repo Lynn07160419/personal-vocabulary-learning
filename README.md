@@ -1,8 +1,30 @@
-## ECS 服务器版
-
-本地服务器迁移说明见 [deploy/SERVER.md](deploy/SERVER.md)，进度见 [SERVER_MIGRATION_STATUS.md](SERVER_MIGRATION_STATUS.md)。以下为原 Sites 版本说明，不能当作 ECS 部署步骤。
-
 # 拾词 · 六级与医学英语
+
+## 当前服务器版
+
+Node.js + 本地 SQLite。部署方式、数据目录、登录／公开共用配置见 [deploy/SERVER.md](deploy/SERVER.md)。词库 Markdown 见 [词库.md](词库.md)。请勿把运行中的数据库、环境文件或学习数据提交到 Git。
+
+目前包含六篇连续互动故事，每篇三个目标词、九段情节：先通过对话理解，再在新情境中选择完整回应，最后通过留言、交接或问答练习拼写。背景与提示使用中文，人物对话和选项使用英文。
+
+| 章节 | 故事 | 目标词 |
+| --- | --- | --- |
+| 1 | 夜深之后 | evidence、privacy、assess |
+| 2 | 雨后的实验室 | observation、reliable、pinpoint |
+| 3 | 药房里的一张便签 | prescription、regimen、pinpoint |
+| 4 | 图书馆里的微光 | bacterial、replicate、glimmer |
+| 5 | 雨声里的录音室 | dental、procedure、consent |
+| 6 | 闭展前的最后一页 | resistant、immune response、combat |
+
+- 故事进度及遇词记录通过原有版本检查和幂等机制保存；旧版逐词进度可继续，也可重读新版故事，保留历史记录。
+- 划选单词或短语可查释义、收藏原句；优先本地词库，主动点击翻译时向 MyMemory 发送选中文字。
+- 今日遇词记录故事原句与练习情况；补充复习继续使用 FSRS。初见、提示后的练习不当作长期掌握。
+- 手机使用三列导航和可滚动的划词弹窗。保留词库管理、每周练笔及备份恢复。
+
+验证命令：`npm run typecheck`、`npm run test:unit`、`npm run build:server -- --webpack`、`npm run test:public`、`npm run test:server`。后两项使用本地临时数据库和 3100 端口，需依次执行并确保端口空闲。
+
+## 原 Sites 版本历史说明
+
+以下内容保留作历史设计参考，描述的是旧界面与旧托管方式，不能当作当前 ECS 部署步骤。迁移记录见 [SERVER_MIGRATION_STATUS.md](SERVER_MIGRATION_STATUS.md)。
 
 仅供所有者使用的个人词汇网页。学习记录保存在 Sites D1，浏览器存储只保存尚未同步的操作草稿。没有实时 AI 请求、广告、排行榜或断签惩罚。
 

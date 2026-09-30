@@ -1,3 +1,4 @@
+import {studyPlanSchema,initialStudyPlan,calendarDate,diagnosticInputSchema,diagnosticSchema,taskIdSchema,planForDate,PLAN_END} from './study-plan';
 import {storyLearningSchema,initialStoryLearning,storyTasks,storyChapterSchema} from './story-learning';
 import {storyBeat} from './story-scenes';
 import { createId } from './id';
@@ -21,7 +22,7 @@ export type Feeling=z.infer<typeof feelingSchema>;
 export const feelingNames:Record<Feeling,string>={easy:'轻松',right:'刚好',hard:'吃力'};
 const feedbackSchema=z.object({sessionId:z.string().uuid(),at:dateString,feeling:feelingSchema,newTarget:z.number().int().min(0).max(10)});
 const settingsSchema=z.object({minutes:z.number().int().min(3).max(30),newLimit:z.number().int().min(0).max(10),listening:z.boolean(),cetDate:z.string().max(10),medicalDate:z.string().max(10)});
-export const stateSchema=z.object({schema:z.literal(1),storyLearning:storyLearningSchema.default(initialStoryLearning),writing:z.array(writingSchema).max(520).default(initialWriting),campus:campusSchema.default(initialCampus),words:z.array(wordSchema).max(3000),cards:z.record(progressSchema),introduced:z.record(dateString),reviews:z.array(reviewSchema).max(100000),feedback:z.array(feedbackSchema).max(10000).default([]),settings:settingsSchema,operations:z.array(z.string()).max(2000)}).superRefine((s,ctx)=>{
+export const stateSchema=z.object({schema:z.literal(1),studyPlan:studyPlanSchema.default(initialStudyPlan),storyLearning:storyLearningSchema.default(initialStoryLearning),writing:z.array(writingSchema).max(520).default(initialWriting),campus:campusSchema.default(initialCampus),words:z.array(wordSchema).max(3000),cards:z.record(progressSchema),introduced:z.record(dateString),reviews:z.array(reviewSchema).max(100000),feedback:z.array(feedbackSchema).max(10000).default([]),settings:settingsSchema,operations:z.array(z.string()).max(2000)}).superRefine((s,ctx)=>{
  for(const e of s.storyLearning.events)if(!s.words.some(w=>w.id===e.wordId))ctx.addIssue({code:'custom',message:'遇词记录引用无效词条'});
  if(new Set(s.storyLearning.events.map(e=>e.id)).size!==s.storyLearning.events.length)ctx.addIssue({code:'custom',message:'遇词记录 ID 重复'});
  const ids=new Set(s.words.map(w=>w.id));if(ids.size!==s.words.length)ctx.addIssue({code:'custom',message:'词条 ID 重复'});
@@ -34,7 +35,7 @@ export const stateSchema=z.object({schema:z.literal(1),storyLearning:storyLearni
 });
 export type StudyState=z.infer<typeof stateSchema>;
 export type Snapshot={revision:number;state:StudyState};
-export const initialState=():StudyState=>({schema:1,storyLearning:initialStoryLearning(),writing:initialWriting(),campus:initialCampus(),words:structuredClone(seedWords),cards:{},introduced:{},reviews:[],feedback:[],settings:{minutes:10,newLimit:5,listening:false,cetDate:'',medicalDate:''},operations:[]});
+export const initialState=():StudyState=>({schema:1,studyPlan:initialStudyPlan(),storyLearning:initialStoryLearning(),writing:initialWriting(),campus:initialCampus(),words:structuredClone(seedWords),cards:{},introduced:{},reviews:[],feedback:[],settings:{minutes:10,newLimit:5,listening:false,cetDate:'',medicalDate:''},operations:[]});
 export const dayKey=(d:Date)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 export const cardKey=(id:string,skill:Skill)=>id+'::'+skill;
 // Conservative product rules, not a fitted memory model. FSRS still owns due dates.
@@ -90,6 +91,9 @@ export function queue(s:StudyState,deck:Deck|'all',now=new Date(),weak=false):Ta
 }
 const base={operationId:z.string().uuid(),revision:z.number().int().nonnegative()};
 export const actionSchema=z.discriminatedUnion('type',[
+z.object({...base,type:z.literal('plan-start'),date:calendarDate}),
+z.object({...base,type:z.literal('plan-task'),date:calendarDate,taskId:taskIdSchema,done:z.boolean()}),
+z.object({...base,type:z.literal('save-diagnostic'),entry:diagnosticInputSchema,expectedVersion:z.number().int().nonnegative()}),
 z.object({...base,type:z.literal('story-select'),chapter:storyChapterSchema}),
 z.object({...base,type:z.literal('story-answer'),chapter:storyChapterSchema,step:z.number().int().min(0).max(2),mode:z.enum(['meaning','choice','spelling']).default('spelling'),answer:z.string().trim().min(1).max(2000),hinted:z.boolean(),choice:z.number().int().min(0).max(1)}),
 z.object({...base,type:z.literal('story-next'),chapter:storyChapterSchema,step:z.number().int().min(0).max(2)}),
@@ -110,7 +114,22 @@ export class StudyError extends Error{constructor(message:string,public status=4
 export function transition(previous:StudyState,action:Action,now=new Date()):StudyState{
  const s=structuredClone(previous);const w='wordId' in action?s.words.find(w=>w.id===action.wordId):undefined;
  if(s.operations.includes(action.operationId))return s;
- if(action.type==='story-select'){s.storyLearning.active=action.chapter;
+ if(action.type==='plan-start'){
+ if(s.studyPlan.startDate)throw new StudyError('计划已开始，现有记录保留',409);
+ if(action.date<'2026-09-30'||action.date>PLAN_END)throw new StudyError(`开始日期须在 2026-09-30 至 ${PLAN_END} 之间`);
+ s.studyPlan.startDate=action.date;
+ }else if(action.type==='plan-task'){
+ if(action.date>dayKey(now)||!planForDate(s.studyPlan.startDate,action.date).tasks.some(t=>t.id===action.taskId))throw new StudyError('只能记录已开始日期的计划任务');
+ let day=s.studyPlan.days.find(d=>d.date===action.date);if(!day){day={date:action.date,done:[]};s.studyPlan.days.push(day);}
+ day.done=action.done?[...new Set([...day.done,action.taskId])]:day.done.filter(id=>id!==action.taskId);
+ }else if(action.type==='save-diagnostic'){
+ const old=s.studyPlan.diagnostics.find(d=>d.id===action.entry.id);
+ if((old?.version??0)!==action.expectedVersion)throw new StudyError('这份诊断已更新，请保留草稿并载入已保存版本后再编辑',409);
+ if(action.entry.date>dayKey(now))throw new StudyError('实际练习日期不能晚于今天');
+ const parsed=diagnosticSchema.safeParse({...action.entry,version:(old?.version??0)+1,updatedAt:now.toISOString()});
+ if(!parsed.success)throw new StudyError('诊断数据无效：检查日期、答对数与总题数');
+ if(old)s.studyPlan.diagnostics[s.studyPlan.diagnostics.indexOf(old)]=parsed.data;else{if(s.studyPlan.diagnostics.length>=200)throw new StudyError('诊断记录已达到 200 份，请先导出整理');s.studyPlan.diagnostics.push(parsed.data);}
+ }else if(action.type==='story-select'){s.storyLearning.active=action.chapter;
  }else if(action.type==='story-restart'){s.storyLearning.progress[action.chapter]={flow:'story' as const,stage:0,step:0,ready:false,choice:null};
  }else if(action.type==='story-next'){
  const p=s.storyLearning.progress[action.chapter];if(!p||p.step!==action.step||!p.ready)throw new StudyError('请先完成当前故事题目',409);

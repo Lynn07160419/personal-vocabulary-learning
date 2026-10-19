@@ -2,6 +2,18 @@
 
 ## 当前服务器版
 
+2026-10-19 更新请按 [保留服务器笔记和进度的部署步骤](deploy/UPDATE-2026-10-19.md) 操作。词库增量同步不会覆盖已有词条；服务器使用 `npm run start:server`，不要使用 macOS 本地启动入口。
+
+### 本机日常使用（2026-10-19）
+
+双击项目里的 `启动背词网页.command`，或运行 `npm start` / `npm run start:local`。地址固定为 http://127.0.0.1:3200/ 。代码更新后先执行 `npm run build:server -- --webpack`。
+
+学习数据库固定在 `/Users/lynn/Library/Application Support/personal-vocabulary-learning/app.sqlite`，不放入 `/tmp` 或源码目录。启动入口拒绝其他数据目录、符号链接重定向和缺失的学习库，不会悄悄另建空库。
+
+每次启动、每次写入前，使用 SQLite 在线备份（包含 WAL）在同目录的 `backups/automatic/` 留存完整数据库；备份失败则不执行该次写入。备份不会自动清理，旧版本不被覆盖。已保存的最新状态在主数据库，写前备份保留上一个版本；未提交的浏览器草稿仍需点击保存，不能当作已入库的学习记录。恢复前先停止服务，校验备份并保留现有数据库，不能直接覆盖运行中的 SQLite。
+
+临时数据目录默认拒绝；仅隔离测试显式使用 `ALLOW_EPHEMERAL_TEST_DATA=1`。本地日常启动强制关闭此开关。新增检查：`npm run test:persistence`。
+
 Node.js + 本地 SQLite。部署方式、数据目录、登录／公开共用配置见 [deploy/SERVER.md](deploy/SERVER.md)。词库 Markdown 见 [词库.md](词库.md)。请勿把运行中的数据库、环境文件或学习数据提交到 Git。
 
 目前包含六篇连续互动故事，每篇三个目标词、九段情节：先通过对话理解，再在新情境中选择完整回应，最后通过留言、交接或问答练习拼写。背景与提示使用中文，人物对话和选项使用英文。

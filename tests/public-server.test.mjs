@@ -8,7 +8,7 @@ import {randomUUID} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 const origin='http://127.0.0.1:3100';
 async function start(dir){
- const child=spawn(process.execPath,['scripts/start-server.mjs'],{env:{...process.env,APP_DATA_DIR:dir,APP_ORIGIN:origin,PUBLIC_SHARED_MODE:'1',PORT:'3100'},stdio:['ignore','pipe','pipe']});
+ const child=spawn(process.execPath,['scripts/start-server.mjs'],{env:{...process.env,APP_DATA_DIR:dir,APP_ORIGIN:origin,PUBLIC_SHARED_MODE:'1',PORT:'3100',ALLOW_EPHEMERAL_TEST_DATA:'1'},stdio:['ignore','pipe','pipe']});
  let logs='';child.stdout.on('data',v=>logs+=v);child.stderr.on('data',v=>logs+=v);
  for(let i=0;i<100;i++){if(child.exitCode!==null)throw Error(logs);try{if((await fetch(origin+'/api/health')).ok)return child;}catch{}await new Promise(r=>setTimeout(r,100));}child.kill();throw Error(logs);
 }

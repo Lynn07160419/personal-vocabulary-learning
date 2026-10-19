@@ -1,3 +1,5 @@
+import {medicalCourseSupplement} from './medical-course-supplement';
+import {medicalLesson4} from './medical-lesson4';
 export type Deck = 'medical' | 'cet6';
 export type Skill = 'meaning' | 'spelling' | 'listening';
 export interface Word { id:string; term:string; meaning:string; pos:string; decks:Deck[]; examples:string[]; collocation:string; roots:string; variants:string[]; note:string; source:string; }
@@ -313,7 +315,9 @@ symbiosis:'共生是紧密的种间关系，不必然意味着双方都获益。
 correlation:'相关不代表因果；与 causation 对照学习。'
 };
 function parseRows(raw:string,deck:Deck):Word[]{return raw.trim().split('\n').filter(Boolean).map(row=>{const [term,pos,meaning,collocation,...examples]=row.split('|');return {id:deck+'-'+normalize(term).replace(/[^a-z0-9]+/g,'-'),term,pos,meaning,collocation,examples,roots:roots[term]??'',variants:variants[term]??[],decks:[deck],note:'',source:deck==='medical'?'课程词表（184 项）；释义与例句为学习用编辑内容':'通用学术词汇起步包（60 项），非完整官方六级词表'};});}
-export const seedWords:Word[]=[...parseRows(medical,'medical'),...parseRows(cet,'cet6')];
+const baseWords:Word[]=[...parseRows(medical,'medical'),...parseRows(cet,'cet6')];
+const lessonWords:Word[]=[...baseWords,...medicalLesson4.filter(w=>!baseWords.some(existing=>normalize(existing.term)===normalize(w.term)))];
+export const seedWords:Word[]=[...lessonWords,...medicalCourseSupplement.filter(w=>!lessonWords.some(existing=>normalize(existing.term)===normalize(w.term)))];
 export const scenes=[
 {title:'一份校园调查，不止一个答案',deck:'cet6',words:['evidence','privacy','allocate','equity'],text:'The student council needs evidence before changing library hours. A survey can help, but it must protect privacy. With a limited budget, the council has to allocate resources carefully. Students ask whether the plan promotes equity, not just convenience.',question:'有限的预算需要怎样处理？请回忆“分配”对应的动词。',answer:'allocate',hint:'以 a 开头；常与 resources 或 funds 搭配。',explanation:'allocate resources 表示分配资源。故事里，委员会需要决定有限的资源用在哪里。'},
 {title:'好用的工具，也要问为什么',deck:'medical',words:['algorithm','bias','transparent','informed decision'],text:'A campus clinic is testing an algorithm. Before using it, students ask whether its data contain bias. They want a transparent explanation of its limits so that people can make an informed decision.',question:'“偏差、偏见”对应哪个词？',answer:'bias',hint:'四个字母，以 b 开头。',explanation:'bias 可以出现在数据、抽样或判断中；不能仅凭工具看起来先进就忽略它。'},

@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {spawn,spawnSync} from 'node:child_process';
 import {randomBytes,randomUUID} from 'node:crypto';
 const dir=mkdtempSync(join(tmpdir(),'vocabulary-test-'));
-process.env.APP_DATA_DIR=dir;process.env.APP_ORIGIN='http://127.0.0.1:3100';process.env.ALLOW_LOCAL_HTTP='1';
+process.env.APP_DATA_DIR=dir;process.env.APP_ORIGIN='http://127.0.0.1:3100';process.env.ALLOW_LOCAL_HTTP='1';process.env.ALLOW_EPHEMERAL_TEST_DATA='1';
 const {database,backupDatabase,config}=await import('../server/database.mjs');
 const {passwordHash,verifyPassword,session,issueSession,cookie}=await import('../server/security.mjs');
 const password=randomBytes(24).toString('hex');

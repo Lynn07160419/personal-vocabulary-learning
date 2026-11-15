@@ -7,13 +7,13 @@ export const dynamic='force-dynamic';
 const json=(value:unknown,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'private, no-store'}});
 export async function GET(req:Request){
  try{if(!config().publicShared&&!session(req.headers))return json({error:'请先登录'},401);if(!allowRequest(false))return json({error:'请求频繁，请稍后重试'},429);return json({...readRoots(),csrf:config().publicShared?undefined:session(req.headers)?.csrf});}
- catch{return json({error:'无法读取本地记录。现有数据库未被替换，请检查本地服务。'},503);}
+ catch{return json({error:'无法读取学习记录。现有数据库未被替换，请检查学习服务。'},503);}
 }
 export async function POST(req:Request){
  try{
   const shared=config().publicShared;
   if(!shared&&!session(req.headers))return json({error:'请先登录'},401);
-  if(shared?(req.headers.get('origin')!==config().origin||req.headers.get('sec-fetch-site')==='cross-site'):!validWrite(req.headers))return json({error:'请求来源不匹配，请从本机页面重试'},403);
+  if(shared?(req.headers.get('origin')!==config().origin||req.headers.get('sec-fetch-site')==='cross-site'):!validWrite(req.headers))return json({error:'请求来源不匹配，请从当前学习页面重试'},403);
   if(!allowRequest(true))return json({error:'保存过快，请稍后重试'},429);
   if(!req.headers.get('content-type')?.includes('application/json'))return json({error:'只接受 JSON'},415);
   const raw=await readLimitedBody(req,12500000);if(raw===null)return json({error:'备份文件过大'},413);

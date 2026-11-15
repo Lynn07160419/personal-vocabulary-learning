@@ -6,4 +6,4 @@ import RootsNotebook from './roots-notebook';
 import './roots.css';
 export const dynamic='force-dynamic';
 export const metadata={title:'词根词缀 · 第三、四单元 | 拾词',description:'看懂英文，听懂词义。第三、四单元词根词缀与例词学习。'};
-export default async function RootsPage(){if(!config().publicShared&&!session(await headers()))redirect('/login');return <RootsNotebook/>;}
+export default async function RootsPage(){const settings=config();if(!settings.publicShared&&!session(await headers()))redirect('/login');return <RootsNotebook local={['localhost','127.0.0.1','[::1]'].includes(new URL(settings.origin).hostname)}/>;}

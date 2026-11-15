@@ -74,6 +74,7 @@ test('organ roots use verified sources, link existing lesson words and exclude s
  }
  assert(distractorsFor(rootItemMap.get('root-nephro')!).some(i=>i.id==='root-neuro'));
  assert(rootItemMap.get('root-cysto')!.sources.some(s=>s.unit===2&&s.page===31));
- assert.equal(rootItemMap.get('word-autopsy')!.meaning,rootItemMap.get('word-necropsy')!.meaning);
+ assert.equal(rootItemMap.get('word-autopsy')!.meaning,'尸检');
+ assert.equal(rootItemMap.get('word-necropsy')!.meaning,'尸体解剖');
  assert.equal(rootItemMap.get('word-necropsy')!.sources[0].meaning,'尸体解剖');
 });

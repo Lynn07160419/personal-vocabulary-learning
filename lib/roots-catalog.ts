@@ -9,8 +9,8 @@ export const rootGroups:RootGroup[]=[...source.groups,...supplement.groups];
 export const focusRootIds=supplement.groups.map(g=>g.id);
 export const sourceURL=source.source;
 const corrections:Record<string,{term?:string;meaning?:string;note:string;reference?:string}>={
- autopsy:{meaning:'尸检；尸体解剖',note:'auto-（自己）+ -opsy（观察、检查），原意为“亲自查看”，后来用于尸检。课件译作“尸检”；与 necropsy 的“尸体解剖”是近义表达，不据此硬分对错。',reference:'https://pmc.ncbi.nlm.nih.gov/articles/PMC11790747/'},
- necropsy:{meaning:'尸检；尸体解剖',note:'necr/o（死亡、尸体）+ -opsy（观察、检查）。课件译作“尸体解剖”；与 autopsy 的“尸检”是近义表达。二者共用 -opsy，前面的词根不同。',reference:'https://www.tabers.com/tabersonline/view/Tabers-Dictionary/768749/all/autopsy'},
+ autopsy:{note:'课件拆分为 auto- + -opsy，释义为“尸检”。auto- 表示自己，-opsy 表示观察、检查；本词原意是“亲自查看”，后来用于尸检。',reference:'https://pmc.ncbi.nlm.nih.gov/articles/PMC11790747/'},
+ necropsy:{note:'课件拆分为 necr/o + -opsy，释义为“尸体解剖”。necr/o 表示死亡、尸体，-opsy 表示观察、检查；与 autopsy 共用 -opsy，前面的词根不同。',reference:'https://www.tabers.com/tabersonline/view/Tabers-Dictionary/768749/all/autopsy'},
  encephalogram:{meaning:'脑部 X 射线图像',note:'课件写作“脑电图”。词典中的 encephalogram 指脑部 X 射线图像；脑电活动记录是 electroencephalogram（EEG）。',reference:'https://www.merriam-webster.com/medical/encephalogram'},
  oncocyte:{meaning:'嗜酸性颗粒细胞',note:'课件泛译为“肿瘤细胞”；医学词典的 oncocyte 特指嗜酸性颗粒细胞，不等于所有肿瘤细胞。',reference:'https://www.merriam-webster.com/medical/oncocyte'},
  mutagene:{term:'mutagen',meaning:'诱变剂；致突变因子',note:'课件 -gene 组写作 mutagene；这里与同课件中的标准常用形式 mutagen 合并练习，原写法保留在来源中。',reference:'https://www.cancer.gov/publications/dictionaries/cancer-terms/def/mutagen'},

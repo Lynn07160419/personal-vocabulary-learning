@@ -76,19 +76,53 @@ export function remainingRootRound(ids:string[],skill:RootSkill,state:RootsState
  const linked=linkedRootReviews(state,skill),latest=new Map(state.events.filter(e=>e.skill===skill).map(e=>[e.itemId,e]));
  return ids.filter(id=>{const e=latest.get(id);return !e||e.grade<=2||e.assisted||!!linked[id];});
 }
-// Quiz cramming uses actual feedback, not dates. FSRS history stays intact.
-export function cramRootQueue(state:RootsState,filter:RootFilter,limit=10){
- const all=filteredRoots(filter),needed=new Set(remainingRootRound(all.map(i=>i.id),filter.skill,state));
- const latest=new Map(state.events.filter(e=>e.skill===filter.skill).map(e=>[e.itemId,e]));
- const focus=focusedRootReviews(state,filter.skill),linked=linkedRootReviews(state,filter.skill);
- const weak=all.filter(i=>needed.has(i.id)&&latest.has(i.id)).sort((a,b)=>latest.get(a.id)!.at.localeCompare(latest.get(b.id)!.at));
- const priority=[...all.filter(i=>focus.has(i.id)),...weak,...all.filter(i=>linked[i.id])];
- return [...new Map([...priority,...all.filter(i=>needed.has(i.id))].map(i=>[i.id,i])).values()].slice(0,limit);
+export const CRAM_GAP_ITEMS=5;
+export const CRAM_GAP_MS=120000;
+function cramSpacing(state:RootsState,now:Date){
+ // Reading and listening can both expose a meaning; changing modes must not
+ // bypass the short gap. Count distinct other items, never duplicate clicks.
+ const last=new Map(state.events.map((e,index)=>[e.itemId,{event:e,index}]));
+ return (id:string,planned:string[]=[])=>{
+  const previous=last.get(id);if(!previous||+now-new Date(previous.event.at).getTime()>=CRAM_GAP_MS)return true;
+  const others=new Set(planned.filter(other=>other!==id));
+  for(let n=state.events.length-1;n>previous.index&&others.size<CRAM_GAP_ITEMS;n--)if(state.events[n].itemId!==id)others.add(state.events[n].itemId);
+  return others.size>=CRAM_GAP_ITEMS;
+ };
 }
-export function cramRootStats(state:RootsState,filter:RootFilter){
+export function availableCramRound(ids:string[],skill:RootSkill,state:RootsState,now=new Date()){
+ const ready=cramSpacing(state,now);
+ return remainingRootRound(ids,skill,state).filter(id=>ready(id));
+}
+export function continueCramRound(ids:string[],skill:RootSkill,state:RootsState,now=new Date()){
+ const needed=remainingRootRound(ids,skill,state),ready=cramSpacing(state,now),index=needed.findIndex(id=>ready(id));
+ // Defer recently answered items, rather than dropping later planned reviews.
+ return index<0?[]:[...needed.slice(index),...needed.slice(0,index)];
+}
+type CramQueueOptions={now?:Date;random?:()=>number;preferredIds?:string[]};
+// Shuffle within each pool, then alternate new and reviewed material. Planned
+// intervening questions may release a recent item later in this same round;
+// the client checks the real shared history again before displaying it.
+export function cramRootQueue(state:RootsState,filter:RootFilter,limit=10,options:CramQueueOptions={}){
+ const random=options.random??Math.random,ready=cramSpacing(state,options.now??new Date());
+ const all=filteredRoots(filter),needed=new Set(remainingRootRound(all.map(i=>i.id),filter.skill,state));
+ const seen=new Set(state.events.filter(e=>e.skill===filter.skill).map(e=>e.itemId));
+ const preferred=new Set([...options.preferredIds??[],...focusedRootReviews(state,filter.skill)]);
+ const shuffle=(items:RootItem[])=>{const result=[...items];for(let n=result.length-1;n>0;n--){const j=Math.floor(random()*(n+1));[result[n],result[j]]=[result[j],result[n]];}return result;};
+ const pool=(fresh:boolean)=>{const items=all.filter(i=>needed.has(i.id)&&!seen.has(i.id)===fresh);return [...shuffle(items.filter(i=>preferred.has(i.id))),...shuffle(items.filter(i=>!preferred.has(i.id)))];};
+ const fresh=pool(true),review=pool(false),result:RootItem[]=[];
+ let wantNew=random()<0.5;
+ while(result.length<limit){
+  const planned=result.map(i=>i.id),nextNew=fresh.findIndex(i=>ready(i.id,planned)),nextReview=review.findIndex(i=>ready(i.id,planned));
+  if(nextNew<0&&nextReview<0)break;
+  const takeNew=nextNew>=0&&(wantNew||nextReview<0),items=takeNew?fresh:review,index=takeNew?nextNew:nextReview;
+  result.push(items.splice(index,1)[0]);wantNew=!takeNew;
+ }
+ return result;
+}
+export function cramRootStats(state:RootsState,filter:RootFilter,now=new Date()){
  const all=filteredRoots(filter),remaining=remainingRootRound(all.map(i=>i.id),filter.skill,state);
  const seen=new Set(state.events.filter(e=>e.skill===filter.skill).map(e=>e.itemId));
- return {total:all.length,mastered:all.length-remaining.length,remaining:remaining.length,unseen:remaining.filter(id=>!seen.has(id)).length};
+ return {total:all.length,mastered:all.length-remaining.length,remaining:remaining.length,unseen:remaining.filter(id=>!seen.has(id)).length,cooling:remaining.length-availableCramRound(remaining,filter.skill,state,now).length};
 }
 export function rootStats(state:RootsState,skill:RootSkill,now=new Date(),filter:Pick<RootFilter,'unit'|'kind'>={unit:0,kind:'all'}){
  const items=filteredRoots({...filter,skill});

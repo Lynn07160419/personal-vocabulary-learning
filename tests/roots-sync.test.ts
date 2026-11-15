@@ -26,7 +26,8 @@ test('cramming revisits incomplete recall without dates and excludes completed r
  const filter={unit:0,kind:'word' as const,skill:'reading' as const};
  const queue=cramRootQueue(state,filter);
  assert.equal(queue.length,10);assert.equal(new Set(queue.map(i=>i.id)).size,10);
- assert.deepEqual(queue.slice(0,2).map(i=>i.id).sort(),['word-neuralgia','word-neurosis'].sort());
+ assert(queue.some(i=>i.id==='word-neuralgia'));assert(queue.some(i=>i.id==='word-neurosis'));
+ assert(Math.abs(queue.findIndex(i=>i.id==='word-neuralgia')-queue.findIndex(i=>i.id==='word-neurosis'))>=2);
  assert(!queue.some(i=>i.id==='word-neurology'));
  assert.deepEqual(remainingRootRound(['word-neurology','word-neuralgia'],'reading',state),['word-neuralgia']);
  assert.deepEqual(remainingRootRound(['word-neurology'],'listening',state),['word-neurology']);
@@ -37,5 +38,5 @@ test('cramming revisits incomplete recall without dates and excludes completed r
  assert.equal(cramRootQueue(complete,filter).length,0);assert.equal(cramRootStats(complete,filter).remaining,0);
  // A hint is still incomplete, even if the requested grade was positive.
  complete=applyRootsAction(complete,{...action('word-neurology'),assisted:true,cardVersion:complete.cards[rootsKey('word-neurology','reading')].version},now);
- assert.deepEqual(cramRootQueue(complete,filter).map(i=>i.id),['word-neurology']);
+ assert.deepEqual(cramRootQueue(complete,filter,10,{now:new Date(+now+120000)}).map(i=>i.id),['word-neurology']);
 });

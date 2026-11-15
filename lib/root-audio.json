@@ -1,0 +1,50 @@
+{
+  "root-neuro": {
+    "src": "/pronunciation/roots/root-neuro.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/neuro",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "neuro-",
+    "remoteUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/usa/usa30/usa30087.mp3"
+  },
+  "root-cerebro": {
+    "src": "/pronunciation/roots/root-cerebro.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/cerebro",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "cerebro-",
+    "remoteUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/ces/cespu/cespus000200.mp3"
+  },
+  "root-cranio": {
+    "src": "/pronunciation/roots/root-cranio.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/cranio",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "cranio-",
+    "remoteUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus07/eus07106.mp3"
+  },
+  "root-onco": {
+    "src": "/pronunciation/roots/root-onco.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/onco",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "onco-",
+    "remoteUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus41/eus41304.mp3"
+  },
+  "root-ectomy": {
+    "src": "/pronunciation/roots/root-ectomy.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/ectomy",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "-ectomy",
+    "remoteUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo11/cdo1121usecto1522.mp3"
+  },
+  "root-ous": {
+    "src": "/pronunciation/roots/root-ous.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/ous",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "-ous",
+    "remoteUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/usa/usa31/usa31347.mp3"
+  }
+}

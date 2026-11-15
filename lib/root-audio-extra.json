@@ -1,0 +1,62 @@
+{
+  "root-logical": {
+    "src": "/pronunciation/roots/root-logical.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/-logical",
+    "sourceName": "Lingua Libre · Vealhurl (CC BY-SA 4.0)",
+    "accent": "UK (Southern England)",
+    "headword": "-logical",
+    "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/82/LL-Q1860_%28eng%29-Vealhurl--logical.wav/LL-Q1860_%28eng%29-Vealhurl--logical.wav.mp3",
+    "attribution": "Vealhurl, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original recording; Wikimedia MP3 transcode, no audio edits.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl--logical.wav"
+  },
+  "root-hypo": {
+    "src": "/pronunciation/roots/root-hypo.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/hypo-",
+    "sourceName": "Lingua Libre · Vealhurl (CC BY-SA 4.0)",
+    "accent": "UK (Southern England)",
+    "headword": "hypo-",
+    "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/LL-Q1860_%28eng%29-Vealhurl-hypo-.wav/LL-Q1860_%28eng%29-Vealhurl-hypo-.wav.mp3",
+    "attribution": "Vealhurl, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original recording; Wikimedia MP3 transcode, no audio edits.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-hypo-.wav"
+  },
+  "root-graphy": {
+    "src": "/pronunciation/roots/root-graphy.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/-graphy",
+    "sourceName": "Lingua Libre · Vealhurl (CC BY-SA 4.0)",
+    "accent": "UK (Southern England)",
+    "headword": "-graphy",
+    "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c0/LL-Q1860_%28eng%29-Vealhurl--graphy.wav/LL-Q1860_%28eng%29-Vealhurl--graphy.wav.mp3",
+    "attribution": "Vealhurl, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original recording; Wikimedia MP3 transcode, no audio edits.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl--graphy.wav"
+  },
+  "root-tomy": {
+    "src": "/pronunciation/roots/root-tomy.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/-tomy",
+    "sourceName": "Lingua Libre · Vealhurl (CC BY-SA 4.0)",
+    "accent": "UK (Southern England)",
+    "headword": "-tomy",
+    "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/LL-Q1860_%28eng%29-Vealhurl--tomy.wav/LL-Q1860_%28eng%29-Vealhurl--tomy.wav.mp3",
+    "attribution": "Vealhurl, Lingua Libre / Wikimedia Commons, CC BY-SA 4.0. Original recording; Wikimedia MP3 transcode, no audio edits.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl--tomy.wav"
+  },
+  "root-radio": {
+    "src": "/pronunciation/roots/root-radio.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/radio-",
+    "sourceName": "Lingua Libre · Flame, not lame (CC0 1.0)",
+    "accent": "English",
+    "headword": "radio-",
+    "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c0/LL-Q1860_%28eng%29-Flame%2C_not_lame-radio-.wav/LL-Q1860_%28eng%29-Flame%2C_not_lame-radio-.wav.mp3",
+    "attribution": "Flame, not lame, Lingua Libre / Wikimedia Commons, CC0 1.0. Original recording; Wikimedia MP3 transcode, no audio edits.",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-radio-.wav"
+  }
+}

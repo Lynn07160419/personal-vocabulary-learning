@@ -1,0 +1,941 @@
+{
+  "source": "https://my.feishu.cn/wiki/KDTgwSHtkiyvnZkDnxecpTsLnuc",
+  "extractedAt": "2026-11-15",
+  "groups": [
+    {
+      "id": "root-neuro",
+      "form": "neur/o",
+      "meaning": "神经；神经系统",
+      "kind": "词根",
+      "unit": 3,
+      "page": 188,
+      "preview": 76,
+      "originalHeading": "🧬 neur/o (nerve; nervous system) – relating to nerves or the nervous system",
+      "words": [
+        {
+          "term": "neurology",
+          "breakdown": "neur/o + -logy",
+          "meaning": "神经学"
+        },
+        {
+          "term": "neurosis",
+          "breakdown": "neur/o + -osis",
+          "meaning": "神经官能症"
+        },
+        {
+          "term": "neuron",
+          "breakdown": "neur/o + -on",
+          "meaning": "神经元"
+        },
+        {
+          "term": "neurotoxin",
+          "breakdown": "neur/o + toxin",
+          "meaning": "神经毒素"
+        }
+      ]
+    },
+    {
+      "id": "root-cerebro",
+      "form": "cerebr/o",
+      "meaning": "脑，尤指大脑",
+      "kind": "词根",
+      "unit": 3,
+      "page": 189,
+      "preview": 77,
+      "originalHeading": "🧠 cerebr/o (brain) – relating to the cerebrum or brain",
+      "words": [
+        {
+          "term": "cerebrospinal",
+          "breakdown": "cerebr/o + spinal",
+          "meaning": "脑脊髓的"
+        },
+        {
+          "term": "cerebrovascular",
+          "breakdown": "cerebr/o + vascular",
+          "meaning": "脑血管的"
+        },
+        {
+          "term": "cerebration",
+          "breakdown": "cerebr/o + -ation",
+          "meaning": "思考活动"
+        },
+        {
+          "term": "cerebrogram",
+          "breakdown": "cerebr/o + -gram",
+          "meaning": "脑图像"
+        }
+      ]
+    },
+    {
+      "id": "root-encephalo",
+      "form": "encephal/o",
+      "meaning": "脑",
+      "kind": "词根",
+      "unit": 3,
+      "page": 190,
+      "preview": 78,
+      "originalHeading": "🧩 encephal/o (brain) – relating to the brain",
+      "words": [
+        {
+          "term": "encephalitis",
+          "breakdown": "encephal/o + -itis",
+          "meaning": "脑炎"
+        },
+        {
+          "term": "encephalopathy",
+          "breakdown": "encephal/o + -pathy",
+          "meaning": "脑病"
+        },
+        {
+          "term": "encephalogram",
+          "breakdown": "encephal/o + -gram",
+          "meaning": "脑电图"
+        },
+        {
+          "term": "encephalotomy",
+          "breakdown": "encephal/o + -tomy",
+          "meaning": "脑切开术"
+        }
+      ]
+    },
+    {
+      "id": "root-cranio",
+      "form": "crani/o",
+      "meaning": "颅骨",
+      "kind": "词根",
+      "unit": 3,
+      "page": 191,
+      "preview": 79,
+      "originalHeading": "💀 crani/o (skull) – relating to the skull",
+      "words": [
+        {
+          "term": "craniotomy",
+          "breakdown": "crani/o + -tomy",
+          "meaning": "颅骨切开术"
+        },
+        {
+          "term": "cranioplasty",
+          "breakdown": "crani/o + -plasty",
+          "meaning": "颅骨修复术"
+        },
+        {
+          "term": "craniosacral",
+          "breakdown": "crani/o + sacral",
+          "meaning": "颅骶的"
+        },
+        {
+          "term": "craniology",
+          "breakdown": "crani/o + -logy",
+          "meaning": "颅骨学"
+        }
+      ]
+    },
+    {
+      "id": "root-glio",
+      "form": "gli/o",
+      "meaning": "胶；神经胶质",
+      "kind": "词根",
+      "unit": 3,
+      "page": 192,
+      "preview": 80,
+      "originalHeading": "🧬 gli/o (glue) – relating to neuroglia or supportive nerve tissue",
+      "words": [
+        {
+          "term": "glioma",
+          "breakdown": "gli/o + -oma",
+          "meaning": "胶质瘤"
+        },
+        {
+          "term": "gliosis",
+          "breakdown": "gli/o + -osis",
+          "meaning": "胶质增生"
+        },
+        {
+          "term": "neuroglia",
+          "breakdown": "neur/o + glia",
+          "meaning": "神经胶质"
+        }
+      ]
+    },
+    {
+      "id": "root-spino",
+      "form": "spin/o",
+      "meaning": "脊柱；背部",
+      "kind": "词根",
+      "unit": 3,
+      "page": 193,
+      "preview": 81,
+      "originalHeading": "🦴 spin/o (spine; back) – relating to the spine or spinal cord",
+      "words": [
+        {
+          "term": "spinal",
+          "breakdown": "spin/o + -al",
+          "meaning": "脊柱的"
+        },
+        {
+          "term": "spinothalamic",
+          "breakdown": "spin/o + thalamic",
+          "meaning": "脊髓丘脑的"
+        },
+        {
+          "term": "spinocerebellar",
+          "breakdown": "spin/o + cerebellar",
+          "meaning": "脊髓小脑的"
+        },
+        {
+          "term": "spinoscope",
+          "breakdown": "spin/o + -scope",
+          "meaning": "脊柱镜"
+        }
+      ]
+    },
+    {
+      "id": "root-meningo",
+      "form": "mening/o",
+      "meaning": "膜，尤指脑膜、脊膜",
+      "kind": "词根",
+      "unit": 3,
+      "page": 194,
+      "preview": 82,
+      "originalHeading": "🛡️ mening/o (membrane) – relating to the meninges",
+      "words": [
+        {
+          "term": "meningitis",
+          "breakdown": "mening/o + -itis",
+          "meaning": "脑膜炎"
+        },
+        {
+          "term": "meningocele",
+          "breakdown": "mening/o + -cele",
+          "meaning": "脑膜膨出"
+        },
+        {
+          "term": "meningioma",
+          "breakdown": "mening/o + -oma",
+          "meaning": "脑膜瘤"
+        },
+        {
+          "term": "meningopathy",
+          "breakdown": "mening/o + -pathy",
+          "meaning": "脑膜病"
+        }
+      ]
+    },
+    {
+      "id": "root-radic",
+      "form": "radic",
+      "meaning": "根，尤指神经根",
+      "kind": "词根",
+      "unit": 3,
+      "page": 195,
+      "preview": 83,
+      "originalHeading": "🌱 radic (root) – relating to roots, especially nerve roots",
+      "words": [
+        {
+          "term": "eradicate",
+          "breakdown": "e- + radic + -ate",
+          "meaning": "根除"
+        },
+        {
+          "term": "radicular",
+          "breakdown": "radic + -ular",
+          "meaning": "根的，根状的"
+        },
+        {
+          "term": "radicectomy",
+          "breakdown": "radic + -ectomy",
+          "meaning": "神经根切除术"
+        }
+      ]
+    },
+    {
+      "id": "root-hypo",
+      "form": "hypo-",
+      "meaning": "低于正常；在……之下",
+      "kind": "前缀",
+      "unit": 3,
+      "page": 196,
+      "preview": 84,
+      "originalHeading": "⬇️ hypo- (below; subnormal) – below normal level or under",
+      "words": [
+        {
+          "term": "hypoglycemia",
+          "breakdown": "hypo- + glyc/o + -emia",
+          "meaning": "低血糖"
+        },
+        {
+          "term": "hypothermia",
+          "breakdown": "hypo- + therm/o + -ia",
+          "meaning": "低体温"
+        },
+        {
+          "term": "hypotension",
+          "breakdown": "hypo- + tension",
+          "meaning": "低血压"
+        },
+        {
+          "term": "hypodermic",
+          "breakdown": "hypo- + derm/o + -ic",
+          "meaning": "皮下的"
+        }
+      ]
+    },
+    {
+      "id": "root-latero",
+      "form": "latero-",
+      "meaning": "侧；侧面",
+      "kind": "前缀",
+      "unit": 3,
+      "page": 197,
+      "preview": 85,
+      "originalHeading": "↔️ latero- (side) – relating to the side",
+      "words": [
+        {
+          "term": "lateral",
+          "breakdown": "latero- + -al",
+          "meaning": "侧面的"
+        },
+        {
+          "term": "lateroflexion",
+          "breakdown": "latero- + flexion",
+          "meaning": "侧屈"
+        },
+        {
+          "term": "lateroposition",
+          "breakdown": "latero- + position",
+          "meaning": "侧位"
+        },
+        {
+          "term": "laterothoracic",
+          "breakdown": "latero- + thoracic",
+          "meaning": "胸部侧面的"
+        }
+      ]
+    },
+    {
+      "id": "root-peri",
+      "form": "peri-",
+      "meaning": "周围；附近",
+      "kind": "前缀",
+      "unit": 3,
+      "page": 198,
+      "preview": 86,
+      "originalHeading": "🔄 peri- (around; near) – surrounding or encircling",
+      "words": [
+        {
+          "term": "pericardium",
+          "breakdown": "peri- + cardi/o + -um",
+          "meaning": "心包"
+        },
+        {
+          "term": "perinatal",
+          "breakdown": "peri- + natal",
+          "meaning": "围产期的"
+        },
+        {
+          "term": "periodontal",
+          "breakdown": "peri- + odont/o + -al",
+          "meaning": "牙周的"
+        },
+        {
+          "term": "periorbital",
+          "breakdown": "peri- + orbital",
+          "meaning": "眼眶周围的"
+        }
+      ]
+    },
+    {
+      "id": "root-algia",
+      "form": "-algia",
+      "meaning": "疼痛",
+      "kind": "后缀",
+      "unit": 3,
+      "page": 199,
+      "preview": 87,
+      "originalHeading": "😖 -algia (pain) – pain or painful condition",
+      "words": [
+        {
+          "term": "neuralgia",
+          "breakdown": "neur/o + -algia",
+          "meaning": "神经痛"
+        },
+        {
+          "term": "myalgia",
+          "breakdown": "my/o + -algia",
+          "meaning": "肌肉痛"
+        },
+        {
+          "term": "arthralgia",
+          "breakdown": "arthr/o + -algia",
+          "meaning": "关节痛"
+        },
+        {
+          "term": "gastralgia",
+          "breakdown": "gastr/o + -algia",
+          "meaning": "胃痛"
+        }
+      ]
+    },
+    {
+      "id": "root-pathic",
+      "form": "-pathic",
+      "meaning": "与疾病或病变有关的",
+      "kind": "后缀",
+      "unit": 3,
+      "page": 200,
+      "preview": 88,
+      "originalHeading": "🩺 -pathic (relating to disease or suffering) – diseased or affected condition",
+      "words": [
+        {
+          "term": "neuropathic",
+          "breakdown": "neur/o + -pathic",
+          "meaning": "神经病的"
+        },
+        {
+          "term": "myopathic",
+          "breakdown": "my/o + -pathic",
+          "meaning": "肌病的"
+        },
+        {
+          "term": "psychopathic",
+          "breakdown": "psych/o + -pathic",
+          "meaning": "精神病的"
+        },
+        {
+          "term": "hepatopathic",
+          "breakdown": "hepat/o + -pathic",
+          "meaning": "肝病的"
+        }
+      ]
+    },
+    {
+      "id": "root-tic",
+      "form": "-tic",
+      "meaning": "与……有关的；类似……的",
+      "kind": "后缀",
+      "unit": 3,
+      "page": 201,
+      "preview": 89,
+      "originalHeading": "📎 -tic (pertaining to; similar to) – relating to or having the nature of",
+      "words": [
+        {
+          "term": "neurotic",
+          "breakdown": "neur/o + -tic",
+          "meaning": "神经质的"
+        },
+        {
+          "term": "arthritic",
+          "breakdown": "arthr/o + -tic",
+          "meaning": "关节炎的"
+        },
+        {
+          "term": "hepatic",
+          "breakdown": "hepat/o + -tic",
+          "meaning": "肝的"
+        },
+        {
+          "term": "spastic",
+          "breakdown": "spasm + -tic",
+          "meaning": "痉挛的"
+        }
+      ]
+    },
+    {
+      "id": "root-graphy",
+      "form": "-graphy",
+      "meaning": "记录；成像的过程或方法",
+      "kind": "后缀",
+      "unit": 3,
+      "page": 202,
+      "preview": 90,
+      "originalHeading": "✍️ -graphy (writing; recording) – process of writing or recording",
+      "words": [
+        {
+          "term": "radiography",
+          "breakdown": "radi/o + -graphy",
+          "meaning": "X射线摄影"
+        },
+        {
+          "term": "angiography",
+          "breakdown": "angi/o + -graphy",
+          "meaning": "血管造影术"
+        },
+        {
+          "term": "electrocardiography",
+          "breakdown": "electr/o + cardi/o + -graphy",
+          "meaning": "心电图记录"
+        },
+        {
+          "term": "tomography",
+          "breakdown": "tom/o + -graphy",
+          "meaning": "断层摄影"
+        }
+      ]
+    },
+    {
+      "id": "root-tomy",
+      "form": "-tomy",
+      "meaning": "切开；切开术",
+      "kind": "后缀",
+      "unit": 3,
+      "page": 203,
+      "preview": 91,
+      "originalHeading": "✂️ -tomy (incision of; cutting of) – surgical cutting or incision",
+      "words": [
+        {
+          "term": "tracheotomy",
+          "breakdown": "trache/o + -tomy",
+          "meaning": "气管切开术"
+        },
+        {
+          "term": "craniotomy",
+          "breakdown": "crani/o + -tomy",
+          "meaning": "颅骨切开术"
+        },
+        {
+          "term": "laparotomy",
+          "breakdown": "lapar/o + -tomy",
+          "meaning": "剖腹术"
+        },
+        {
+          "term": "thoracotomy",
+          "breakdown": "thorac/o + -tomy",
+          "meaning": "开胸术"
+        }
+      ]
+    },
+    {
+      "id": "root-logical",
+      "form": "-logical",
+      "meaning": "与某学科或研究有关的",
+      "kind": "后缀",
+      "unit": 3,
+      "page": 204,
+      "preview": 92,
+      "originalHeading": "📚 -logical (relating to) – pertaining to study or science of something",
+      "words": [
+        {
+          "term": "biological",
+          "breakdown": "bio + -logical",
+          "meaning": "生物的"
+        },
+        {
+          "term": "neurological",
+          "breakdown": "neur/o + -logical",
+          "meaning": "神经学的"
+        },
+        {
+          "term": "pathological",
+          "breakdown": "path/o + -logical",
+          "meaning": "病理学的"
+        },
+        {
+          "term": "psychological",
+          "breakdown": "psych/o + -logical",
+          "meaning": "心理学的"
+        }
+      ]
+    },
+    {
+      "id": "root-onco",
+      "form": "onc/o",
+      "meaning": "肿瘤",
+      "kind": "词根",
+      "unit": 4,
+      "page": 207,
+      "preview": 80,
+      "originalHeading": "🎗 onc/o (tumor) – relating to tumors or cancer",
+      "words": [
+        {
+          "term": "oncology",
+          "breakdown": "onc/o + -logy",
+          "meaning": "肿瘤学"
+        },
+        {
+          "term": "oncogenesis",
+          "breakdown": "onc/o + -genesis",
+          "meaning": "肿瘤发生"
+        },
+        {
+          "term": "oncotherapy",
+          "breakdown": "onc/o + -therapy",
+          "meaning": "肿瘤治疗"
+        },
+        {
+          "term": "oncocyte",
+          "breakdown": "onc/o + -cyte",
+          "meaning": "肿瘤细胞"
+        }
+      ]
+    },
+    {
+      "id": "root-radio",
+      "form": "radi/o",
+      "meaning": "射线",
+      "kind": "词根",
+      "unit": 4,
+      "page": 208,
+      "preview": 81,
+      "originalHeading": "🌟 radi/o (ray) – relating to rays, usually X-rays",
+      "words": [
+        {
+          "term": "radiology",
+          "breakdown": "radi/o + -logy",
+          "meaning": "放射学"
+        },
+        {
+          "term": "radiograph",
+          "breakdown": "radi/o + -graph",
+          "meaning": "X光片"
+        },
+        {
+          "term": "radiotherapy",
+          "breakdown": "radi/o + -therapy",
+          "meaning": "放射治疗"
+        },
+        {
+          "term": "radioactive",
+          "breakdown": "radi/o + -active",
+          "meaning": "放射性的"
+        }
+      ]
+    },
+    {
+      "id": "root-masto",
+      "form": "mast/o",
+      "meaning": "乳房",
+      "kind": "词根",
+      "unit": 4,
+      "page": 209,
+      "preview": 82,
+      "originalHeading": "👩‍🍼 mast/o (breast) – relating to the breast",
+      "words": [
+        {
+          "term": "mastectomy",
+          "breakdown": "mast/o + -ectomy",
+          "meaning": "乳房切除术"
+        },
+        {
+          "term": "mastitis",
+          "breakdown": "mast/o + -itis",
+          "meaning": "乳腺炎"
+        },
+        {
+          "term": "mastalgia",
+          "breakdown": "mast/o + -algia",
+          "meaning": "乳房疼痛"
+        },
+        {
+          "term": "mastopathy",
+          "breakdown": "mast/o + -pathy",
+          "meaning": "乳腺病"
+        }
+      ]
+    },
+    {
+      "id": "root-chemo",
+      "form": "chem/o",
+      "meaning": "化学；化学物质",
+      "kind": "词根",
+      "unit": 4,
+      "page": 210,
+      "preview": 83,
+      "originalHeading": "⚗️ chem/o (chemical) – relating to chemicals",
+      "words": [
+        {
+          "term": "chemotherapy",
+          "breakdown": "chem/o + -therapy",
+          "meaning": "化疗"
+        },
+        {
+          "term": "chemotoxic",
+          "breakdown": "chem/o + toxic",
+          "meaning": "化学毒性的"
+        },
+        {
+          "term": "chemosensory",
+          "breakdown": "chem/o + sensory",
+          "meaning": "化学感受的"
+        }
+      ]
+    },
+    {
+      "id": "root-muta",
+      "form": "mut/a",
+      "meaning": "变化；突变",
+      "kind": "词根",
+      "unit": 4,
+      "page": 211,
+      "preview": 84,
+      "originalHeading": "🔄 mut/a (change) – relating to change or mutation",
+      "words": [
+        {
+          "term": "mutation",
+          "breakdown": "mut/a + -tion",
+          "meaning": "突变"
+        },
+        {
+          "term": "mutagen",
+          "breakdown": "mut/a + -gen",
+          "meaning": "诱变剂"
+        },
+        {
+          "term": "mutagenesis",
+          "breakdown": "mut/a + -genesis",
+          "meaning": "突变发生"
+        },
+        {
+          "term": "mutability",
+          "breakdown": "mut/a + -ability",
+          "meaning": "可变性"
+        }
+      ]
+    },
+    {
+      "id": "root-esthesio",
+      "form": "esthesi/o",
+      "meaning": "感觉",
+      "kind": "词根",
+      "unit": 4,
+      "page": 212,
+      "preview": 85,
+      "originalHeading": "💓 esthesi/o (feeling) – relating to sensation",
+      "words": [
+        {
+          "term": "anesthesia",
+          "breakdown": "an- + esthesi/o + -ia",
+          "meaning": "麻醉"
+        },
+        {
+          "term": "hyperesthesia",
+          "breakdown": "hyper- + esthesi/o + -ia",
+          "meaning": "感觉过敏"
+        },
+        {
+          "term": "hypoesthesia",
+          "breakdown": "hypo- + esthesi/o + -ia",
+          "meaning": "感觉减退"
+        }
+      ]
+    },
+    {
+      "id": "root-oma",
+      "form": "-oma",
+      "meaning": "瘤；肿块",
+      "kind": "后缀",
+      "unit": 4,
+      "page": 213,
+      "preview": 86,
+      "originalHeading": "🎗 -oma (tumor) – tumor or abnormal growth",
+      "words": [
+        {
+          "term": "carcinoma",
+          "breakdown": "carcin/o + -oma",
+          "meaning": "癌瘤"
+        },
+        {
+          "term": "lymphoma",
+          "breakdown": "lymph/o + -oma",
+          "meaning": "淋巴瘤"
+        },
+        {
+          "term": "melanoma",
+          "breakdown": "melan/o + -oma",
+          "meaning": "黑色素瘤"
+        },
+        {
+          "term": "adenoma",
+          "breakdown": "aden/o + -oma",
+          "meaning": "腺瘤"
+        }
+      ]
+    },
+    {
+      "id": "root-ectomy",
+      "form": "-ectomy",
+      "meaning": "手术切除",
+      "kind": "后缀",
+      "unit": 4,
+      "page": 214,
+      "preview": 87,
+      "originalHeading": "🔪 -ectomy (surgical removal) – surgical excision",
+      "words": [
+        {
+          "term": "appendectomy",
+          "breakdown": "append/o + -ectomy",
+          "meaning": "阑尾切除术"
+        },
+        {
+          "term": "mastectomy",
+          "breakdown": "mast/o + -ectomy",
+          "meaning": "乳房切除术"
+        },
+        {
+          "term": "hysterectomy",
+          "breakdown": "hyster/o + -ectomy",
+          "meaning": "子宫切除术"
+        },
+        {
+          "term": "nephrectomy",
+          "breakdown": "nephr/o + -ectomy",
+          "meaning": "肾切除术"
+        }
+      ]
+    },
+    {
+      "id": "root-ia",
+      "form": "-ia",
+      "meaning": "状态，常指疾病或异常状态",
+      "kind": "后缀",
+      "unit": 4,
+      "page": 215,
+      "preview": 88,
+      "originalHeading": "🩺 -ia (diseased or abnormal state) – condition or state",
+      "words": [
+        {
+          "term": "pneumonia",
+          "breakdown": "pneum/o + -ia",
+          "meaning": "肺炎"
+        },
+        {
+          "term": "anemia",
+          "breakdown": "an- + em/o + -ia",
+          "meaning": "贫血"
+        },
+        {
+          "term": "insomnia",
+          "breakdown": "in- + somn/o + -ia",
+          "meaning": "失眠"
+        },
+        {
+          "term": "hysteria",
+          "breakdown": "hyster/o + -ia",
+          "meaning": "歇斯底里症"
+        }
+      ]
+    },
+    {
+      "id": "root-therapy",
+      "form": "-therapy",
+      "meaning": "治疗",
+      "kind": "后缀",
+      "unit": 4,
+      "page": 216,
+      "preview": 89,
+      "originalHeading": "💊 -therapy (treatment) – method of treatment",
+      "words": [
+        {
+          "term": "chemotherapy",
+          "breakdown": "chem/o + -therapy",
+          "meaning": "化疗"
+        },
+        {
+          "term": "physiotherapy",
+          "breakdown": "physi/o + -therapy",
+          "meaning": "物理治疗"
+        },
+        {
+          "term": "radiotherapy",
+          "breakdown": "radi/o + -therapy",
+          "meaning": "放射治疗"
+        },
+        {
+          "term": "psychotherapy",
+          "breakdown": "psych/o + -therapy",
+          "meaning": "心理治疗"
+        }
+      ]
+    },
+    {
+      "id": "root-ous",
+      "form": "-ous",
+      "meaning": "具有……性质的",
+      "kind": "后缀",
+      "unit": 4,
+      "page": 217,
+      "preview": 90,
+      "originalHeading": "🌟 -ous (having a particular quality) – possessing or characterized by",
+      "words": [
+        {
+          "term": "cancerous",
+          "breakdown": "cancer + -ous",
+          "meaning": "癌性的"
+        },
+        {
+          "term": "infectious",
+          "breakdown": "infect + -ous",
+          "meaning": "传染性的"
+        },
+        {
+          "term": "nervous",
+          "breakdown": "nerv/o + -ous",
+          "meaning": "神经的"
+        },
+        {
+          "term": "mucous",
+          "breakdown": "muc/o + -ous",
+          "meaning": "黏液的"
+        }
+      ]
+    },
+    {
+      "id": "root-gene",
+      "form": "-gene",
+      "meaning": "产生的事物；与产生、起源有关",
+      "kind": "后缀",
+      "unit": 4,
+      "page": 218,
+      "preview": 91,
+      "originalHeading": "🧬 -gene (something that is produced) – producing or causing",
+      "words": [
+        {
+          "term": "mutagene",
+          "breakdown": "mut/a + -gene",
+          "meaning": "致突变因子"
+        },
+        {
+          "term": "pathogen",
+          "breakdown": "path/o + -gen(e)",
+          "meaning": "病原体"
+        },
+        {
+          "term": "carcinogene",
+          "breakdown": "carcin/o + -gene",
+          "meaning": "致癌物"
+        }
+      ]
+    },
+    {
+      "id": "root-opsy",
+      "form": "-opsy",
+      "meaning": "检查；观察",
+      "kind": "后缀",
+      "unit": 4,
+      "page": 219,
+      "preview": 92,
+      "originalHeading": "🔍 -opsy (examination) – visual inspection or examination",
+      "words": [
+        {
+          "term": "biopsy",
+          "breakdown": "bi/o + -opsy",
+          "meaning": "活组织检查"
+        },
+        {
+          "term": "autopsy",
+          "breakdown": "auto- + -opsy",
+          "meaning": "尸检"
+        },
+        {
+          "term": "endoscopy",
+          "breakdown": "end/o + -scopy",
+          "meaning": "内镜检查"
+        },
+        {
+          "term": "necropsy",
+          "breakdown": "necr/o + -opsy",
+          "meaning": "尸体解剖"
+        }
+      ]
+    }
+  ]
+}

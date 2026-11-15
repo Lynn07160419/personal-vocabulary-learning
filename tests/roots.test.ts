@@ -2,17 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {readFileSync,statSync} from 'node:fs';
-import {rootGroups,rootItems,rootItemMap,familyWords,distractorsFor,relatedRootIds} from '../lib/roots-catalog';
-import {applyRootsAction,emptyRoots,rootsKey,rootsStateSchema,rootsActionSchema,rootQueue,rootStats,linkedRootReviews,weakRootItems,type RootsAction} from '../lib/roots-learning';
+import {rootGroups,originalRootGroups,focusRootIds,rootItems,rootItemMap,familyWords,distractorsFor,relatedRootIds} from '../lib/roots-catalog';
+import {applyRootsAction,emptyRoots,rootsKey,rootsStateSchema,rootsActionSchema,rootQueue,rootStats,linkedRootReviews,focusedRootReviews,weakRootItems,type RootsAction} from '../lib/roots-learning';
 import {recordingFor,hasRecording} from '../lib/roots-audio';
 
 const review=(overrides:Partial<Extract<RootsAction,{type:'review'}>>={}):Extract<RootsAction,{type:'review'}>=>({type:'review',id:randomUUID(),revision:0,itemId:'word-neurology',skill:'reading',grade:3,assisted:false,heard:false,cardVersion:0,...overrides});
 const now=new Date('2026-11-15T08:00:00Z');
 test('30 source families and all 115 example rows retain original terms, meanings and page references',()=>{
- assert.equal(rootGroups.length,30);assert.equal(rootItems.filter(i=>i.kind==='word').length,124);
- assert.equal(rootGroups.filter(g=>g.unit===3).length,17);assert.equal(rootGroups.filter(g=>g.unit===4).length,13);
+ assert.equal(originalRootGroups.length,30);assert.equal(rootGroups.length,34);assert.equal(rootItems.filter(i=>i.kind==='word').length,126);
+ assert.equal(originalRootGroups.filter(g=>g.unit===3).length,17);assert.equal(originalRootGroups.filter(g=>g.unit===4).length,13);
  assert.equal(rootItems.length,new Set(rootItems.map(i=>i.id)).size);
- assert.equal(rootGroups.reduce((n,g)=>n+g.words.length,0),115);
+ assert.equal(originalRootGroups.reduce((n,g)=>n+g.words.length,0),115);
  for(const g of rootGroups)for(const w of g.words)assert(rootItems.some(i=>i.sources.some(s=>s.unit===g.unit&&s.page===g.page&&s.term===w.term&&s.meaning===w.meaning)));
  for(const i of rootItems){assert(i.meaning);assert(i.sources.every(s=>s.preview>0&&s.page>0));assert(i.families.every(f=>rootItemMap.has(f)));}
  assert(rootItemMap.get('word-mutagen')?.aliases.includes('mutagene'));
@@ -38,7 +38,7 @@ test('reading and listening use separate cards, and no spelling action is accept
  if(missing)assert.throws(()=>applyRootsAction(emptyRoots(),review({itemId:missing.id,skill:'listening',heard:true}),now));
 });
 test('Chinese options do not pit synonyms against one another',()=>{
- for(const [a,b]of [['root-cerebro','root-encephalo'],['root-onco','root-oma'],['word-autopsy','word-necropsy']])assert(!distractorsFor(rootItemMap.get(a)!).some(i=>i.id===b));
+ for(const [a,b]of [['root-cerebro','root-encephalo'],['root-onco','root-oma'],['word-autopsy','word-necropsy'],['root-abdomino','root-laparo']])assert(!distractorsFor(rootItemMap.get(a)!).some(i=>i.id===b));
 });
 test('hints cannot count as independent recall; short-term correction is not delayed recall',()=>{
  let s=applyRootsAction(emptyRoots(),review({assisted:true,grade:4}),now);
@@ -64,7 +64,7 @@ test('rounds fill ten items, due-first, with distinct root and word listening ra
  assert.equal(rootQueue(emptyRoots(),filter,now).length,10);
  const s=applyRootsAction(emptyRoots(),review({grade:1}),now);
  const queue=rootQueue(s,filter,new Date(+now+86400000));
- assert.equal(queue[0].id,'word-neurology');assert(queue.length<=10);assert(queue.every(i=>i.units.includes(3)));
+ assert(queue.findIndex(i=>i.id==='word-neurology')<queue.findIndex(i=>i.id==='root-neuro'));assert(queue.length<=10);assert(queue.every(i=>i.units.includes(3)));
  assert(rootQueue(emptyRoots(),{...filter,kind:'word',skill:'listening'},now).every(i=>i.kind==='word'&&hasRecording(i.id)));
  const roots=rootQueue(emptyRoots(),{unit:0,kind:'root',skill:'listening'},now);
  assert.equal(roots.length,10);assert(roots.every(i=>i.kind==='root'&&hasRecording(i.id)));
@@ -83,7 +83,7 @@ test('unfamiliar words bring actual components into review without falsifying ro
  const hard=applyRootsAction(emptyRoots(),review({itemId:'word-cerebrospinal',grade:2}),now);
  assert(linkedRootReviews(hard,'reading')['root-cerebro']);assert(linkedRootReviews(hard,'reading')['root-spino']);
  const readOnly=JSON.parse(JSON.stringify(hard));assert.deepEqual(linkedRootReviews(rootsStateSchema.parse(readOnly),'reading'),linkedRootReviews(hard,'reading'));
- for(const term of ['mutilation','endoscopy','hepatic'])assert.deepEqual(relatedRootIds(rootItemMap.get('word-'+term)!),[]);
+ for(const term of ['mutilation','endoscopy'])assert.deepEqual(relatedRootIds(rootItemMap.get('word-'+term)!),[]);
  const heard=applyRootsAction(emptyRoots(),review({itemId:'word-neurology',skill:'listening',heard:true,grade:1}),now);
  assert.deepEqual(linkedRootReviews(heard,'listening'),{});assert(linkedRootReviews(heard,'reading')['root-neuro']);
  const rootHeard=applyRootsAction(heard,review({itemId:'root-neuro',skill:'listening',heard:true}),new Date(+now+1000));
@@ -103,13 +103,13 @@ test('existing word difficulties appear only as component meaning reviews withou
   assert.deepEqual(Object.keys(linkedRootReviews(saved,'reading')).sort(),['root-algia','root-neuro']);
   assert.deepEqual(linkedRootReviews(saved,'listening'),{});
   const roots=weakRootItems(saved,'reading',0,'root');
-  assert.deepEqual(roots.map(i=>i.id).sort(),['root-algia','root-neuro']);
+  assert.deepEqual(roots.map(i=>i.id).sort(),[...focusRootIds,'root-algia','root-neuro'].sort());
   assert(roots.every(i=>i.kind==='root'));
   assert.deepEqual(weakRootItems(saved,skill,0,'word').map(i=>i.id),['word-neuralgia']);
   const queue=rootQueue(saved,{unit:0,kind:'root',skill:'reading'},now);
   assert(queue.every(i=>i.kind==='root'));assert.equal(queue.length,10);
-  assert.deepEqual(queue.slice(0,2).map(i=>i.id).sort(),['root-algia','root-neuro']);
-  assert.equal(rootStats(saved,'reading',now,{unit:0,kind:'root'}).due,2);
+  assert.deepEqual(queue.slice(4,6).map(i=>i.id).sort(),['root-algia','root-neuro']);
+  assert.equal(rootStats(saved,'reading',now,{unit:0,kind:'root'}).due,6);
   assert.equal(rootStats(saved,'listening',now,{unit:0,kind:'root'}).due,0);
   assert.equal(JSON.stringify(saved),before);
  }
@@ -125,13 +125,30 @@ test('standalone root practice and its counts exclude example words and other un
  const later=new Date(+now+86400000),filter={unit:3,kind:'root' as const};
  const queue=rootQueue(s,{...filter,skill:'reading'},later);
  assert(queue.every(i=>i.kind==='root'&&i.units.includes(3)));
- assert.equal(queue[0].id,'root-neuro');
+ assert(queue.slice(0,3).every(i=>focusRootIds.includes(i.id)));assert.equal(queue[3].id,'root-neuro');
  const stats=rootStats(s,'reading',later,filter);
- assert.equal(stats.total,17);assert.equal(stats.reviewed,1);assert.equal(stats.due,1);
- assert.equal(rootStats(s,'reading',later,{unit:0,kind:'root'}).total,30);
+ assert.equal(stats.total,20);assert.equal(stats.reviewed,1);assert.equal(stats.due,4);
+ assert.equal(rootStats(s,'reading',later,{unit:0,kind:'root'}).total,34);
 });
 test('client listening prompt does not render hidden English in recall and exposes no spelling input',()=>{
  const code=readFileSync(new URL('../app/roots/roots-notebook.tsx',import.meta.url),'utf8');
  assert(code.includes("round.skill==='listening'&&round.phase==='recall'?"));
  assert(!code.includes('spelling'));assert(!code.includes('拼写答案'));
+});
+test('chest, liver and abdomen roots receive meaning practice priority without adding fake grades or resetting older cards',()=>{
+ const saved=applyRootsAction(emptyRoots(),review({itemId:'word-neurology'}),now),before=JSON.stringify(saved);
+ const queue=rootQueue(saved,{unit:0,kind:'root',skill:'reading'},now);
+ assert.deepEqual(queue.slice(0,4).map(i=>i.id),focusRootIds);
+ assert.deepEqual([...focusedRootReviews(saved,'reading')],focusRootIds);
+ assert.equal(focusedRootReviews(saved,'listening').size,0);
+ assert.equal(JSON.stringify(saved),before);
+ const done=applyRootsAction(saved,review({itemId:'root-hepato'}),now);
+ assert(!focusedRootReviews(done,'reading').has('root-hepato'));
+ assert.deepEqual(done.cards['word-neurology::reading'],saved.cards['word-neurology::reading']);
+ assert.equal(done.events.length,saved.events.length+1);
+ assert.deepEqual(relatedRootIds(rootItemMap.get('word-hepatic')!),['root-hepato']);
+ assert(relatedRootIds(rootItemMap.get('word-thoracotomy')!).includes('root-thoraco'));
+ assert(relatedRootIds(rootItemMap.get('word-laparotomy')!).includes('root-laparo'));
+ assert(relatedRootIds(rootItemMap.get('word-abdominal')!).includes('root-abdomino'));
+ assert(familyWords('root-hepato').some(i=>i.id==='word-hepatopathic'));
 });

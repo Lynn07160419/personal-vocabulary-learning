@@ -1,6 +1,6 @@
 import {z} from 'zod';
 import {createEmptyCard,fsrs,type Card,type Grade} from 'ts-fsrs';
-import {rootItems,rootItemMap,relatedRootIds,type RootItem} from './roots-catalog';
+import {rootItems,rootItemMap,relatedRootIds,focusRootIds,type RootItem} from './roots-catalog';
 import {hasRecording} from './roots-audio';
 
 export type RootSkill='reading'|'listening';
@@ -42,6 +42,7 @@ export function applyRootsAction(state:RootsState,action:RootsAction,now=new Dat
 }
 export type RootFilter={unit:number;kind:'all'|'root'|'word';skill:RootSkill;family?:string};
 export function filteredRoots(filter:RootFilter):RootItem[]{return rootItems.filter(i=>(!filter.unit||i.units.includes(filter.unit))&&(filter.kind==='all'||i.kind===filter.kind)&&(filter.skill!=='listening'||hasRecording(i.id))&&(!filter.family||i.families.includes(filter.family)));}
+export function focusedRootReviews(state:RootsState,skill:RootSkill):Set<string>{return new Set(skill==='reading'?focusRootIds.filter(id=>!state.cards[rootsKey(id,'reading')]):[]);}
 export function linkedRootReviews(state:RootsState,skill:RootSkill):Record<string,string[]>{
  // A difficult word is a cue to recall its components' meanings, regardless of
  // whether that word was read or heard. Never expand the cue to its word family.
@@ -60,13 +61,13 @@ export function linkedRootReviews(state:RootsState,skill:RootSkill):Record<strin
 }
 export function weakRootItems(state:RootsState,skill:RootSkill,unit=0,kind:RootFilter['kind']='all'){
  const latest=new Map(state.events.filter(e=>e.skill===skill).map(e=>[e.itemId,e]));
- const linked=linkedRootReviews(state,skill);
- return filteredRoots({unit,kind,skill}).filter(i=>!!linked[i.id]||(latest.get(i.id)?.grade??3)<=2||(state.cards[rootsKey(i.id,skill)]?.misses??0)>0);
+ const linked=linkedRootReviews(state,skill),focused=focusedRootReviews(state,skill);
+ return filteredRoots({unit,kind,skill}).filter(i=>focused.has(i.id)||!!linked[i.id]||(latest.get(i.id)?.grade??3)<=2||(state.cards[rootsKey(i.id,skill)]?.misses??0)>0);
 }
 export function rootQueue(state:RootsState,filter:RootFilter,now=new Date(),limit=10){
- const all=filteredRoots(filter),linked=linkedRootReviews(state,filter.skill);
+ const all=filteredRoots(filter),linked=linkedRootReviews(state,filter.skill),focused=focusedRootReviews(state,filter.skill);
  const due=all.filter(i=>state.cards[rootsKey(i.id,filter.skill)]&&new Date(state.cards[rootsKey(i.id,filter.skill)].card.due)<=now).sort((a,b)=>state.cards[rootsKey(a.id,filter.skill)].card.due.localeCompare(state.cards[rootsKey(b.id,filter.skill)].card.due));
- const priority=[...due,...all.filter(i=>linked[i.id])],seen=new Set(priority.map(i=>i.id));
+ const priority=[...all.filter(i=>focused.has(i.id)),...due,...all.filter(i=>linked[i.id])],seen=new Set(priority.map(i=>i.id));
  const fresh=all.filter(i=>!seen.has(i.id)&&!state.cards[rootsKey(i.id,filter.skill)]);
  const upcoming=all.filter(i=>!seen.has(i.id)&&state.cards[rootsKey(i.id,filter.skill)]).sort((a,b)=>state.cards[rootsKey(a.id,filter.skill)].card.due.localeCompare(state.cards[rootsKey(b.id,filter.skill)].card.due));
  return [...new Map([...priority,...fresh,...upcoming].map(i=>[i.id,i])).values()].slice(0,limit);
@@ -74,8 +75,8 @@ export function rootQueue(state:RootsState,filter:RootFilter,now=new Date(),limi
 export function rootStats(state:RootsState,skill:RootSkill,now=new Date(),filter:Pick<RootFilter,'unit'|'kind'>={unit:0,kind:'all'}){
  const items=filteredRoots({...filter,skill});
  const reviewed=items.filter(i=>state.cards[rootsKey(i.id,skill)]).length;
- const linked=linkedRootReviews(state,skill);
- const due=items.filter(i=>{const p=state.cards[rootsKey(i.id,skill)];return !!linked[i.id]||(p&&new Date(p.card.due)<=now);}).length;
+ const linked=linkedRootReviews(state,skill),focused=focusedRootReviews(state,skill);
+ const due=items.filter(i=>{const p=state.cards[rootsKey(i.id,skill)];return focused.has(i.id)||!!linked[i.id]||(p&&new Date(p.card.due)<=now);}).length;
  const ids=new Set(items.map(i=>i.id));
  const delayed=state.events.filter(e=>e.skill===skill&&e.delayed&&ids.has(e.itemId));
  return {reviewed,due,total:items.length,delayed:delayed.length,independent:delayed.filter(e=>e.grade>1&&!e.assisted).length};

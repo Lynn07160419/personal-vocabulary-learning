@@ -1,8 +1,12 @@
 import source from './roots-source.json';
+import supplement from './roots-supplement.json';
 
 export type SourceRef={unit:number;page:number;preview:number;term:string;meaning:string;breakdown:string};
 export type RootItem={id:string;term:string;meaning:string;kind:'root'|'word';units:number[];families:string[];sources:SourceRef[];note?:string;reference?:string;aliases:string[]};
-export const rootGroups=source.groups;
+type RootGroup=typeof source.groups[number]&{supplemental?:boolean;reference?:string;note?:string};
+export const originalRootGroups=source.groups;
+export const rootGroups:RootGroup[]=[...source.groups,...supplement.groups];
+export const focusRootIds=supplement.groups.map(g=>g.id);
 export const sourceURL=source.source;
 const corrections:Record<string,{term?:string;meaning?:string;note:string;reference?:string}>={
  encephalogram:{meaning:'脑部 X 射线图像',note:'课件写作“脑电图”。词典中的 encephalogram 指脑部 X 射线图像；脑电活动记录是 electroencephalogram（EEG）。',reference:'https://www.merriam-webster.com/medical/encephalogram'},
@@ -32,12 +36,12 @@ const extra:[number,number,number,string,string,string[]][]=[
 ];
 const items:RootItem[]=[];
 for(const g of rootGroups){
- items.push({id:g.id,term:g.form,meaning:g.meaning,kind:'root',units:[g.unit],families:[g.id],sources:[{unit:g.unit,page:g.page,preview:g.preview,term:g.form,meaning:g.meaning,breakdown:g.originalHeading}],aliases:[],note:g.form==='-gene'?'保留课件写法 -gene。例词中还会出现 -gen；gene 独立作为单词时表示“基因”。':undefined});
+ items.push({id:g.id,term:g.form,meaning:g.meaning,kind:'root',units:[g.unit],families:[g.id],sources:[{unit:g.unit,page:g.page,preview:g.preview,term:g.form,meaning:g.meaning,breakdown:g.originalHeading}],aliases:[],reference:g.reference,note:g.note??(g.form==='-gene'?'保留课件写法 -gene。例词中还会出现 -gen；gene 独立作为单词时表示“基因”。':undefined)});
  for(const w of g.words){
   const c=corrections[w.term],term=c?.term??w.term,id='word-'+term.toLowerCase();
   const ref={unit:g.unit,page:g.page,preview:g.preview,...w};let item=items.find(i=>i.id===id);
   if(!item){item={id,term,meaning:c?.meaning??w.meaning,kind:'word',units:[],families:[],sources:[],aliases:[]};items.push(item);}
-  if(!item.units.includes(g.unit))item.units.push(g.unit);if(!item.families.includes(g.id))item.families.push(g.id);item.sources.push(ref);
+  if(!item.units.includes(g.unit))item.units.push(g.unit);if(!item.families.includes(g.id))item.families.push(g.id);if(!item.sources.some(s=>JSON.stringify(s)===JSON.stringify(ref)))item.sources.push(ref);
   if(c){item.note=c.note;item.reference=c.reference;if(c.meaning)item.meaning=c.meaning;if(c.term&&!item.aliases.includes(w.term))item.aliases.push(w.term);}
  }
 }
@@ -51,9 +55,10 @@ export const rootItemMap=new Map(rootItems.map(i=>[i.id,i]));
 export function familyWords(id:string){return rootItems.filter(i=>i.kind==='word'&&i.families.includes(id));}
 // Lesson groups also contain distractors. Only actual word parts trigger linked review.
 const partsToRoots=new Map(rootGroups.map(g=>[g.form,g.id]));
-const extraParts:Record<string,string[]>={spinal:['root-spino'],glia:['root-glio'],'-gen':['root-gene'],'-gen(e)':['root-gene']};
+const extraParts:Record<string,string[]>={spinal:['root-spino'],glia:['root-glio'],thoracic:['root-thoraco'],'-gen':['root-gene'],'-gen(e)':['root-gene']};
 export function relatedRootIds(item:RootItem):string[]{
- if(item.kind!=='word'||['mutilation','hepatic','endoscopy'].includes(item.term))return [];
+ if(item.kind!=='word'||['mutilation','endoscopy'].includes(item.term))return [];
+ if(item.term==='hepatic')return ['root-hepato']; // hepat- + -ic, not the lesson's -tic distractor.
  const ids=new Set<string>();
  for(const source of item.sources){
   if(source.breakdown.includes('构词练习')){for(const id of item.families)ids.add(id);continue;}
@@ -64,6 +69,10 @@ export function relatedRootIds(item:RootItem):string[]{
  }
  return [...ids];
 }
+for(const item of rootItems.filter(i=>i.kind==='word'))for(const id of relatedRootIds(item).filter(id=>focusRootIds.includes(id))){
+ if(!item.families.includes(id))item.families.push(id);
+ const root=rootItemMap.get(id)!;root.units=[...new Set([...root.units,...item.units])].sort();
+}
 // Do not mark a synonym or a broader overlapping definition as a wrong choice.
-const overlappingMeanings=[['root-cerebro','root-encephalo'],['root-onco','root-oma'],['root-tic','root-logical','root-ous'],['word-autopsy','word-necropsy'],['word-cerebrogram','word-encephalogram']];
+const overlappingMeanings=[['root-cerebro','root-encephalo'],['root-onco','root-oma'],['root-abdomino','root-laparo'],['root-tic','root-logical','root-ous'],['word-autopsy','word-necropsy'],['word-cerebrogram','word-encephalogram']];
 export function distractorsFor(item:RootItem){const overlaps=overlappingMeanings.filter(ids=>ids.includes(item.id)).flat();return rootItems.filter(i=>i.kind===item.kind&&i.id!==item.id&&i.meaning!==item.meaning&&!overlaps.includes(i.id)).filter((v,i,a)=>a.findIndex(w=>w.meaning===v.meaning)===i);}

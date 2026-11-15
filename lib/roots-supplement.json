@@ -1,0 +1,86 @@
+{
+  "addedAt": "2026-11-15",
+  "reason": "用户要求单独加强胸部、肝脏、腹部的词根识义",
+  "groups": [
+    {
+      "id": "root-thoraco",
+      "form": "thorac/o",
+      "meaning": "胸；胸部",
+      "unit": 3,
+      "page": 203,
+      "preview": 91,
+      "words": [
+        {
+          "term": "thoracotomy",
+          "breakdown": "thorac/o + -tomy",
+          "meaning": "开胸术"
+        }
+      ],
+      "reference": "https://medlineplus.gov/appendixa.html",
+      "note": "从 Unit 3 的 thoracotomy 拆分补充。thorac/o 指胸部；mast/o 指乳房，注意区别。",
+      "kind": "词根",
+      "supplemental": true,
+      "originalHeading": "从课件例词构词拆分补充；词根释义经学习资料核对"
+    },
+    {
+      "id": "root-hepato",
+      "form": "hepat/o",
+      "meaning": "肝；肝脏",
+      "unit": 2,
+      "page": 45,
+      "preview": 45,
+      "words": [
+        {
+          "term": "hepatitis",
+          "breakdown": "hepat/o + -itis",
+          "meaning": "肝炎"
+        }
+      ],
+      "reference": "https://medlineplus.gov/appendixa.html",
+      "note": "从 Unit 2 的 hepatitis 拆分补充。hepat/o 指肝脏；hepatic、hepatopathic 中也能见到它。",
+      "kind": "词根",
+      "supplemental": true,
+      "originalHeading": "从课件例词构词拆分补充；词根释义经学习资料核对"
+    },
+    {
+      "id": "root-abdomino",
+      "form": "abdomin/o",
+      "meaning": "腹；腹部",
+      "unit": 2,
+      "page": 43,
+      "preview": 43,
+      "words": [
+        {
+          "term": "abdominal",
+          "breakdown": "abdomin/o + -al",
+          "meaning": "腹部的"
+        }
+      ],
+      "reference": "https://www.fess.ie/images/stories/SharedProgrammeDevelopment/Level5ProgrammeModules/MedicalTerminology5N2428.pdf",
+      "note": "从 Unit 2 的 abdominal 拆分补充。腹部是一个区域，其中包括胃、肝等器官；gastr/o 专指胃。",
+      "kind": "词根",
+      "supplemental": true,
+      "originalHeading": "从课件例词构词拆分补充；词根释义经学习资料核对"
+    },
+    {
+      "id": "root-laparo",
+      "form": "lapar/o",
+      "meaning": "腹部；腹壁",
+      "unit": 3,
+      "page": 203,
+      "preview": 91,
+      "words": [
+        {
+          "term": "laparotomy",
+          "breakdown": "lapar/o + -tomy",
+          "meaning": "剖腹术"
+        }
+      ],
+      "reference": "https://www.merckmanuals.com/home/resourcespages/medical-terms",
+      "note": "从 Unit 3 的 laparotomy 拆分补充。lapar/o 常指腹部、腹壁或腰腹侧部；laparotomy 是切开腹壁进入腹腔。",
+      "kind": "词根",
+      "supplemental": true,
+      "originalHeading": "从课件例词构词拆分补充；词根释义经学习资料核对"
+    }
+  ]
+}

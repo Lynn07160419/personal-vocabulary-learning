@@ -3,7 +3,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen,Check,ChevronDown,Download,Headphones,Leaf,RotateCcw,Volume2,X} from 'lucide-react';
 import {rootGroups,rootItems,rootItemMap,familyWords,distractorsFor,relatedRootIds,sourceURL,type RootItem} from '@/lib/roots-catalog';
-import {filteredRoots,rootQueue,rootStats,focusedRootReviews,linkedRootReviews,weakRootItems,rootsKey,rootsStateSchema,type RootSkill,type RootsAction,type RootsSnapshot} from '@/lib/roots-learning';
+import {filteredRoots,cramRootQueue,cramRootStats,focusedRootReviews,linkedRootReviews,weakRootItems,remainingRootRound,rootsKey,rootsStateSchema,type RootSkill,type RootsAction,type RootsSnapshot} from '@/lib/roots-learning';
 import {recordingFor,hasRecording} from '@/lib/roots-audio';
 import {createId} from '@/lib/id';
 
@@ -21,23 +21,28 @@ export default function RootsNotebook({local}:{local:boolean}){
  const [skill,setSkill]=useState<RootSkill>('reading'),[kind,setKind]=useState<'root'|'word'>('root');
  const [round,setRound]=useState<Round|null>(null),[pending,setPending]=useState<RootsAction|null>(null),[conflict,setConflict]=useState(false),[busy,setBusy]=useState(false);
  const [message,setMessage]=useState(''),[loaded,setLoaded]=useState(false),[speaking,setSpeaking]=useState(false);
+ const [syncError,setSyncError]=useState(false),[syncedAt,setSyncedAt]=useState('');
  const [restore,setRestore]=useState<RootsSnapshot['state']|null>(null),[search,setSearch]=useState(''),[chosen,setChosen]=useState<string|null>(null);
  const locked=useRef(false),audioToken=useRef(0),roundRef=useRef(round),csrfRef=useRef(csrf);
+ const snapshotRef=useRef(snapshot),pendingRef=useRef(pending),refreshing=useRef(false),syncTick=useRef<()=>void>(()=>{});
  const player=useRef<HTMLAudioElement|null>(null),rootList=useRef<HTMLDivElement|null>(null),returnPosition=useRef<ReturnTo|null>(null);
- roundRef.current=round;csrfRef.current=csrf;
+ roundRef.current=round;csrfRef.current=csrf;pendingRef.current=pending;
  const group=rootGroups.find(g=>g.id===selected)??rootGroups[0],groupRoot=rootItemMap.get(group.id)!,words=familyWords(group.id);
  const item=round?rootItemMap.get(round.ids[round.index]):undefined;
- const stats=snapshot?rootStats(snapshot.state,skill,new Date(),{unit,kind}):null;
+ const stats=snapshot?cramRootStats(snapshot.state,{unit,kind,skill}):null;
  const rootListening=filteredRoots({unit,kind:'root',skill:'listening'}),wordListening=filteredRoots({unit,kind:'word',skill:'listening'});
  const groups=rootGroups.filter(g=>(!unit||rootItemMap.get(g.id)?.units.includes(unit))&&(!search||[g.form,g.meaning,...familyWords(g.id).map(w=>w.term)].join(' ').toLowerCase().includes(search.toLowerCase())));
 
- async function refresh(){const res=await fetch('/api/roots',{cache:'no-store'});const data=await res.json() as {revision:number;state:unknown;csrf?:string;error?:string};if(!res.ok)throw Error(data.error);const parsed=rootsStateSchema.parse(data.state);setSnapshot({revision:data.revision,state:parsed});if(data.csrf)setCsrf(data.csrf);return {revision:data.revision,state:parsed};}
+ function acceptSnapshot(next:RootsSnapshot){if(!snapshotRef.current||next.revision>=snapshotRef.current.revision){snapshotRef.current=next;setSnapshot(next);}setSyncError(false);setSyncedAt(new Date().toISOString());return snapshotRef.current!;}
+ async function refresh(){try{const res=await fetch('/api/roots',{cache:'no-store',signal:AbortSignal.timeout(12000)});const data=await res.json() as {revision:number;state:unknown;csrf?:string;error?:string};if(!res.ok)throw Error(data.error);const next=acceptSnapshot({revision:data.revision,state:rootsStateSchema.parse(data.state)});if(data.csrf){csrfRef.current=data.csrf;setCsrf(data.csrf);}return next;}catch(e){setSyncError(true);throw e;}}
  useEffect(()=>{
   let live=true;
   refresh().catch(e=>setMessage(e.message)).finally(()=>{if(live)setLoaded(true);});
   try{const raw=localStorage.getItem(draftKey);if(raw){const d=JSON.parse(raw);if(d.round&&Array.isArray(d.round.ids)&&d.round.ids.length<=300&&d.round.ids.every((id:unknown)=>typeof id==='string'&&rootItemMap.has(id))&&Number.isInteger(d.round.index)&&d.round.index>=0&&['reading','listening'].includes(d.round.skill)&&['learn','recall','answer'].includes(d.round.phase)){const exposed=d.round.phase==='learn';setRound({...d.round,phase:exposed?'recall':d.round.phase,assisted:exposed||d.round.assisted,heard:false});setView('study');if(exposed)setMessage('这一题在旧版已显示过答案，本次会作为提示后的练习记录。');}if(d.pending){setPending(d.pending);setMessage('本轮有未确认保存的操作，请重试同步。');}}}catch{setMessage('浏览器草稿无法读取，已保存的学习记录不受影响。');}
   return()=>{live=false;audioToken.current++;player.current?.pause();};
  },[]);
+ syncTick.current=()=>{if(!loaded||document.visibilityState==='hidden'||locked.current||refreshing.current)return;if(pendingRef.current){if(!conflict&&pendingRef.current.type==='review')void commit(pendingRef.current);return;}refreshing.current=true;void refresh().catch(()=>{}).finally(()=>{refreshing.current=false;});};
+ useEffect(()=>{const sync=()=>syncTick.current(),timer=window.setInterval(sync,5000);window.addEventListener('focus',sync);window.addEventListener('online',sync);document.addEventListener('visibilitychange',sync);return()=>{clearInterval(timer);window.removeEventListener('focus',sync);window.removeEventListener('online',sync);document.removeEventListener('visibilitychange',sync);};},[]);
  useEffect(()=>{if(!loaded)return;try{if(round||pending)localStorage.setItem(draftKey,JSON.stringify({round,pending}));else localStorage.removeItem(draftKey);}catch{setMessage('浏览器暂存失败；未同步时请勿关闭本页。');}},[round,pending,loaded]);
  useEffect(()=>{if(round||!returnPosition.current)return;const back=returnPosition.current;returnPosition.current=null;window.scrollTo({top:back.scrollY,behavior:'instant'});rootList.current?.scrollTo({top:back.listTop,left:back.listLeft,behavior:'instant'});},[round,view]);
  function stopAudio(){audioToken.current++;player.current?.pause();player.current=null;setSpeaking(false);}
@@ -51,43 +56,56 @@ export default function RootsNotebook({local}:{local:boolean}){
  }
  function chooseGroup(id:string){stopAudio();setSelected(id);setRootHidden(false);setRevealedWords([]);setView('families');setSearch('');}
  function selectUnit(n:number){setUnit(n);const next=rootGroups.find(g=>!n||rootItemMap.get(g.id)?.units.includes(n));if(next){setSelected(next.id);setRootHidden(false);setRevealedWords([]);}}
- function start(ids:string[],mode=skill){
+ async function start(ids:string[],mode=skill){
   if(!snapshot||pending||busy)return;
-  stopAudio();const unique=[...new Set(ids)].filter(id=>rootItemMap.has(id)&&(mode==='reading'||hasRecording(id))).slice(0,10);
-  if(!unique.length){setMessage('这一范围暂时没有到期内容。可以浏览词族，或主动重温一组。');return;}
+  if(locked.current)return;locked.current=true;setBusy(true);let latest:RootsSnapshot;
+  try{latest=await refresh();}catch{setMessage('暂时无法核对最新进度，连接恢复后再开始。');return;}finally{locked.current=false;setBusy(false);}
+  stopAudio();const available=remainingRootRound(ids,mode,latest.state);
+  const unique=[...new Set(available)].filter(id=>rootItemMap.has(id)&&(mode==='reading'||hasRecording(id))).slice(0,10);
+  if(!unique.length){setMessage('这一范围已能完整回忆，先从突击队列中移出。可以换个范围继续。');return;}
   const returnTo:ReturnTo={view,unit,selected,revealedWords:[...revealedWords],rootHidden,skill,kind,search,scrollY:window.scrollY,listTop:rootList.current?.scrollTop??0,listLeft:rootList.current?.scrollLeft??0};
   setChosen(null);setMessage('');setSkill(mode);setRound({ids:unique,index:0,skill:mode,phase:'recall',assisted:false,heard:false,choices:false,completed:0,mistakes:[],returnTo});setView('study');window.scrollTo({top:0,behavior:'instant'});
  }
- function startToday(){if(snapshot)start(rootQueue(snapshot.state,{unit,kind,skill}).map(i=>i.id));}
- function startRoots(mode:RootSkill='reading'){if(!snapshot)return;start(rootQueue(snapshot.state,{unit,kind:'root',skill:mode}).map(i=>i.id),mode);}
- function startFamily(mode:RootSkill){if(!snapshot)return;const filter={unit,kind:'word' as const,skill:mode};start([...words,...rootQueue(snapshot.state,filter),...filteredRoots(filter)].map(i=>i.id),mode);}
+ function startToday(){if(snapshot)start(cramRootQueue(snapshot.state,{unit,kind,skill}).map(i=>i.id));}
+ function startRoots(mode:RootSkill='reading'){if(!snapshot)return;start(cramRootQueue(snapshot.state,{unit,kind:'root',skill:mode}).map(i=>i.id),mode);}
+ function startFamily(mode:RootSkill){if(!snapshot)return;const filter={unit,kind:'word' as const,skill:mode};void start([...words,...cramRootQueue(snapshot.state,filter)].map(i=>i.id),mode);}
  async function commit(action:RootsAction){
   if(locked.current)return;locked.current=true;setBusy(true);setPending(action);setMessage('');
   try{localStorage.setItem(draftKey,JSON.stringify({round:roundRef.current,pending:action}));}catch{setMessage('本次输入无法在浏览器暂存，保存完成前请勿关闭。');}
   try{
-   const r=await fetch('/api/roots',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrfRef.current},body:JSON.stringify(action)}),data=await r.json() as {revision:number;state:unknown;error?:string};
+   const r=await fetch('/api/roots',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrfRef.current},body:JSON.stringify(action),signal:AbortSignal.timeout(12000)}),data=await r.json() as {revision:number;state:unknown;error?:string;rebased?:boolean};
    if(!r.ok){setConflict(r.status===409);throw Error(data.error??'保存失败');}
-   const next={revision:data.revision,state:rootsStateSchema.parse(data.state)};setSnapshot(next);setPending(null);setConflict(false);
+   const next=acceptSnapshot({revision:data.revision,state:rootsStateSchema.parse(data.state)});pendingRef.current=null;setPending(null);setConflict(false);
+   if(data.rebased)setMessage('另一台设备也练了这一项，两次回答均已保存，已按最新反馈更新突击队列。');
    if(action.type==='review'){
     const saved=next.state.events.find(e=>e.id===action.id);const card=next.state.cards[rootsKey(action.itemId,action.skill)];
     setRound(r=>r?{...r,phase:'answer',receipt:{grade:saved?.grade??1,due:card.card.due},completed:r.completed+1,mistakes:(saved?.grade??1)===1?[...new Set([...r.mistakes,action.itemId])]:r.mistakes}:r);
    }else{setRestore(null);setRound(null);setMessage('备份已恢复。恢复前的数据库已自动留存。');}
-  }catch(e){setMessage(e instanceof TypeError?'学习服务暂时断开。本次输入已保留，连接恢复后请重试保存。':e instanceof Error?e.message:'尚未同步，请重试。');}
+  }catch(e){setSyncError(true);setMessage(e instanceof TypeError?'学习服务暂时断开。本次输入已保留，连接恢复后会自动重试。':e instanceof Error?e.message:'尚未同步，连接恢复后会自动重试。');}
   finally{locked.current=false;setBusy(false);}
  }
  async function reconcile(){
   try{const latest=await refresh();if(!pending)return;
    if(latest.state.events.some(e=>e.id===pending.id)||latest.state.operations.includes(pending.id)){await commit(pending);return;}
    if(pending.type==='review'){
-    if((latest.state.cards[rootsKey(pending.itemId,pending.skill)]?.version??0)!==pending.cardVersion){setPending(null);setConflict(false);setRound(r=>r?{...r,phase:'recall',heard:false,assisted:false,choices:false,receipt:undefined}:r);setChosen(null);setMessage('该词已在另一窗口更新。本题重新回忆，没有覆盖另一份进度。');return;}
-    await commit({...pending,revision:latest.revision});
+    await commit(pending);
    }else{setPending(null);setConflict(false);setMessage('已载入最新进度。请再次核对恢复预览，然后确认恢复。');}
   }catch(e){setMessage(e instanceof Error?e.message:'无法连接学习服务');}
  }
  function grade(n:number){if(!snapshot||!round||!item||round.receipt||pending||busy||(round.skill==='listening'&&!round.heard))return;void commit({type:'review',id:createId(),revision:snapshot.revision,itemId:item.id,skill:round.skill,grade:n,assisted:round.assisted,heard:round.heard,cardVersion:snapshot.state.cards[rootsKey(item.id,round.skill)]?.version??0});}
  function reveal(){if(!round||pending||busy||(round.skill==='listening'&&!round.heard))return;setRound({...round,phase:'answer'});}
- function next(){if(!round||!snapshot)return;if(round.index+1>=round.ids.length){leave(true);return;}stopAudio();const index=round.index+1;setChosen(null);setRound({...round,index,phase:'recall',assisted:false,heard:false,choices:false,receipt:undefined});}
+ async function next(){if(!round||!snapshot||pending||locked.current)return;if(round.index+1>=round.ids.length){leave(true);return;}locked.current=true;setBusy(true);let latest:RootsSnapshot;try{latest=await refresh();}catch{setMessage('暂时无法核对另一台设备的进度，连接恢复后继续。');return;}finally{locked.current=false;setBusy(false);}
+  const tail=round.ids.slice(round.index+1),remaining=remainingRootRound(tail,round.skill,latest.state);
+  if(!remaining.length){leave(true);setMessage('本轮其余内容已完整回忆，不再重复出题，已返回刚才的位置。');return;}
+  stopAudio();const index=round.index+1;setChosen(null);setRound({...round,ids:[...round.ids.slice(0,index),...remaining],index,phase:'recall',heard:false,assisted:false,choices:false,receipt:undefined});if(remaining.length<tail.length)setMessage('已跳过另一台设备完整回忆的内容。');}
  function leave(completed=false){if(pending||busy){setMessage('先保存本次操作，再结束练习。');return;}stopAudio();const back=round?.returnTo;setRound(null);if(back){setView(back.view);setUnit(back.unit);setSelected(back.selected);setRevealedWords(back.revealedWords);setRootHidden(back.rootHidden);setSkill(back.skill);setKind(back.kind);setSearch(back.search);returnPosition.current=back;}else{setView('study');if(round){setSkill(round.skill);setKind(round.ids.every(id=>rootItemMap.get(id)?.kind==='root')?'root':'word');}}if(completed)setMessage(`这一轮完成 ${round?.completed??0} 项，已返回刚才的位置。`);}
+ useEffect(()=>{
+  if(!snapshot||!round||round.phase!=='recall'||round.choices||round.heard||round.receipt||pending||busy||speaking)return;
+  const tail=round.ids.slice(round.index),remaining=remainingRootRound(tail,round.skill,snapshot.state);
+  if(remaining[0]===tail[0])return;
+  if(!remaining.length){leave();setMessage('本轮剩余内容已完整回忆，已返回刚才的位置。');return;}
+  setRound({...round,ids:[...round.ids.slice(0,round.index),...remaining]});setMessage('已跳过另一台设备完整回忆的题目。');
+ },[snapshot,round,pending,busy,speaking]);
  useEffect(()=>{const handle=(e:KeyboardEvent)=>{if(e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||view!=='study'||!round||pending||busy||(e.target instanceof HTMLElement&&e.target.closest('input,select,textarea,button,a,summary')))return;
   if(e.key===' '||e.key==='Enter'){e.preventDefault();if(round.receipt)next();else if(round.phase==='recall')reveal();}
   else if(round.phase==='answer'&&!round.receipt&&['1','2','3'].includes(e.key)){e.preventDefault();grade(Number(e.key));}
@@ -104,7 +122,7 @@ export default function RootsNotebook({local}:{local:boolean}){
  const inPractice=view==='study'&&!!round;
 
  return <main className={'roots-workspace'+(inPractice?' rw-practicing':'')}>
-  <header className="rw-header"><a href="/" className="rw-brand"><Leaf size={21}/><span>拾词<span className="rw-brand-divider">/</span><b>词根词缀</b></span></a><span className="rw-saving" role="status"><i className={pending?'rw-unsynced':''}/>{busy?'保存中':pending?'未同步':local?'本机保存':'服务器保存'}</span></header>
+  <header className="rw-header"><a href="/" className="rw-brand"><Leaf size={21}/><span>拾词<span className="rw-brand-divider">/</span><b>词根词缀</b></span></a><span className="rw-saving" role="status" title={syncedAt?'最近同步：'+dateLabel(syncedAt):undefined}><i className={pending||syncError?'rw-unsynced':''}/>{busy?'同步中':pending?'未同步':syncError?'连接中断':local?'本机保存':'已同步'}</span></header>
   {message&&<div className="rw-message" role="status"><span>{message}</span>{pending?<button onClick={()=>void(conflict?reconcile():commit(pending))} disabled={busy}>{conflict?'核对最新进度':'重试保存'}</button>:<button aria-label="关闭提示" onClick={()=>setMessage('')}><X size={16}/></button>}</div>}
   {!loaded||!snapshot?<section className="rw-empty"><h1>{!loaded?'正在打开词根笔记…':'学习服务还没连上'}</h1>{loaded&&<button onClick={()=>refresh().catch(e=>setMessage(e.message))}>重新连接</button>}</section>:
   inPractice?<section className="rw-practice" aria-label="词根词缀练习">
@@ -124,8 +142,8 @@ export default function RootsNotebook({local}:{local:boolean}){
      {item.kind==='word'&&<p className="rw-family-hint">课件词族：{item.families.map(id=>rootItemMap.get(id)?.term).join(' · ')}</p>}
      {item.kind==='root'&&<p className="rw-family-hint" lang="en">{familyWords(item.id).slice(0,3).map(w=>w.term).join(' · ')}</p>}
      <SourceDetails item={item}/>
-     {round.receipt?<div className="rw-receipt" role="status"><p><Check size={16}/> 已保存 · 下次 {dateLabel(round.receipt.due)}</p>{round.receipt.grade<=2&&relatedRootIds(item).length>0&&<p className="rw-linked-message">已加入「词根词缀识义」：{relatedRootIds(item).map(id=>rootItemMap.get(id)?.term).join(' · ')}</p>}<button className="rw-primary" onClick={next}>{round.index+1===round.ids.length?'完成并返回上一页':'下一个'} <ArrowRight size={18}/></button></div>:
-     <><p className="rw-grade-caption">{round.assisted?'这次用过提示，先记为需要再练。':'揭晓前，你想起来了吗？'}</p><div className="rw-grades">{(round.assisted?[1]:[1,2,3]).map(n=><button key={n} className={n===3?'rw-primary':''} disabled={busy||!!pending||(round.skill==='listening'&&!round.heard)} onClick={()=>grade(n)}><span>{round.assisted?'记下来，下次再认':['没想起','有些费力','想起来了'][n-1]}</span><kbd>{n}</kbd></button>)}</div>{round.skill==='listening'&&!round.heard&&<p className="rw-muted">刷新或播放中断后，需要重新播放一次再记录。</p>}</>}
+     {round.receipt?<div className="rw-receipt" role="status"><p><Check size={16}/> 已同步 · {round.receipt.grade>=3?'已完整回忆，先移出本次突击队列':'还需加强，穿插其他题后再练'}</p>{round.receipt.grade<=2&&relatedRootIds(item).length>0&&<p className="rw-linked-message">已加入「词根词缀识义」：{relatedRootIds(item).map(id=>rootItemMap.get(id)?.term).join(' · ')}</p>}<button className="rw-primary" onClick={next}>{round.index+1===round.ids.length?'完成并返回上一页':'下一个'} <ArrowRight size={18}/></button></div>:
+     <><p className="rw-grade-caption">{round.assisted?'这次用过提示，先记为需要再练。':'揭晓前，你想起来了吗？'}</p><div className="rw-grades">{(round.assisted?[1]:[1,2,3]).map(n=><button key={n} className={n===3?'rw-primary':''} disabled={busy||!!pending||(round.skill==='listening'&&!round.heard)} onClick={()=>grade(n)}><span>{round.assisted?'记下来，下次再认':['没想起','回忆不完整','完整想起'][n-1]}</span><kbd>{n}</kbd></button>)}</div>{round.skill==='listening'&&!round.heard&&<p className="rw-muted">刷新或播放中断后，需要重新播放一次再记录。</p>}</>}
     </>}
    </div>}
   </section>:
@@ -144,17 +162,17 @@ export default function RootsNotebook({local}:{local:boolean}){
     {words.some(w=>w.note&&revealedWords.includes(w.id))&&<div className="rw-source-notes">{words.filter(w=>w.note&&revealedWords.includes(w.id)).map(w=><div key={w.id}><strong lang="en">{w.term}</strong><SourceDetails item={w}/></div>)}</div>}
     <SourceDetails item={groupRoot}/>
    </>:view==='study'?<>
-    <span className="rw-eyebrow">RECALL, AT YOUR PACE.</span><h1>认识它，也能听懂它。</h1><p className="rw-muted">{focusReadingCount&&kind==='root'&&skill==='reading'?'这一轮先加强胸部、肝脏、腹部的词根，再接着复习。':'每轮 10 项，先复习到期和关联内容，再补充新内容。'}</p>
+    <span className="rw-eyebrow">QUIZ PREP.</span><h1>小测突击，只练还不熟的。</h1><p className="rw-muted">{focusReadingCount&&kind==='root'&&skill==='reading'?'这一轮先加强胸部、肝脏、腹部的词根，再接着复习。':'每轮最多 10 项。不完整的多练，完整想起的先移出队列。'}</p>
     <div className="rw-mode-select" aria-label="选择练习内容"><button aria-pressed={skill==='reading'&&kind==='root'} className={skill==='reading'&&kind==='root'?'active':''} onClick={()=>{setSkill('reading');setKind('root');}}><Leaf size={20}/><span>词根词缀识义<small>{focusReadingCount?`${focusReadingCount} 项胸部、肝脏、腹部重点`:(linkedReadingCount?`${linkedReadingCount} 项由不熟悉的单词加入`:'回忆词根词缀本身的意思')}</small></span></button><button aria-pressed={skill==='listening'&&kind==='root'} className={skill==='listening'&&kind==='root'?'active':''} disabled={!rootListening.length} onClick={()=>{setSkill('listening');setKind('root');}}><Headphones size={20}/><span>词根词缀听辨<small>隐藏英文，听录音想中文</small></span></button><button aria-pressed={skill==='reading'&&kind==='word'} className={skill==='reading'&&kind==='word'?'active':''} onClick={()=>{setSkill('reading');setKind('word');}}><BookOpen size={20}/><span>单词识义<small>看英文，回忆中文</small></span></button><button aria-pressed={skill==='listening'&&kind==='word'} className={skill==='listening'&&kind==='word'?'active':''} disabled={!wordListening.length} onClick={()=>{setSkill('listening');setKind('word');}}><Headphones size={20}/><span>单词听辨<small>听录音，回忆中文</small></span></button></div>
-    <div className="rw-stat-line"><div><strong>{stats?.reviewed}<small> / {stats?.total}</small></strong><span>当前范围已练过</span></div><div><strong>{stats?.due}</strong><span>当前范围待复习</span></div></div>
-    <button className="rw-primary" onClick={startToday} disabled={!!pending||!filteredRoots({unit,skill,kind}).length}>开始这一轮 <ArrowRight size={18}/></button>
+    <div className="rw-stat-line"><div><strong>{stats?.mastered}<small> / {stats?.total}</small></strong><span>已完整回忆</span></div><div><strong>{stats?.remaining}</strong><span>还需练习</span></div></div>
+    <button className="rw-primary" onClick={startToday} disabled={!!pending||busy||!stats?.remaining}>开始这一轮 <ArrowRight size={18}/></button>
     <p className="rw-muted rw-small">本轮范围：{unit?'Unit '+unit:'全部内容'} · 每轮 10 项；当前可练不足 10 项时按实际数量。</p>
     {skill==='listening'&&<p className="rw-muted rw-small">已有录音 {filteredRoots({unit,kind,skill}).length} / {filteredRoots({unit,kind,skill:'reading'}).length} 项。缺录音的内容保留识义练习。</p>}
-    <details className="rw-source"><summary>复习怎样安排？<ChevronDown size={13}/></summary><p>看词与听辨各自用 FSRS 安排复习。提示后完成会更早再遇见；当天纠错与相隔至少 24 小时的回忆分开统计。</p><p>{(stats?.delayed??0)<5?`目前有 ${stats?.delayed??0} 次跨日回忆，样本不足，暂不展示百分比。`:`跨日独立回忆 ${stats?.independent} / ${stats?.delayed} 次。`}</p><p>反复忘记时，可以先回到词族看关联，不必一直刷同一道题。</p></details>
-   </>:view==='weak'?<><span className="rw-eyebrow">A LITTLE MORE TIME.</span><h1>还不熟悉的，慢慢来。</h1><div className="rw-kind-select" aria-label="选择待加强内容">{([['root','reading','词根词缀识义'],['root','listening','词根词缀听辨'],['word','reading','单词识义'],['word','listening','单词听辨']] as ['root'|'word',RootSkill,string][]).map(([k,s,label])=><button key={k+s} aria-pressed={kind===k&&skill===s} onClick={()=>{setKind(k);setSkill(s);}}>{label}</button>)}</div>{weak.length?<><p className="rw-muted">{kind==='root'?(skill==='reading'?'单独复习词根词缀本身的意思，包含由不熟悉单词带出的条目。':'听录音，回忆词根词缀本身的意思。'):'复习你标记为没想起、有些费力的单词。'}</p><div className="rw-word-list">{weak.map(w=><div className="rw-weak-row" key={w.id}><span lang="en">{w.term}{focused.has(w.id)&&<small className="rw-linked-from">你指定的重点复习</small>}{linked[w.id]&&<small className="rw-linked-from">由 {linked[w.id].map(id=>rootItemMap.get(id)?.term).join('、')} 带出</small>}</span><span>{w.meaning}</span><button disabled={!!pending} onClick={()=>start([w,...rootQueue(snapshot.state,{unit,kind,skill})].map(i=>i.id))}>{kind==='root'?'练词根词缀':'练单词'} ↗</button></div>)}</div><button className="rw-primary" disabled={!!pending} onClick={()=>start([...weak,...rootQueue(snapshot.state,{unit,kind,skill})].map(w=>w.id))}>复习 10 项 <RotateCcw size={17}/></button></>:<p className="rw-empty">这一能力目前没有待加强的记录。先从一组词开始。</p>}</>:
-   <><span className="rw-eyebrow">YOUR NOTES, KEPT HERE.</span><h1>记录与来源</h1><h2>{local?'保存在这台电脑上':'保存在服务器上'}</h2><p className="rw-muted">{local?'学习记录保存在固定位置，每次提交前自动备份。':'手机和电脑打开这个正式站，可继续同一份进度。每次提交前自动备份。'}</p>{local&&<code className="rw-path">~/Library/Application Support/personal-vocabulary-learning/app.sqlite</code>}<div className="rw-data-actions"><button className="rw-primary" onClick={()=>download({format:'roots-notebook',schema:1,exportedAt:new Date().toISOString(),state:snapshot.state})}><Download size={17}/> 导出学习记录</button><label className="rw-file-button">读取 JSON 备份<input type="file" accept=".json,application/json" aria-label="读取词根学习备份" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>12500000)throw Error('文件超过 12.5 MB');const data=JSON.parse(await f.text());if(data.format!=='roots-notebook'||data.schema!==1)throw Error('这不是词根学习模块的备份');setRestore(rootsStateSchema.parse(data.state));}catch(e){setMessage(e instanceof Error?e.message:'备份无效，现有数据未修改');}e.target.value='';}}/></label></div>
+    <details className="rw-source"><summary>突击怎样安排？<ChevronDown size={13}/></summary><p>不按天排计划。没想起、回忆不完整或借助提示的内容会优先再练；同一轮只出现一次，完整想起后退出突击队列。换设备也沿用相同反馈。</p><p>看词与听辨分别记录。单词不熟悉时，组成它的词根词缀会加入识义练习，回忆完成后再移出。</p></details>
+   </>:view==='weak'?<><span className="rw-eyebrow">A LITTLE MORE TIME.</span><h1>还不熟悉的，慢慢来。</h1><div className="rw-kind-select" aria-label="选择待加强内容">{([['root','reading','词根词缀识义'],['root','listening','词根词缀听辨'],['word','reading','单词识义'],['word','listening','单词听辨']] as ['root'|'word',RootSkill,string][]).map(([k,s,label])=><button key={k+s} aria-pressed={kind===k&&skill===s} onClick={()=>{setKind(k);setSkill(s);}}>{label}</button>)}</div>{weak.length?<><p className="rw-muted">{kind==='root'?(skill==='reading'?'单独复习词根词缀本身的意思，包含由不熟悉单词带出的条目。':'听录音，回忆词根词缀本身的意思。'):'复习你标记为没想起、回忆不完整的单词。'}</p><div className="rw-word-list">{weak.map(w=><div className="rw-weak-row" key={w.id}><span lang="en">{w.term}{focused.has(w.id)&&<small className="rw-linked-from">你指定的重点复习</small>}{linked[w.id]&&<small className="rw-linked-from">由 {linked[w.id].map(id=>rootItemMap.get(id)?.term).join('、')} 带出</small>}</span><span>{w.meaning}</span><button disabled={!!pending} onClick={()=>start([w,...cramRootQueue(snapshot.state,{unit,kind,skill})].map(i=>i.id))}>{kind==='root'?'练词根词缀':'练单词'} ↗</button></div>)}</div><button className="rw-primary" disabled={!!pending} onClick={()=>start([...weak,...cramRootQueue(snapshot.state,{unit,kind,skill})].map(w=>w.id))}>复习 10 项 <RotateCcw size={17}/></button></>:<p className="rw-empty">这一能力目前没有待加强的记录。先从一组词开始。</p>}</>:
+   <><span className="rw-eyebrow">YOUR NOTES, KEPT HERE.</span><h1>记录与来源</h1><h2>{local?'保存在这台电脑上':'保存在服务器上'}</h2><p className="rw-muted">{local?'学习记录保存在固定位置，每次提交前自动备份。':'电脑本地入口与手机正式站共用这份进度。切回页面自动同步，每次提交前自动备份。'}</p>{local&&<code className="rw-path">~/Library/Application Support/personal-vocabulary-learning/app.sqlite</code>}<div className="rw-data-actions"><button className="rw-primary" onClick={()=>download({format:'roots-notebook',schema:1,exportedAt:new Date().toISOString(),state:snapshot.state})}><Download size={17}/> 导出学习记录</button><label className="rw-file-button">读取 JSON 备份<input type="file" accept=".json,application/json" aria-label="读取词根学习备份" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>12500000)throw Error('文件超过 12.5 MB');const data=JSON.parse(await f.text());if(data.format!=='roots-notebook'||data.schema!==1)throw Error('这不是词根学习模块的备份');setRestore(rootsStateSchema.parse(data.state));}catch(e){setMessage(e instanceof Error?e.message:'备份无效，现有数据未修改');}e.target.value='';}}/></label></div>
     {restore&&<section className="rw-restore" aria-label="备份恢复预览"><h3>恢复预览</h3><p>将本模块替换为备份中的 {Object.keys(restore.cards).length} 份能力记录、{restore.events.length} 次练习。当前是 {snapshot.state.events.length} 次。旧词库不会改动。</p><button className="rw-primary" disabled={!!pending||busy} onClick={()=>commit({type:'restore',id:createId(),revision:snapshot.revision,state:restore})}>备份当前记录并恢复</button><button className="rw-text-button" onClick={()=>setRestore(null)}>取消</button></section>}
-    <h2>课程词根与重点补充</h2><p>原第三、四单元的 30 组词根词缀与 124 个例词完整保留。另从第二、三单元例词拆分中补充胸部、肝脏、腹部的 4 个词根，共 {rootGroups.length} 个词根词缀、{rootItems.filter(i=>i.kind==='word').length} 个例词；新增内容附课件页码和释义核对来源。</p><a href={sourceURL} target="_blank" rel="noreferrer">查看飞书课程资料 ↗</a><p className="rw-muted">原课件有隐藏页，因此 PPT 页码和飞书预览页码不同。课件中的 mutagene 合并到 mutagen，carcinogene 使用 carcinogen，原文仍可查。</p><h2>词根词缀和单词，都能看、能听</h2><p>两类内容分别记录识义与听辨进度，不要求拼写。单词识义或听辨时没想起、有些费力，涉及的词根词缀本身会加入「词根词缀识义」。词根仍需实际作答才更新记忆进度。</p><h2>已有录音，不使用合成语音</h2><p>已收录 {rootItems.filter(i=>i.kind==='root'&&hasRecording(i.id)).length} / {rootGroups.length} 项词根词缀录音、{rootItems.filter(i=>i.kind==='word'&&hasRecording(i.id)).length} / {rootItems.filter(i=>i.kind==='word').length} 项例词录音。录音来自词典或注明来源的真人发音资料，逐项来源见“出处与读音”。</p><p className="rw-muted">未找到可核对录音的项目暂不进入听辨；原识义内容全部保留。录音随网页提供。</p><details className="rw-source"><summary>查看暂缺录音的项目<ChevronDown size={13}/></summary><p lang="en">{rootItems.filter(i=>!hasRecording(i.id)).map(i=>i.term).join(' · ')||'已全部收录。'}</p></details>
+    <h2>课程词根与重点补充</h2><p>原第三、四单元的 30 组词根词缀与 124 个例词完整保留。另从第二、三单元例词拆分中补充胸部、肝脏、腹部的 4 个词根，共 {rootGroups.length} 个词根词缀、{rootItems.filter(i=>i.kind==='word').length} 个例词；新增内容附课件页码和释义核对来源。</p><a href={sourceURL} target="_blank" rel="noreferrer">查看飞书课程资料 ↗</a><p className="rw-muted">原课件有隐藏页，因此 PPT 页码和飞书预览页码不同。课件中的 mutagene 合并到 mutagen，carcinogene 使用 carcinogen，原文仍可查。</p><h2>词根词缀和单词，都能看、能听</h2><p>两类内容分别记录识义与听辨进度，不要求拼写。单词识义或听辨时没想起、回忆不完整，涉及的词根词缀本身会加入「词根词缀识义」。词根仍需实际作答才更新记忆进度。</p><h2>已有录音，不使用合成语音</h2><p>已收录 {rootItems.filter(i=>i.kind==='root'&&hasRecording(i.id)).length} / {rootGroups.length} 项词根词缀录音、{rootItems.filter(i=>i.kind==='word'&&hasRecording(i.id)).length} / {rootItems.filter(i=>i.kind==='word').length} 项例词录音。录音来自词典或注明来源的真人发音资料，逐项来源见“出处与读音”。</p><p className="rw-muted">未找到可核对录音的项目暂不进入听辨；原识义内容全部保留。录音随网页提供。</p><details className="rw-source"><summary>查看暂缺录音的项目<ChevronDown size={13}/></summary><p lang="en">{rootItems.filter(i=>!hasRecording(i.id)).map(i=>i.term).join(' · ')||'已全部收录。'}</p></details>
    </>}
   </section></div></>}
   <footer className="rw-footer"><span>医学英语 · 课程词根与重点补充</span><span>只需认出意思，不必拼写。</span></footer>

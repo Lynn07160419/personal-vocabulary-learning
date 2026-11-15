@@ -69,8 +69,26 @@ export function rootQueue(state:RootsState,filter:RootFilter,now=new Date(),limi
  const due=all.filter(i=>state.cards[rootsKey(i.id,filter.skill)]&&new Date(state.cards[rootsKey(i.id,filter.skill)].card.due)<=now).sort((a,b)=>state.cards[rootsKey(a.id,filter.skill)].card.due.localeCompare(state.cards[rootsKey(b.id,filter.skill)].card.due));
  const priority=[...all.filter(i=>focused.has(i.id)),...due,...all.filter(i=>linked[i.id])],seen=new Set(priority.map(i=>i.id));
  const fresh=all.filter(i=>!seen.has(i.id)&&!state.cards[rootsKey(i.id,filter.skill)]);
- const upcoming=all.filter(i=>!seen.has(i.id)&&state.cards[rootsKey(i.id,filter.skill)]).sort((a,b)=>state.cards[rootsKey(a.id,filter.skill)].card.due.localeCompare(state.cards[rootsKey(b.id,filter.skill)].card.due));
- return [...new Map([...priority,...fresh,...upcoming].map(i=>[i.id,i])).values()].slice(0,limit);
+ // Do not pad a round with learned items that are not due yet.
+ return [...new Map([...priority,...fresh].map(i=>[i.id,i])).values()].slice(0,limit);
+}
+export function remainingRootRound(ids:string[],skill:RootSkill,state:RootsState){
+ const linked=linkedRootReviews(state,skill),latest=new Map(state.events.filter(e=>e.skill===skill).map(e=>[e.itemId,e]));
+ return ids.filter(id=>{const e=latest.get(id);return !e||e.grade<=2||e.assisted||!!linked[id];});
+}
+// Quiz cramming uses actual feedback, not dates. FSRS history stays intact.
+export function cramRootQueue(state:RootsState,filter:RootFilter,limit=10){
+ const all=filteredRoots(filter),needed=new Set(remainingRootRound(all.map(i=>i.id),filter.skill,state));
+ const latest=new Map(state.events.filter(e=>e.skill===filter.skill).map(e=>[e.itemId,e]));
+ const focus=focusedRootReviews(state,filter.skill),linked=linkedRootReviews(state,filter.skill);
+ const weak=all.filter(i=>needed.has(i.id)&&latest.has(i.id)).sort((a,b)=>latest.get(a.id)!.at.localeCompare(latest.get(b.id)!.at));
+ const priority=[...all.filter(i=>focus.has(i.id)),...weak,...all.filter(i=>linked[i.id])];
+ return [...new Map([...priority,...all.filter(i=>needed.has(i.id))].map(i=>[i.id,i])).values()].slice(0,limit);
+}
+export function cramRootStats(state:RootsState,filter:RootFilter){
+ const all=filteredRoots(filter),remaining=remainingRootRound(all.map(i=>i.id),filter.skill,state);
+ const seen=new Set(state.events.filter(e=>e.skill===filter.skill).map(e=>e.itemId));
+ return {total:all.length,mastered:all.length-remaining.length,remaining:remaining.length,unseen:remaining.filter(id=>!seen.has(id)).length};
 }
 export function rootStats(state:RootsState,skill:RootSkill,now=new Date(),filter:Pick<RootFilter,'unit'|'kind'>={unit:0,kind:'all'}){
  const items=filteredRoots({...filter,skill});

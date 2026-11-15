@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {applyRootsAction,emptyRoots,cramRootQueue,cramRootStats,remainingRootRound,rootsKey,type RootsAction,type RootsState} from '../lib/roots-learning';
+import {prepareRootsSave} from '../lib/roots-sync';
+const now=new Date('2026-11-15T13:00:00Z');
+const action=(itemId='word-neurology',grade=3):Extract<RootsAction,{type:'review'}>=>({type:'review',id:randomUUID(),revision:0,itemId,skill:'reading',grade,assisted:false,heard:false,cardVersion:0});
+test('concurrent real answers append on the newest version and duplicates remain idempotent',()=>{
+ const a=action(),b=action('word-neurology',2),s=prepareRootsSave({revision:0,state:emptyRoots()},a,now);
+ const merged=prepareRootsSave({revision:1,state:s.state},b,new Date(+now+1000));
+ assert(merged.rebased);assert.equal(merged.state.events.length,2);assert.equal(merged.state.cards['word-neurology::reading'].version,2);
+ assert.deepEqual(merged.state.events.map(e=>e.id),[a.id,b.id]);
+ assert(prepareRootsSave({revision:2,state:merged.state},b).duplicate);
+ const different=prepareRootsSave({revision:2,state:merged.state},action('word-neuralgia'),now);
+ assert(!different.rebased);assert.equal(different.state.events.length,3);
+ assert.throws(()=>prepareRootsSave({revision:2,state:merged.state},{...action(),revision:20}));
+ assert.throws(()=>prepareRootsSave({revision:2,state:merged.state},{...action(),cardVersion:20}));
+ const restore:RootsAction={type:'restore',id:randomUUID(),revision:2,state:merged.state};
+ assert.throws(()=>prepareRootsSave({revision:3,state:merged.state},restore));
+ const restored=prepareRootsSave({revision:2,state:merged.state},restore);
+ assert.throws(()=>prepareRootsSave({revision:3,state:restored.state},action()),/恢复/);
+});
+test('cramming revisits incomplete recall without dates and excludes completed recall across devices',()=>{
+ let state:RootsState=emptyRoots();
+ for(const [word,grade] of [['word-neurology',3],['word-neuralgia',2],['word-neurosis',1]] as const)state=applyRootsAction(state,action(word,grade),now);
+ const filter={unit:0,kind:'word' as const,skill:'reading' as const};
+ const queue=cramRootQueue(state,filter);
+ assert.equal(queue.length,10);assert.equal(new Set(queue.map(i=>i.id)).size,10);
+ assert.deepEqual(queue.slice(0,2).map(i=>i.id).sort(),['word-neuralgia','word-neurosis'].sort());
+ assert(!queue.some(i=>i.id==='word-neurology'));
+ assert.deepEqual(remainingRootRound(['word-neurology','word-neuralgia'],'reading',state),['word-neuralgia']);
+ assert.deepEqual(remainingRootRound(['word-neurology'],'listening',state),['word-neurology']);
+ const passed=applyRootsAction(state,{...action('word-neuralgia'),cardVersion:1},new Date(+now+1000));
+ assert(!cramRootQueue(passed,filter).some(i=>i.id==='word-neuralgia'));
+ const all=cramRootQueue(emptyRoots(),filter,1000);
+ let complete=emptyRoots();for(const i of all)complete=applyRootsAction(complete,action(i.id),now);
+ assert.equal(cramRootQueue(complete,filter).length,0);assert.equal(cramRootStats(complete,filter).remaining,0);
+ // A hint is still incomplete, even if the requested grade was positive.
+ complete=applyRootsAction(complete,{...action('word-neurology'),assisted:true,cardVersion:complete.cards[rootsKey('word-neurology','reading')].version},now);
+ assert.deepEqual(cramRootQueue(complete,filter).map(i=>i.id),['word-neurology']);
+});

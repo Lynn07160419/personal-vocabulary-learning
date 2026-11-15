@@ -18,7 +18,7 @@ test('root API: saves survive restart, duplicate/conflict/invalid audio/restore 
   assert.equal((await post({...a,skill:'listening'})).status,400);
   assert.equal((await post({...a,skill:'spelling'})).status,400);
   assert.equal((await post(a)).status,200);assert.equal((await post(a)).status,200);
-  assert.equal((await post({...a,id:randomUUID()})).status,409);
+  assert.equal((await post({...a,id:randomUUID(),revision:100})).status,409);
   let saved=await(await fetch(origin+'/api/roots')).json();assert.equal(saved.revision,1);assert.equal(saved.state.events.length,1);
   const listening={...a,id:randomUUID(),revision:1,skill:'listening',heard:true};assert.equal((await post(listening)).status,200);
   saved=await(await fetch(origin+'/api/roots')).json();assert.equal(Object.keys(saved.state.cards).length,2);
@@ -30,6 +30,13 @@ test('root API: saves survive restart, duplicate/conflict/invalid audio/restore 
   assert.equal((await post({type:'restore',id:randomUUID(),revision:3,state:saved.state})).status,200);
   saved=await(await fetch(origin+'/api/roots')).json();await stop();await start(true);
   assert.deepEqual((await(await fetch(origin+'/api/roots')).json()).state,saved.state);
+  const parallel={...a,revision:saved.revision,cardVersion:saved.state.cards['word-neurology::reading'].version};
+  const first={...parallel,id:randomUUID(),grade:2},second={...parallel,id:randomUUID(),grade:3};
+  const responses=await Promise.all([post(first),post(second)]);assert(responses.every(r=>r.status===200));
+  let latest=await(await fetch(origin+'/api/roots')).json();
+  assert.equal(latest.state.events.length,saved.state.events.length+2);assert(latest.state.events.some(e=>e.id===first.id));assert(latest.state.events.some(e=>e.id===second.id));
+  const repeated=await post(first);assert.equal(repeated.status,200);assert.equal((await repeated.json()).state.events.length,latest.state.events.length);
+  assert.equal((await post({type:'restore',id:randomUUID(),revision:saved.revision,state:saved.state})).status,409);
   await stop();await start(false);assert.equal((await fetch(origin+'/api/roots')).status,401);assert.equal((await post(a)).status,401);
  }finally{await stop();}
 });

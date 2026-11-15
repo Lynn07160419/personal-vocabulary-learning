@@ -2,11 +2,13 @@ import {config} from '../../../server/database.mjs';
 import {allowRequest,readLimitedBody} from '../../../server/public-access.mjs';
 import {session,validWrite} from '../../../server/security.mjs';
 import {readRoots,saveRoots} from '@/lib/roots-storage';
-import {applyRootsAction,rootsActionSchema} from '@/lib/roots-learning';
+import {rootsActionSchema} from '@/lib/roots-learning';
+import {prepareRootsSave} from '@/lib/roots-sync';
+import {rootsSyncOrigin,forwardRoots} from '../../../server/roots-sync.mjs';
 export const dynamic='force-dynamic';
 const json=(value:unknown,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'private, no-store'}});
 export async function GET(req:Request){
- try{if(!config().publicShared&&!session(req.headers))return json({error:'请先登录'},401);if(!allowRequest(false))return json({error:'请求频繁，请稍后重试'},429);return json({...readRoots(),csrf:config().publicShared?undefined:session(req.headers)?.csrf});}
+ try{if(!config().publicShared&&!session(req.headers))return json({error:'请先登录'},401);if(!allowRequest(false))return json({error:'请求频繁，请稍后重试'},429);if(rootsSyncOrigin())return await forwardRoots('GET');return json({...readRoots(),csrf:config().publicShared?undefined:session(req.headers)?.csrf});}
  catch{return json({error:'无法读取学习记录。现有数据库未被替换，请检查学习服务。'},503);}
 }
 export async function POST(req:Request){
@@ -19,14 +21,14 @@ export async function POST(req:Request){
   const raw=await readLimitedBody(req,12500000);if(raw===null)return json({error:'备份文件过大'},413);
   let input;try{input=JSON.parse(raw);}catch{return json({error:'JSON 格式错误'},400);}
   const parsed=rootsActionSchema.safeParse(input);if(!parsed.success)return json({error:'记录格式不正确；现有记录未修改'},400);
-  const a=parsed.data,current=readRoots();
-  if(current.state.operations.includes(a.id)||current.state.events.some(e=>e.id===a.id))return json(current);
-  if(a.revision!==current.revision)return json({error:'另一窗口已保存新进度。你的本次输入仍保留。',conflict:true},409);
-  let next;try{next=applyRootsAction(current.state,a);}catch(e){return json({error:e instanceof Error?e.message:'无法保存此记录'},400);}
-  if(!await saveRoots(current.revision,next)){
-   const latest=readRoots();if(latest.state.operations.includes(a.id)||latest.state.events.some(e=>e.id===a.id))return json(latest);
-   return json({error:'保存期间发生版本冲突，请核对最新进度。',conflict:true},409);
+  if(rootsSyncOrigin())return await forwardRoots('POST',JSON.stringify(parsed.data));
+  const a=parsed.data;
+  for(let attempt=0;attempt<5;attempt++){
+   const current=readRoots();
+   let prepared;try{prepared=prepareRootsSave(current,a);}catch(e){const error=e instanceof Error?e.message:'无法保存此记录';const conflict=/版本|恢复/.test(error);return json({error,conflict},conflict?409:400);}
+   if(prepared.duplicate)return json(current);
+   if(await saveRoots(current.revision,prepared.state))return json({revision:current.revision+1,state:prepared.state,rebased:prepared.rebased});
   }
-  return json({revision:current.revision+1,state:next});
+  return json({error:'进度正在同步，本次输入已保留，请重试。',conflict:true},409);
  }catch{return json({error:'备份或保存失败。本次操作未确认同步，请保留输入并重试。'},503);}
 }

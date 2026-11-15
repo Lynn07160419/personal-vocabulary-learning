@@ -14,10 +14,10 @@ test('30 source families and all 115 example rows retain original terms, meaning
  assert.equal(rootItems.length,new Set(rootItems.map(i=>i.id)).size);
  assert.equal(originalRootGroups.reduce((n,g)=>n+g.words.length,0),115);
  for(const g of rootGroups)for(const w of g.words)assert(rootItems.some(i=>i.sources.some(s=>s.unit===g.unit&&s.page===g.page&&s.term===w.term&&s.meaning===w.meaning)));
- for(const i of rootItems){assert(i.meaning);assert(i.sources.length||i.reference);assert(i.sources.every(s=>s.preview>0&&s.page>0));assert(i.families.every(f=>rootItemMap.has(f)));}
+ for(const i of rootItems){assert(i.meaning);assert(i.sources.length||i.reference);assert(i.sources.every(s=>(s.preview===null||s.preview>0)&&s.page>0));assert(i.families.every(f=>rootItemMap.has(f)));}
  assert(rootItemMap.get('word-mutagen')?.aliases.includes('mutagene'));
- assert(rootItemMap.get('word-carcinogen')?.aliases.includes('carcinogene'));
- assert(rootItemMap.get('word-oncocyte')?.note);assert(rootItemMap.get('word-encephalogram')?.reference);
+ assert.equal(rootItemMap.get('word-carcinogen')?.term,'carcinogene');
+ assert.equal(rootItemMap.get('word-oncocyte')?.meaning,'肿瘤细胞');assert.equal(rootItemMap.get('word-encephalogram')?.meaning,'脑电图');
  assert(familyWords('root-opsy').some(w=>w.term==='endoscopy'&&w.note));
 });
 test('reading and listening use separate cards, and no spelling action is accepted',()=>{

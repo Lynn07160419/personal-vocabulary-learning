@@ -1,0 +1,272 @@
+{
+  "checkedAt": "2026-11-15",
+  "items": [
+    {
+      "term": "encephalopathic",
+      "meaning": null,
+      "families": [
+        "root-encephalo",
+        "root-pathic"
+      ],
+      "sources": [
+        {
+          "unit": 3,
+          "page": 205,
+          "preview": 93,
+          "term": "encephalopathic",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "relating to a disease or pathological condition of the brain"
+        }
+      ]
+    },
+    {
+      "term": "perineural",
+      "meaning": null,
+      "families": [
+        "root-peri",
+        "root-neuro"
+      ],
+      "sources": [
+        {
+          "unit": 3,
+          "page": 205,
+          "preview": 93,
+          "term": "perineural",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "pertaining to or surrounding a nerve"
+        }
+      ]
+    },
+    {
+      "term": "radiculopathy",
+      "meaning": null,
+      "families": [
+        "root-radic"
+      ],
+      "sources": [
+        {
+          "unit": 3,
+          "page": 205,
+          "preview": 93,
+          "term": "radiculopathy",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "a disease caused by injury to spinal nerve roots"
+        }
+      ]
+    },
+    {
+      "term": "spinalgia",
+      "meaning": null,
+      "families": [
+        "root-spino",
+        "root-algia"
+      ],
+      "sources": [
+        {
+          "unit": 3,
+          "page": 208,
+          "preview": 96,
+          "term": "spinalgia",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "The patient complained of severe __________, radiating from the lower back to the legs, which caused significant discomfort and limited mobility."
+        }
+      ]
+    },
+    {
+      "term": "meningitic",
+      "meaning": null,
+      "families": [
+        "root-meningo",
+        "root-tic"
+      ],
+      "sources": [
+        {
+          "unit": 3,
+          "page": 207,
+          "preview": 95,
+          "term": "meningitic",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "The patient was diagnosed with a(n) ___________ infection, a condition in which the protective layers around the brain and spinal cord thicken due to chronic inflammation."
+        }
+      ]
+    },
+    {
+      "term": "electroencephalogram",
+      "meaning": "脑电图",
+      "families": [
+        "root-encephalo"
+      ],
+      "sources": [
+        {
+          "unit": 3,
+          "page": 139,
+          "preview": null,
+          "term": "electroencephalogram",
+          "meaning": "脑电图",
+          "breakdown": "构词练习中的词",
+          "quote": "electroencephalogram (EEG) n. [C] a medical test that measures and records electrical activity in the brain 脑电图"
+        }
+      ]
+    },
+    {
+      "term": "oncologist",
+      "meaning": null,
+      "families": [
+        "root-onco"
+      ],
+      "sources": [
+        {
+          "unit": 4,
+          "page": 220,
+          "preview": 93,
+          "term": "oncologist",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "a specialist who studies and treats tumors"
+        }
+      ]
+    },
+    {
+      "term": "myoma",
+      "meaning": null,
+      "families": [
+        "root-oma"
+      ],
+      "sources": [
+        {
+          "unit": 4,
+          "page": 220,
+          "preview": 93,
+          "term": "myoma",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "a tumor composed of muscle tissue"
+        }
+      ]
+    },
+    {
+      "term": "oncogene",
+      "meaning": "（致）癌基因",
+      "families": [
+        "root-onco",
+        "root-gene"
+      ],
+      "sources": [
+        {
+          "unit": 4,
+          "page": 53,
+          "preview": null,
+          "term": "oncogene",
+          "meaning": "（致）癌基因",
+          "breakdown": "构词练习中的词",
+          "quote": "oncogene n. [C] a gene that is present in every cell and causes a healthy cell to become cancerous under particular conditions （致）癌基因"
+        }
+      ]
+    },
+    {
+      "term": "antigen",
+      "meaning": "抗原",
+      "families": [
+        "root-gene"
+      ],
+      "sources": [
+        {
+          "unit": 4,
+          "page": 77,
+          "preview": null,
+          "term": "antigen",
+          "meaning": "抗原",
+          "breakdown": "构词练习中的词",
+          "quote": "antigen n. [C] a substance that makes the body produce antibodies 抗原"
+        }
+      ]
+    },
+    {
+      "term": "esthesia",
+      "meaning": null,
+      "families": [
+        "root-esthesio",
+        "root-ia"
+      ],
+      "sources": [
+        {
+          "unit": 4,
+          "page": 222,
+          "preview": 95,
+          "term": "esthesia",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "(anesthesia / esthesia)"
+        }
+      ]
+    },
+    {
+      "term": "gastrectomy",
+      "meaning": null,
+      "families": [
+        "root-ectomy"
+      ],
+      "sources": [
+        {
+          "unit": 4,
+          "page": 222,
+          "preview": 95,
+          "term": "gastrectomy",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "(gastrectomy / mastectomy)"
+        }
+      ]
+    },
+    {
+      "term": "mutilation",
+      "meaning": null,
+      "families": [
+        "root-muta"
+      ],
+      "sources": [
+        {
+          "unit": 4,
+          "page": 222,
+          "preview": 95,
+          "term": "mutilation",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "(mutilation / mutation)"
+        }
+      ]
+    },
+    {
+      "term": "immunotherapy",
+      "meaning": "免疫治疗",
+      "families": [
+        "root-therapy"
+      ],
+      "sources": [
+        {
+          "unit": 4,
+          "page": 227,
+          "preview": 100,
+          "term": "immunotherapy",
+          "meaning": "免疫治疗",
+          "breakdown": "课件翻译题与下一页参考答案对应",
+          "quote": "近年来，以免疫治疗为代表的创新疗法不断突破，中国新获批的双免疫疗法（dual immunotherapy）为肝癌患者带来了新希望。"
+        },
+        {
+          "unit": 4,
+          "page": 228,
+          "preview": null,
+          "term": "immunotherapy",
+          "meaning": "免疫治疗",
+          "breakdown": "课件翻译题与上一页中文对应",
+          "quote": "In recent years, innovative therapies represented by immunotherapy have made continuous breakthroughs."
+        }
+      ]
+    }
+  ]
+}

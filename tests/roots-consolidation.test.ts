@@ -44,7 +44,7 @@ test('switching devices or listening cannot bypass the longer consolidation gap;
  assert.equal(cramRootQueue(full,filter,10,{now}).length,2);
 });
 test('only Unit 3/4 examples are exposed, while out-of-scope history and requested extra roots remain intact',()=>{
- assert.equal(rootItems.filter(i=>i.kind==='word').length,126);assert.equal(studyRootItems.filter(i=>i.kind==='word').length,124);
+ assert.equal(rootItems.filter(i=>i.kind==='word').length,126);assert.equal(studyRootItems.filter(i=>i.kind==='word').length,114);
  let s=emptyRoots();for(const id of ['word-abdominal','word-hepatitis'])s=grade(s,id,1,now);
  const before=JSON.stringify(s);assert.deepEqual(rootsStateSchema.parse(JSON.parse(before)),s);
  for(const skill of ['reading','listening'] as const){

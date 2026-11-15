@@ -9,12 +9,12 @@ import {recordingFor,hasRecording} from '../lib/roots-audio';
 const review=(overrides:Partial<Extract<RootsAction,{type:'review'}>>={}):Extract<RootsAction,{type:'review'}>=>({type:'review',id:randomUUID(),revision:0,itemId:'word-neurology',skill:'reading',grade:3,assisted:false,heard:false,cardVersion:0,...overrides});
 const now=new Date('2026-11-15T08:00:00Z');
 test('30 source families and all 115 example rows retain original terms, meanings and page references',()=>{
- assert.equal(originalRootGroups.length,30);assert.equal(rootGroups.length,34);assert.equal(rootItems.filter(i=>i.kind==='word').length,126);
+ assert.equal(originalRootGroups.length,30);assert.equal(rootGroups.length,42);assert.equal(rootItems.filter(i=>i.kind==='word').length,126);
  assert.equal(originalRootGroups.filter(g=>g.unit===3).length,17);assert.equal(originalRootGroups.filter(g=>g.unit===4).length,13);
  assert.equal(rootItems.length,new Set(rootItems.map(i=>i.id)).size);
  assert.equal(originalRootGroups.reduce((n,g)=>n+g.words.length,0),115);
  for(const g of rootGroups)for(const w of g.words)assert(rootItems.some(i=>i.sources.some(s=>s.unit===g.unit&&s.page===g.page&&s.term===w.term&&s.meaning===w.meaning)));
- for(const i of rootItems){assert(i.meaning);assert(i.sources.every(s=>s.preview>0&&s.page>0));assert(i.families.every(f=>rootItemMap.has(f)));}
+ for(const i of rootItems){assert(i.meaning);assert(i.sources.length||i.reference);assert(i.sources.every(s=>s.preview>0&&s.page>0));assert(i.families.every(f=>rootItemMap.has(f)));}
  assert(rootItemMap.get('word-mutagen')?.aliases.includes('mutagene'));
  assert(rootItemMap.get('word-carcinogen')?.aliases.includes('carcinogene'));
  assert(rootItemMap.get('word-oncocyte')?.note);assert(rootItemMap.get('word-encephalogram')?.reference);
@@ -38,7 +38,7 @@ test('reading and listening use separate cards, and no spelling action is accept
  if(missing)assert.throws(()=>applyRootsAction(emptyRoots(),review({itemId:missing.id,skill:'listening',heard:true}),now));
 });
 test('Chinese options do not pit synonyms against one another',()=>{
- for(const [a,b]of [['root-cerebro','root-encephalo'],['root-onco','root-oma'],['word-autopsy','word-necropsy'],['root-abdomino','root-laparo']])assert(!distractorsFor(rootItemMap.get(a)!).some(i=>i.id===b));
+ for(const [a,b]of [['root-cerebro','root-encephalo'],['root-onco','root-oma'],['word-autopsy','word-necropsy'],['root-abdomino','root-laparo'],['root-pneumo','root-pulmono'],['root-cysto','root-vesico'],['root-nephro','root-reno']])assert(!distractorsFor(rootItemMap.get(a)!).some(i=>i.id===b));
 });
 test('hints cannot count as independent recall; short-term correction is not delayed recall',()=>{
  let s=applyRootsAction(emptyRoots(),review({assisted:true,grade:4}),now);
@@ -106,10 +106,10 @@ test('existing word difficulties appear only as component meaning reviews withou
   assert.deepEqual(roots.map(i=>i.id).sort(),[...focusRootIds,'root-algia','root-neuro'].sort());
   assert(roots.every(i=>i.kind==='root'));
   assert.deepEqual(weakRootItems(saved,skill,0,'word').map(i=>i.id),['word-neuralgia']);
-  const queue=rootQueue(saved,{unit:0,kind:'root',skill:'reading'},now);
-  assert(queue.every(i=>i.kind==='root'));assert.equal(queue.length,10);
-  assert.deepEqual(queue.slice(4,6).map(i=>i.id).sort(),['root-algia','root-neuro']);
-  assert.equal(rootStats(saved,'reading',now,{unit:0,kind:'root'}).due,6);
+  const queue=rootQueue(saved,{unit:0,kind:'root',skill:'reading'},now,100);
+  assert(queue.every(i=>i.kind==='root'));
+  assert.deepEqual(queue.slice(focusRootIds.length,focusRootIds.length+2).map(i=>i.id).sort(),['root-algia','root-neuro']);
+  assert.equal(rootStats(saved,'reading',now,{unit:0,kind:'root'}).due,focusRootIds.length+2);
   assert.equal(rootStats(saved,'listening',now,{unit:0,kind:'root'}).due,0);
   assert.equal(JSON.stringify(saved),before);
  }
@@ -125,10 +125,10 @@ test('standalone root practice and its counts exclude example words and other un
  const later=new Date(+now+86400000),filter={unit:3,kind:'root' as const};
  const queue=rootQueue(s,{...filter,skill:'reading'},later);
  assert(queue.every(i=>i.kind==='root'&&i.units.includes(3)));
- assert(queue.slice(0,3).every(i=>focusRootIds.includes(i.id)));assert.equal(queue[3].id,'root-neuro');
+ assert(queue.slice(0,4).every(i=>focusRootIds.includes(i.id)));assert.equal(queue[4].id,'root-neuro');
  const stats=rootStats(s,'reading',later,filter);
- assert.equal(stats.total,20);assert.equal(stats.reviewed,1);assert.equal(stats.due,4);
- assert.equal(rootStats(s,'reading',later,{unit:0,kind:'root'}).total,34);
+ assert.equal(stats.total,21);assert.equal(stats.reviewed,1);assert.equal(stats.due,5);
+ assert.equal(rootStats(s,'reading',later,{unit:0,kind:'root'}).total,42);
 });
 test('client listening prompt does not render hidden English in recall and exposes no spelling input',()=>{
  const code=readFileSync(new URL('../app/roots/roots-notebook.tsx',import.meta.url),'utf8');
@@ -138,7 +138,7 @@ test('client listening prompt does not render hidden English in recall and expos
 test('chest, liver and abdomen roots receive meaning practice priority without adding fake grades or resetting older cards',()=>{
  const saved=applyRootsAction(emptyRoots(),review({itemId:'word-neurology'}),now),before=JSON.stringify(saved);
  const queue=rootQueue(saved,{unit:0,kind:'root',skill:'reading'},now);
- assert.deepEqual(queue.slice(0,4).map(i=>i.id),focusRootIds);
+ assert.deepEqual(queue.map(i=>i.id),focusRootIds.slice(0,10));
  assert.deepEqual([...focusedRootReviews(saved,'reading')],focusRootIds);
  assert.equal(focusedRootReviews(saved,'listening').size,0);
  assert.equal(JSON.stringify(saved),before);

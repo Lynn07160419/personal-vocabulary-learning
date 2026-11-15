@@ -1,6 +1,6 @@
 {
   "addedAt": "2026-11-15",
-  "reason": "用户要求单独加强胸部、肝脏、腹部的词根识义",
+  "reason": "用户要求加强易混器官词根；例词仅使用第三、四单元已有内容",
   "groups": [
     {
       "id": "root-thoraco",
@@ -81,6 +81,144 @@
       "kind": "词根",
       "supplemental": true,
       "originalHeading": "从课件例词构词拆分补充；词根释义经学习资料核对"
+    },
+    {
+      "id": "root-pneumo",
+      "form": "pneum/o",
+      "meaning": "肺；空气",
+      "unit": 4,
+      "page": 215,
+      "preview": 88,
+      "words": [
+        {
+          "term": "pneumonia",
+          "breakdown": "pneum/o + -ia",
+          "meaning": "肺炎"
+        }
+      ],
+      "kind": "词根",
+      "supplemental": true,
+      "originalHeading": "从第三、四单元例词构词拆分补充",
+      "note": "课件 pneumonia 中的 pneum/o 指肺；在其他构词中也可表示空气。pulmon/o 也指肺，thorac/o 指整个胸部。",
+      "reference": "https://medlineplus.gov/appendixa.html"
+    },
+    {
+      "id": "root-pulmono",
+      "form": "pulmon/o",
+      "meaning": "肺",
+      "unit": 0,
+      "page": 0,
+      "preview": 0,
+      "words": [],
+      "kind": "词根",
+      "supplemental": true,
+      "sourceKind": "reference",
+      "originalHeading": "参考资料补充的词根，不增加课外例词",
+      "note": "pulmon/o 指肺；与 pneum/o 的“肺”义相同。胸部是区域，肺是其中的器官：thorac/o 指胸部。",
+      "reference": "https://www.merckmanuals.com/home/resourcespages/medical-terms"
+    },
+    {
+      "id": "root-cardio",
+      "form": "cardi/o",
+      "meaning": "心；心脏",
+      "unit": 3,
+      "page": 198,
+      "preview": 86,
+      "words": [
+        {
+          "term": "pericardium",
+          "breakdown": "peri- + cardi/o + -um",
+          "meaning": "心包"
+        }
+      ],
+      "kind": "词根",
+      "supplemental": true,
+      "originalHeading": "从第三、四单元例词构词拆分补充",
+      "note": "cardi/o 指心脏；课件 pericardium 指心包，electrocardiography 指心电图记录。注意心脏 cardi/o、肺 pneum/o 与胸部 thorac/o 的区别。",
+      "reference": "https://medlineplus.gov/appendixa.html"
+    },
+    {
+      "id": "root-cysto",
+      "form": "cyst/o",
+      "meaning": "膀胱；囊",
+      "unit": 2,
+      "page": 31,
+      "preview": 31,
+      "words": [],
+      "kind": "词根",
+      "supplemental": true,
+      "originalHeading": "从第二单元第 31 页的构词拆分补充；不增加该单元例词",
+      "note": "第二单元第 31 页的构词拆分中出现 cyst/o。它可指膀胱，也可指囊，需结合构词判断。不要与 cyt/o（细胞）混淆；vesic/o 也可表示膀胱。",
+      "reference": "https://medlineplus.gov/appendixa.html"
+    },
+    {
+      "id": "root-vesico",
+      "form": "vesic/o",
+      "meaning": "膀胱；囊泡",
+      "unit": 0,
+      "page": 0,
+      "preview": 0,
+      "words": [],
+      "kind": "词根",
+      "supplemental": true,
+      "sourceKind": "reference",
+      "originalHeading": "参考资料补充的词根，不增加课外例词",
+      "note": "vesic/o 可指膀胱，也有囊泡义。与 cyst/o 的膀胱义相通；不要把膀胱与肾脏 nephr/o 混在一起。",
+      "reference": "https://medlineplus.gov/appendixa.html"
+    },
+    {
+      "id": "root-appendo",
+      "form": "append/o",
+      "meaning": "阑尾",
+      "unit": 4,
+      "page": 214,
+      "preview": 87,
+      "words": [
+        {
+          "term": "appendectomy",
+          "breakdown": "append/o + -ectomy",
+          "meaning": "阑尾切除术"
+        }
+      ],
+      "kind": "词根",
+      "supplemental": true,
+      "originalHeading": "从第三、四单元例词构词拆分补充",
+      "note": "课件 appendectomy 拆作 append/o + -ectomy，指阑尾切除术。append/o 是阑尾这个器官；abdomin/o 是腹部这个区域。"
+    },
+    {
+      "id": "root-nephro",
+      "form": "nephr/o",
+      "meaning": "肾；肾脏",
+      "unit": 4,
+      "page": 214,
+      "preview": 87,
+      "words": [
+        {
+          "term": "nephrectomy",
+          "breakdown": "nephr/o + -ectomy",
+          "meaning": "肾切除术"
+        }
+      ],
+      "kind": "词根",
+      "supplemental": true,
+      "originalHeading": "从第三、四单元例词构词拆分补充",
+      "note": "nephr/o 指肾，ren/o 也指肾；neur/o 指神经。看清 nephr- 中的 ph，别把它认成 neur-。",
+      "reference": "https://medlineplus.gov/appendixa.html"
+    },
+    {
+      "id": "root-reno",
+      "form": "ren/o",
+      "meaning": "肾；肾脏",
+      "unit": 0,
+      "page": 0,
+      "preview": 0,
+      "words": [],
+      "kind": "词根",
+      "supplemental": true,
+      "sourceKind": "reference",
+      "originalHeading": "参考资料补充的词根，不增加课外例词",
+      "note": "ren/o 和 nephr/o 都指肾；neur/o 指神经。膀胱 cyst/o 是另一个器官。",
+      "reference": "https://www.merckmanuals.com/home/resourcespages/medical-terms"
     }
   ]
 }

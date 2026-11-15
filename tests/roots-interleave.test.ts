@@ -10,16 +10,16 @@ function grade(state:RootsState,id:string,n:number,at=now){return applyRootsActi
 test('mixed rounds alternate five new and five reviewed items, reshuffle, respect filters and never mutate history',()=>{
  let s=emptyRoots();for(const id of words.slice(0,12))s=grade(s,id,2,new Date(+now-180000));
  s=grade(s,words[12],3,new Date(+now-180000));const before=JSON.stringify(s),seen=new Set(s.events.map(e=>e.itemId));
- const a=cramRootQueue(s,filter,10,{now,random:seeded(42)}),b=cramRootQueue(s,filter,10,{now,random:seeded(777)});
+ const a=cramRootQueue(s,filter,10,{now,includeConsolidation:false,random:seeded(42)}),b=cramRootQueue(s,filter,10,{now,includeConsolidation:false,random:seeded(777)});
  assert.equal(a.length,10);assert.equal(a.filter(i=>seen.has(i.id)).length,5);
  for(let n=1;n<a.length;n++)assert.notEqual(seen.has(a[n].id),seen.has(a[n-1].id));
  assert.notDeepEqual(a.map(i=>i.id),b.map(i=>i.id));assert(!a.some(i=>i.id===words[12]));
  assert.equal(JSON.stringify(s),before);assert.equal(new Set(a.map(i=>i.id)).size,10);
- assert(cramRootQueue(s,{unit:3,kind:'root',skill:'reading'},10,{now}).every(i=>i.kind==='root'&&i.units.includes(3)));
+ assert(cramRootQueue(s,{unit:3,kind:'root',skill:'reading'},10,{now,includeConsolidation:false}).every(i=>i.kind==='root'&&i.units.includes(3)));
 });
 test('back-to-back rounds space every reused item with five distinct other items, including planned interleaving',()=>{
  let s=emptyRoots();for(let n=0;n<10;n++)s=grade(s,words[n],2,new Date(+now-10000+n*1000));
- const queue=cramRootQueue(s,filter,10,{now,random:seeded(3)});
+ const queue=cramRootQueue(s,filter,10,{now,includeConsolidation:false,random:seeded(3)});
  assert.equal(queue.length,10);assert.equal(queue.filter(i=>words.slice(0,10).includes(i.id)).length,5);
  let history=s;
  for(const item of queue){
@@ -33,8 +33,8 @@ test('back-to-back rounds space every reused item with five distinct other items
 test('small pools wait instead of instantly repeating, and cross-device or listening activity shares the gap',()=>{
  let s=emptyRoots();for(const id of words)s=grade(s,id,3,new Date(+now-180000));
  s=grade(s,words[0],1,now);
- assert.deepEqual(cramRootQueue(s,filter,10,{now}),[]);assert.equal(cramRootStats(s,filter,now).cooling,1);
- assert.deepEqual(cramRootQueue(s,filter,10,{now:new Date(+now+CRAM_GAP_MS)}).map(i=>i.id),[words[0]]);
+ assert.deepEqual(cramRootQueue(s,filter,10,{now,includeConsolidation:false}),[]);assert.equal(cramRootStats(s,filter,now).cooling,1);
+ assert.deepEqual(cramRootQueue(s,filter,10,{now:new Date(+now+CRAM_GAP_MS),includeConsolidation:false}).map(i=>i.id),[words[0]]);
  assert(!availableCramRound([words[0]],'listening',s,now).length);
  for(let n=0;n<5;n++)s=grade(s,words[1],3,now);
  assert(!availableCramRound([words[0]],'reading',s,now).length,'five repeats of one item are not five intervening items');
@@ -47,6 +47,6 @@ test('advancing defers a recently answered pending item and preserves later revi
  s=grade(s,words[1],3,now);
  assert.deepEqual(continueCramRound(words.slice(0,3),'reading',s,now),[words[2],words[0]]);
  assert.equal(s.events.length,2);
- const fresh=cramRootQueue(emptyRoots(),filter,10,{now,random:seeded(5)});
+ const fresh=cramRootQueue(emptyRoots(),filter,10,{now,includeConsolidation:false,random:seeded(5)});
  assert.equal(fresh.length,10);assert.notDeepEqual(fresh.map(i=>i.id),words.slice(0,10));
 });

@@ -24,7 +24,7 @@ test('cramming revisits incomplete recall without dates and excludes completed r
  let state:RootsState=emptyRoots();
  for(const [word,grade] of [['word-neurology',3],['word-neuralgia',2],['word-neurosis',1]] as const)state=applyRootsAction(state,action(word,grade),now);
  const filter={unit:0,kind:'word' as const,skill:'reading' as const};
- const queue=cramRootQueue(state,filter);
+ const queue=cramRootQueue(state,filter,10,{includeConsolidation:false});
  assert.equal(queue.length,10);assert.equal(new Set(queue.map(i=>i.id)).size,10);
  assert(queue.some(i=>i.id==='word-neuralgia'));assert(queue.some(i=>i.id==='word-neurosis'));
  assert(Math.abs(queue.findIndex(i=>i.id==='word-neuralgia')-queue.findIndex(i=>i.id==='word-neurosis'))>=2);
@@ -32,11 +32,11 @@ test('cramming revisits incomplete recall without dates and excludes completed r
  assert.deepEqual(remainingRootRound(['word-neurology','word-neuralgia'],'reading',state),['word-neuralgia']);
  assert.deepEqual(remainingRootRound(['word-neurology'],'listening',state),['word-neurology']);
  const passed=applyRootsAction(state,{...action('word-neuralgia'),cardVersion:1},new Date(+now+1000));
- assert(!cramRootQueue(passed,filter).some(i=>i.id==='word-neuralgia'));
+ assert(!cramRootQueue(passed,filter,10,{includeConsolidation:false}).some(i=>i.id==='word-neuralgia'));
  const all=cramRootQueue(emptyRoots(),filter,1000);
  let complete=emptyRoots();for(const i of all)complete=applyRootsAction(complete,action(i.id),now);
- assert.equal(cramRootQueue(complete,filter).length,0);assert.equal(cramRootStats(complete,filter).remaining,0);
+ assert.equal(cramRootQueue(complete,filter,10,{includeConsolidation:false}).length,0);assert.equal(cramRootStats(complete,filter).remaining,0);
  // A hint is still incomplete, even if the requested grade was positive.
  complete=applyRootsAction(complete,{...action('word-neurology'),assisted:true,cardVersion:complete.cards[rootsKey('word-neurology','reading')].version},now);
- assert.deepEqual(cramRootQueue(complete,filter,10,{now:new Date(+now+120000)}).map(i=>i.id),['word-neurology']);
+ assert.deepEqual(cramRootQueue(complete,filter,10,{now:new Date(+now+120000),includeConsolidation:false}).map(i=>i.id),['word-neurology']);
 });

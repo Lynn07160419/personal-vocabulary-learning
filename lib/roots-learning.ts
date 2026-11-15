@@ -1,6 +1,6 @@
 import {z} from 'zod';
 import {createEmptyCard,fsrs,type Card,type Grade} from 'ts-fsrs';
-import {rootItems,rootItemMap,relatedRootIds,focusRootIds,type RootItem} from './roots-catalog';
+import {studyRootItems,rootItemMap,inStudyScope,matchesRootUnit,relatedRootIds,focusRootIds,type RootItem} from './roots-catalog';
 import {hasRecording} from './roots-audio';
 
 export type RootSkill='reading'|'listening';
@@ -41,7 +41,7 @@ export function applyRootsAction(state:RootsState,action:RootsAction,now=new Dat
  return rootsStateSchema.parse(next);
 }
 export type RootFilter={unit:number;kind:'all'|'root'|'word';skill:RootSkill;family?:string};
-export function filteredRoots(filter:RootFilter):RootItem[]{return rootItems.filter(i=>(!filter.unit||i.units.includes(filter.unit))&&(filter.kind==='all'||i.kind===filter.kind)&&(filter.skill!=='listening'||hasRecording(i.id))&&(!filter.family||i.families.includes(filter.family)));}
+export function filteredRoots(filter:RootFilter):RootItem[]{return studyRootItems.filter(i=>matchesRootUnit(i,filter.unit)&&(filter.kind==='all'||i.kind===filter.kind)&&(filter.skill!=='listening'||hasRecording(i.id))&&(!filter.family||i.families.includes(filter.family)));}
 export function focusedRootReviews(state:RootsState,skill:RootSkill):Set<string>{return new Set(skill==='reading'?focusRootIds.filter(id=>!state.cards[rootsKey(id,'reading')]):[]);}
 export function linkedRootReviews(state:RootsState,skill:RootSkill):Record<string,string[]>{
  // A difficult word is a cue to recall its components' meanings, regardless of
@@ -50,7 +50,7 @@ export function linkedRootReviews(state:RootsState,skill:RootSkill):Record<strin
  const links:Record<string,Set<string>>={};
  for(const e of state.events){
   if(e.grade>2&&!e.assisted)continue;
-  const word=rootItemMap.get(e.itemId);if(!word||word.kind!=='word')continue;
+  const word=rootItemMap.get(e.itemId);if(!word||word.kind!=='word'||!inStudyScope(word))continue;
   for(const id of relatedRootIds(word)){
    const reviewed=state.cards[rootsKey(id,'reading')]?.card.last_review;
    if(reviewed&&new Date(reviewed)>=new Date(e.at))continue;
@@ -74,31 +74,55 @@ export function rootQueue(state:RootsState,filter:RootFilter,now=new Date(),limi
 }
 export function remainingRootRound(ids:string[],skill:RootSkill,state:RootsState){
  const linked=linkedRootReviews(state,skill),latest=new Map(state.events.filter(e=>e.skill===skill).map(e=>[e.itemId,e]));
- return ids.filter(id=>{const e=latest.get(id);return !e||e.grade<=2||e.assisted||!!linked[id];});
+ return ids.filter(id=>{const item=rootItemMap.get(id);if(!item||!inStudyScope(item))return false;const e=latest.get(id);return !e||e.grade<=2||e.assisted||!!linked[id];});
 }
 export const CRAM_GAP_ITEMS=5;
 export const CRAM_GAP_MS=120000;
-function cramSpacing(state:RootsState,now:Date){
+export const CONSOLIDATION_GAP_ITEMS=10;
+export const CONSOLIDATION_GAP_MS=300000;
+function spacedSince(state:RootsState,index:number,end:number,at:number,gapItems:number,gapMs:number,planned:string[]=[]){
+ const previous=state.events[index];if(at-new Date(previous.at).getTime()>=gapMs)return true;
+ const others=new Set(planned.filter(id=>id!==previous.itemId));
+ for(let n=end-1;n>index&&others.size<gapItems;n--)if(state.events[n].itemId!==previous.itemId)others.add(state.events[n].itemId);
+ return others.size>=gapItems;
+}
+function cramSpacing(state:RootsState,now:Date,gapItems=CRAM_GAP_ITEMS,gapMs=CRAM_GAP_MS){
  // Reading and listening can both expose a meaning; changing modes must not
  // bypass the short gap. Count distinct other items, never duplicate clicks.
  const last=new Map(state.events.map((e,index)=>[e.itemId,{event:e,index}]));
  return (id:string,planned:string[]=[])=>{
-  const previous=last.get(id);if(!previous||+now-new Date(previous.event.at).getTime()>=CRAM_GAP_MS)return true;
-  const others=new Set(planned.filter(other=>other!==id));
-  for(let n=state.events.length-1;n>previous.index&&others.size<CRAM_GAP_ITEMS;n--)if(state.events[n].itemId!==id)others.add(state.events[n].itemId);
-  return others.size>=CRAM_GAP_ITEMS;
+  const previous=last.get(id);return !previous||spacedSince(state,previous.index,state.events.length,+now,gapItems,gapMs,planned);
  };
+}
+// Derive spaced confirmation from existing real answers; no history migration
+// or fabricated grades. A miss starts a new learning cycle for that ability.
+export function rootConsolidation(state:RootsState,skill:RootSkill,now=new Date()){
+ const latest=new Map<string,RootsState['events'][number]>(),lastExposure=new Map<string,number>(),passes=new Map<string,number>();
+ state.events.forEach((e,index)=>{
+  if(e.skill===skill){
+   const previous=latest.get(e.itemId),exposure=lastExposure.get(e.itemId);
+   if(e.grade<=2||e.assisted)passes.set(e.itemId,0);
+   else if(previous&&previous.grade>=3&&!previous.assisted&&exposure!==undefined&&spacedSince(state,exposure,index,+new Date(e.at),CONSOLIDATION_GAP_ITEMS,CONSOLIDATION_GAP_MS))passes.set(e.itemId,Math.min(2,(passes.get(e.itemId)??0)+1));
+   latest.set(e.itemId,e);
+  }
+  lastExposure.set(e.itemId,index);
+ });
+ const needed=new Set(remainingRootRound([...latest.keys()],skill,state)),waiting=new Set<string>(),eligible=new Set<string>();
+ const ready=cramSpacing(state,now,CONSOLIDATION_GAP_ITEMS,CONSOLIDATION_GAP_MS);
+ for(const [id,e] of latest){const item=rootItemMap.get(id);if(!item||!inStudyScope(item)||needed.has(id)||e.grade<3||e.assisted||(passes.get(id)??0)>=2)continue;waiting.add(id);if(ready(id))eligible.add(id);}
+ return {passes,waiting,eligible};
 }
 export function availableCramRound(ids:string[],skill:RootSkill,state:RootsState,now=new Date()){
  const ready=cramSpacing(state,now);
  return remainingRootRound(ids,skill,state).filter(id=>ready(id));
 }
 export function continueCramRound(ids:string[],skill:RootSkill,state:RootsState,now=new Date()){
- const needed=remainingRootRound(ids,skill,state),ready=cramSpacing(state,now),index=needed.findIndex(id=>ready(id));
+ const regular=new Set(remainingRootRound(ids,skill,state)),consolidation=rootConsolidation(state,skill,now).eligible;
+ const needed=ids.filter(id=>regular.has(id)||consolidation.has(id)),ready=cramSpacing(state,now),index=needed.findIndex(id=>consolidation.has(id)||ready(id));
  // Defer recently answered items, rather than dropping later planned reviews.
  return index<0?[]:[...needed.slice(index),...needed.slice(0,index)];
 }
-type CramQueueOptions={now?:Date;random?:()=>number;preferredIds?:string[]};
+type CramQueueOptions={now?:Date;random?:()=>number;preferredIds?:string[];includeConsolidation?:boolean};
 // Shuffle within each pool, then alternate new and reviewed material. Planned
 // intervening questions may release a recent item later in this same round;
 // the client checks the real shared history again before displaying it.
@@ -110,19 +134,35 @@ export function cramRootQueue(state:RootsState,filter:RootFilter,limit=10,option
  const shuffle=(items:RootItem[])=>{const result=[...items];for(let n=result.length-1;n>0;n--){const j=Math.floor(random()*(n+1));[result[n],result[j]]=[result[j],result[n]];}return result;};
  const pool=(fresh:boolean)=>{const items=all.filter(i=>needed.has(i.id)&&!seen.has(i.id)===fresh);return [...shuffle(items.filter(i=>preferred.has(i.id))),...shuffle(items.filter(i=>!preferred.has(i.id)))];};
  const fresh=pool(true),review=pool(false),result:RootItem[]=[];
+ const eligible=options.includeConsolidation===false?new Set<string>():rootConsolidation(state,filter.skill,options.now??new Date()).eligible;
+ const consolidation=shuffle(all.filter(i=>eligible.has(i.id))).slice(0,Math.min(2,limit));
+ const regularLimit=Math.max(0,limit-consolidation.length);
  let wantNew=random()<0.5;
- while(result.length<limit){
+ while(result.length<regularLimit){
   const planned=result.map(i=>i.id),nextNew=fresh.findIndex(i=>ready(i.id,planned)),nextReview=review.findIndex(i=>ready(i.id,planned));
   if(nextNew<0&&nextReview<0)break;
   const takeNew=nextNew>=0&&(wantNew||nextReview<0),items=takeNew?fresh:review,index=takeNew?nextNew:nextReview;
   result.push(items.splice(index,1)[0]);wantNew=!takeNew;
+ }
+ // Consolidation occupies random later slots, leaving regular new/review
+ // questions between checks when there are enough questions to do so.
+ if(consolidation.length){
+  const total=result.length+consolidation.length;
+  const first=Math.min(Math.floor(total/2),result.length);
+  const slots=Array.from({length:total-first},(_,i)=>first+i);
+  const picked:number[]=[];
+  while(picked.length<consolidation.length&&slots.length){const choices=slots.filter(n=>picked.every(p=>Math.abs(p-n)>1));const candidates=choices.length?choices:slots;const slot=candidates[Math.floor(random()*candidates.length)];picked.push(slot);slots.splice(slots.indexOf(slot),1);}
+  const insert=new Set(picked),mixed:RootItem[]=[];let a=0,b=0;
+  for(let n=0;n<total;n++)mixed.push(insert.has(n)?consolidation[b++]:result[a++]);
+  return mixed;
  }
  return result;
 }
 export function cramRootStats(state:RootsState,filter:RootFilter,now=new Date()){
  const all=filteredRoots(filter),remaining=remainingRootRound(all.map(i=>i.id),filter.skill,state);
  const seen=new Set(state.events.filter(e=>e.skill===filter.skill).map(e=>e.itemId));
- return {total:all.length,mastered:all.length-remaining.length,remaining:remaining.length,unseen:remaining.filter(id=>!seen.has(id)).length,cooling:remaining.length-availableCramRound(remaining,filter.skill,state,now).length};
+ const checks=rootConsolidation(state,filter.skill,now);
+ return {total:all.length,mastered:all.length-remaining.length,remaining:remaining.length,unseen:remaining.filter(id=>!seen.has(id)).length,cooling:remaining.length-availableCramRound(remaining,filter.skill,state,now).length,consolidation:all.filter(i=>checks.eligible.has(i.id)).length,waitingConsolidation:all.filter(i=>checks.waiting.has(i.id)).length};
 }
 export function rootStats(state:RootsState,skill:RootSkill,now=new Date(),filter:Pick<RootFilter,'unit'|'kind'>={unit:0,kind:'all'}){
  const items=filteredRoots({...filter,skill});

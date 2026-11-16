@@ -7,6 +7,7 @@ import {filteredRoots,cramRootQueue,cramRootStats,focusedRootReviews,linkedRootR
 import {recordingFor,hasRecording} from '@/lib/roots-audio';
 import {createId} from '@/lib/id';
 import {MeaningOrigin} from './meaning-origin';
+import {readRootsWriteReply} from '@/lib/roots-transfer';
 
 type View='families'|'study'|'weak'|'data';
 type ReturnTo={view:View;unit:number;selected:string;revealedWords:string[];rootHidden:boolean;skill:RootSkill;kind:'root'|'word';search:string;scrollY:number;listTop:number;listLeft:number};
@@ -110,9 +111,11 @@ export default function RootsNotebook({local}:{local:boolean}){
   if(locked.current)return;locked.current=true;setBusy(true);setPending(action);setMessage('');
   try{localStorage.setItem(draftKey,JSON.stringify({round:roundRef.current,pending:action}));}catch{setMessage('本次输入无法在浏览器暂存，保存完成前请勿关闭。');}
   try{
-   const r=await fetch('/api/roots',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrfRef.current},body:JSON.stringify(action),signal:AbortSignal.timeout(12000)}),data=await r.json() as {revision:number;state:unknown;error?:string;rebased?:boolean};
+   const r=await fetch('/api/roots',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrfRef.current,'X-Roots-Response':'delta'},body:JSON.stringify(action),signal:AbortSignal.timeout(12000)}),data=await r.json() as {revision:number;state?:unknown;error?:string;rebased?:boolean};
    if(!r.ok){setConflict(r.status===409);throw Error(data.error??'保存失败');}
-   const next=acceptSnapshot({revision:data.revision,state:rootsStateSchema.parse(data.state)});pendingRef.current=null;setPending(null);setConflict(false);
+   const received=readRootsWriteReply(data,snapshotRef.current),next=received?acceptSnapshot(received):await refresh();
+   if(action.type==='review'&&!next.state.events.some(e=>e.id===action.id)){setConflict(true);throw Error('本次回答后的进度已被另一台设备替换，请核对最新记录后重试。');}
+   pendingRef.current=null;setPending(null);setConflict(false);
    if(data.rebased)setMessage('另一台设备也练了这一项，两次回答均已保存，已按最新反馈更新突击队列。');
    if(action.type==='review'){
     const saved=next.state.events.find(e=>e.id===action.id);const card=next.state.cards[rootsKey(action.itemId,action.skill)];

@@ -53,6 +53,14 @@ test('root API: saves survive restart, duplicate/conflict/invalid audio/restore 
   shuffled=await(await fetch(origin+'/api/roots')).json();await stop();await start(true);
   assert.deepEqual((await(await fetch(origin+'/api/roots')).json()).state,shuffled.state);
   const compact=await(await fetch(origin+'/api/roots?revision='+shuffled.revision)).text();assert(compact.length<100);assert.equal(JSON.parse(compact).unchanged,true);
+  const fresh={...a,id:randomUUID(),revision:shuffled.revision,cardVersion:shuffled.state.cards['word-neurology::reading'].version};
+  const compactHeaders={Origin:origin,'Content-Type':'application/json','X-Roots-Response':'delta'};
+  const deltaReply=await post(fresh,compactHeaders),deltaText=await deltaReply.text(),delta=JSON.parse(deltaText);
+  assert.equal(deltaReply.status,200);assert(deltaText.length<1500);assert.equal(delta.baseRevision,shuffled.revision);assert.equal(delta.state,undefined);assert.equal(delta.delta.events[0].id,fresh.id);
+  let afterDelta=await(await fetch(origin+'/api/roots')).json();
+  assert.deepEqual(afterDelta.state,{...shuffled.state,cards:{...shuffled.state.cards,...delta.delta.cards},events:[...shuffled.state.events,...delta.delta.events],operations:[...shuffled.state.operations.slice(-4999),fresh.id]});
+  assert.deepEqual(await(await post(fresh,compactHeaders)).json(),afterDelta,'Duplicate compact saves must not add another answer');
+  const stale=await(await post({...fresh,id:randomUUID()},compactHeaders)).json();assert(stale.state,'Concurrent device changes return the complete history');assert.equal(stale.delta,undefined);
   await stop();await start(false);assert.equal((await fetch(origin+'/api/roots')).status,401);assert.equal((await fetch(origin+'/api/roots?revision=0')).status,401);assert.equal((await post(a)).status,401);
  }finally{await stop();}
 });

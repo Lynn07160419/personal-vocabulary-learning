@@ -31,6 +31,9 @@ test('desktop proxy and phone share one history, reject cross-origin writes, and
   const pass={type:'shuffle-start',id:randomUUID(),revision:2,filter:{unit:0,kind:'word',skill:'reading'}};
   assert.equal((await post(central,pass)).status,200);assert.equal((await post(desktop,pass)).status,200);
   assert.deepEqual(await get(desktop),await get(central));assert.equal((await get(central)).state.shufflePasses['0:word:reading'].ids.length,124);
+  const compactAction={...a,id:randomUUID(),revision:3,cardVersion:2};
+  const compact=await fetch(desktop+'/api/roots',{method:'POST',headers:{Origin:desktop,'Content-Type':'application/json','X-Roots-Response':'delta'},body:JSON.stringify(compactAction)});
+  assert.equal(compact.status,200);assert.equal((await compact.json()).delta.events[0].id,compactAction.id);assert.deepEqual(await get(desktop),await get(central));
   await stop(server.child);
   assert.equal((await post(desktop,{...b,id:randomUUID()})).status,503);
   assert.equal((await fetch(desktop+'/api/roots')).status,503);

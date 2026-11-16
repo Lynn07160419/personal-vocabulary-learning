@@ -1,9 +1,9 @@
 'use client';
 
 import {useEffect,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,BookOpen,Check,ChevronDown,Download,Headphones,Leaf,RotateCcw,Shuffle,Volume2,X} from 'lucide-react';
-import {rootGroups,studyRootItems,translatedMeaningItems,rootItemMap,inStudyScope,matchesRootUnit,wordInFamily,familyWords,distractorsFor,relatedRootIds,sourceURL,type RootItem} from '@/lib/roots-catalog';
-import {filteredRoots,cramRootQueue,cramRootStats,focusedRootReviews,linkedRootReviews,weakRootItems,rootConsolidation,continueCramRound,continueShuffleRound,shuffleProgress,shuffleQueue,shuffleKey,rootsKey,rootsStateSchema,type RootSkill,type RootFilter,type RootsAction,type RootsSnapshot} from '@/lib/roots-learning';
+import {ArrowLeft,ArrowRight,BookOpen,ChevronDown,Download,Headphones,Leaf,RotateCcw,Shuffle,Volume2,X} from 'lucide-react';
+import {rootGroups,studyRootItems,translatedMeaningItems,rootItemMap,inStudyScope,matchesRootUnit,wordInFamily,familyWords,distractorsFor,sourceURL,type RootItem} from '@/lib/roots-catalog';
+import {filteredRoots,cramRootQueue,cramRootStats,focusedRootReviews,linkedRootReviews,weakRootItems,continueCramRound,continueShuffleRound,shuffleProgress,shuffleQueue,shuffleKey,rootsKey,rootsStateSchema,type RootSkill,type RootFilter,type RootsAction,type RootsSnapshot} from '@/lib/roots-learning';
 import {recordingFor,hasRecording} from '@/lib/roots-audio';
 import {createId} from '@/lib/id';
 import {MeaningOrigin} from './meaning-origin';
@@ -108,7 +108,7 @@ export default function RootsNotebook({local}:{local:boolean}){
  function startRoots(mode:RootSkill='reading'){void start({unit,kind:'root',skill:mode});}
  function startFamily(mode:RootSkill){void start({unit,kind:'word',skill:mode},words.map(i=>i.id),group.id);}
  async function commit(action:RootsAction){
-  if(locked.current)return;locked.current=true;setBusy(true);setPending(action);setMessage('');
+  if(locked.current)return;locked.current=true;pendingRef.current=action;setBusy(true);setPending(action);setMessage('');
   try{localStorage.setItem(draftKey,JSON.stringify({round:roundRef.current,pending:action}));}catch{setMessage('本次输入无法在浏览器暂存，保存完成前请勿关闭。');}
   try{
    const r=await fetch('/api/roots',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrfRef.current,'X-Roots-Response':'delta'},body:JSON.stringify(action),signal:AbortSignal.timeout(12000)}),data=await r.json() as {revision:number;state?:unknown;error?:string;rebased?:boolean};
@@ -118,8 +118,12 @@ export default function RootsNotebook({local}:{local:boolean}){
    pendingRef.current=null;setPending(null);setConflict(false);
    if(data.rebased)setMessage('另一台设备也练了这一项，两次回答均已保存，已按最新反馈更新突击队列。');
    if(action.type==='review'){
-    const saved=next.state.events.find(e=>e.id===action.id);const card=next.state.cards[rootsKey(action.itemId,action.skill)];
-    setRound(r=>r?{...r,phase:'answer',receipt:{grade:saved?.grade??1,due:card.card.due},completed:r.completed+1,mistakes:(saved?.grade??1)===1?[...new Set([...r.mistakes,action.itemId])]:r.mistakes}:r);
+    const saved=next.state.events.find(e=>e.id===action.id)!,current=roundRef.current;
+    // Advance only after the server confirms this exact answer, including an
+    // idempotent retry after a lost response. Never advance a different item.
+    if(current&&current.ids[current.index]===action.itemId&&current.skill===action.skill&&!current.receipt){
+     advanceRound({...current,completed:current.completed+1,mistakes:saved.grade<=2?[...new Set([...current.mistakes,action.itemId])]:current.mistakes},next);
+    }
    }else if(action.type==='shuffle-start'){openShuffle(next,action.filter);}else{setRestore(null);setRound(null);setMessage('备份已恢复。恢复前的数据库已自动留存。');}
   }catch(e){setSyncError(true);setMessage(e instanceof TypeError?'学习服务暂时断开。本次输入已保留，连接恢复后会自动重试。':e instanceof Error?e.message:'尚未同步，连接恢复后会自动重试。');}
   finally{locked.current=false;setBusy(false);}
@@ -132,17 +136,29 @@ export default function RootsNotebook({local}:{local:boolean}){
    }else{setPending(null);setConflict(false);setMessage('已载入最新进度。请再次核对恢复预览，然后确认恢复。');}
   }catch(e){setMessage(e instanceof Error?e.message:'无法连接学习服务');}
  }
- function grade(n:number){if(!snapshot||!round||!item||round.receipt||pending||busy||(round.skill==='listening'&&!round.heard))return;void commit({type:'review',id:createId(),revision:snapshot.revision,itemId:item.id,skill:round.skill,grade:n,assisted:round.assisted,heard:round.heard,cardVersion:snapshot.state.cards[rootsKey(item.id,round.skill)]?.version??0});}
+ function grade(n:number){const current=roundRef.current,latest=snapshotRef.current;if(!latest||!current||current.phase!=='answer'||current.receipt||pendingRef.current||locked.current||(current.skill==='listening'&&!current.heard))return;const itemId=current.ids[current.index];if(!rootItemMap.has(itemId))return;void commit({type:'review',id:createId(),revision:latest.revision,itemId,skill:current.skill,grade:n,assisted:current.assisted,heard:current.heard,cardVersion:latest.state.cards[rootsKey(itemId,current.skill)]?.version??0});}
  function reveal(){if(!round||pending||busy||(round.skill==='listening'&&!round.heard))return;setRound({...round,phase:'answer'});}
  async function next(){if(!round||!snapshot||pending||locked.current)return;if(round.index+1>=round.ids.length){leave(true);return;}
   // The successful save already returned the newest shared history. Reuse it
   // within the existing five-second sync window instead of downloading twice.
   const age=Date.now()-verifiedAt.current;let latest=snapshotRef.current!;
   if(!latest||syncError||age<0||age>=5000){locked.current=true;setBusy(true);try{latest=await refresh();}catch{setMessage('暂时无法核对另一台设备的进度，连接恢复后继续。');return;}finally{locked.current=false;setBusy(false);}}
-  const tail=round.ids.slice(round.index+1),remaining=remainingInRound(round,tail,latest.state,true);
-  if(!remaining.length){leave(true);setMessage('本轮其余内容已完成或刚刚练过，先返回刚才的位置。');return;}
-  stopAudio();const index=round.index+1;setChosen(null);setRound({...round,ids:[...round.ids.slice(0,index),...remaining],index,phase:'recall',heard:false,assisted:false,choices:false,receipt:undefined});if(remaining.length<tail.length)setMessage('已跳过已完成或刚练过的内容。');}
- function leave(completed=false){if(pending||busy){setMessage('先保存本次操作，再结束练习。');return;}stopAudio();const back=round?.returnTo;setRound(null);if(back){setView(back.view);setUnit(back.unit);setSelected(back.selected);setRevealedWords(back.revealedWords);setRootHidden(back.rootHidden);setSkill(back.skill);setKind(back.kind);setSearch(back.search);returnPosition.current=back;}else{setView('study');if(round){setSkill(round.skill);setKind(round.ids.every(id=>rootItemMap.get(id)?.kind==='root')?'root':'word');}}if(completed)setMessage(`这一轮完成 ${round?.completed??0} 项，已返回刚才的位置。`);}
+  advanceRound(round,latest);}
+ function advanceRound(current:Round,latest:RootsSnapshot){
+  if(current.index+1>=current.ids.length){finishRound(current,true);return;}
+  const tail=current.ids.slice(current.index+1),remaining=remainingInRound(current,tail,latest.state,true);
+  if(!remaining.length){finishRound(current,true);setMessage(`这一轮完成 ${current.completed} 项，其余内容已完成或刚刚练过，已返回刚才的位置。`);return;}
+  stopAudio();const index=current.index+1;setChosen(null);
+  const upcoming:Round={...current,ids:[...current.ids.slice(0,index),...remaining],index,phase:'recall',heard:false,assisted:false,choices:false,receipt:undefined};
+  roundRef.current=upcoming;setRound(upcoming);if(remaining.length<tail.length)setMessage('已跳过已完成或刚练过的内容。');
+ }
+ function finishRound(current:Round|null,completed=false){stopAudio();const back=current?.returnTo;roundRef.current=null;setRound(null);if(back){setView(back.view);setUnit(back.unit);setSelected(back.selected);setRevealedWords(back.revealedWords);setRootHidden(back.rootHidden);setSkill(back.skill);setKind(back.kind);setSearch(back.search);returnPosition.current=back;}else{setView('study');if(current){setSkill(current.skill);setKind(current.ids.every(id=>rootItemMap.get(id)?.kind==='root')?'root':'word');}}if(completed)setMessage(`这一轮完成 ${current?.completed??0} 项，已返回刚才的位置。`);}
+ function leave(completed=false){if(pendingRef.current||locked.current){setMessage('先保存本次操作，再结束练习。');return;}finishRound(roundRef.current,completed);}
+ useEffect(()=>{
+  // Older tabs may have saved an already-graded receipt while waiting for
+  // “next”. Resume it without submitting or counting the answer again.
+  if(loaded&&snapshot&&round?.receipt&&roundRef.current===round&&!pending&&!busy)advanceRound(round,snapshot);
+ },[loaded,snapshot,round,pending,busy]);
  useEffect(()=>{
   if(!snapshot||!round||round.phase!=='recall'||round.choices||round.heard||round.receipt||pending||busy||speaking)return;
   const tail=round.ids.slice(round.index),remaining=remainingInRound(round,tail,snapshot.state);
@@ -186,7 +202,7 @@ export default function RootsNotebook({local}:{local:boolean}){
      {item.kind==='word'&&<p className="rw-family-hint">课件词族：{item.families.map(id=>rootItemMap.get(id)?.term).join(' · ')}</p>}
      {item.kind==='root'&&<p className="rw-family-hint" lang="en">{familyWords(item.id).slice(0,3).map(w=>w.term).join(' · ')}</p>}
      <SourceDetails item={item}/>
-     {round.receipt?<div className="rw-receipt" role="status"><p><Check size={16}/> 已同步 · {round.shuffle?(round.receipt.grade>=3?'已完整想起，本遍不再出现':'稍后再练，先穿插其他题'):round.receipt.grade>=3?((rootConsolidation(snapshot.state,round.skill).passes.get(item.id)??0)>=2?'两次间隔巩固已完成':'已完整回忆，稍后随机巩固'):'还需加强，穿插其他题后再练'}</p>{round.receipt.grade<=2&&relatedRootIds(item).length>0&&<p className="rw-linked-message">已加入「词根词缀识义」：{relatedRootIds(item).map(id=>rootItemMap.get(id)?.term).join(' · ')}</p>}<button className="rw-primary" onClick={next}>{round.index+1===round.ids.length?'完成并返回上一页':'下一个'} <ArrowRight size={18}/></button></div>:
+     {round.receipt?<p className="rw-muted" role="status">已同步，正在进入下一题…</p>:
      <><p className="rw-grade-caption">{round.assisted?'这次用过提示，先记为需要再练。':'揭晓前，你想起来了吗？'}</p><div className="rw-grades">{(round.assisted?[1]:[1,2,3]).map(n=><button key={n} className={n===3?'rw-primary':''} disabled={busy||!!pending||(round.skill==='listening'&&!round.heard)} onClick={()=>grade(n)}><span>{round.assisted?'记下来，下次再认':['没想起','回忆不完整','完整想起'][n-1]}</span><kbd>{n}</kbd></button>)}</div>{round.skill==='listening'&&!round.heard&&<p className="rw-muted">刷新或播放中断后，需要重新播放一次再记录。</p>}</>}
     </>}
    </div>}

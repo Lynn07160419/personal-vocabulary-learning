@@ -3,7 +3,8 @@ import supplement from './roots-supplement.json';
 import exercise from './roots-exercise-source.json';
 
 export type SourceRef={unit:number;page:number;preview:number|null;term:string;meaning:string;breakdown:string;quote?:string};
-export type RootItem={id:string;term:string;meaning:string;kind:'root'|'word';units:number[];families:string[];sources:SourceRef[];note?:string;reference?:string;aliases:string[];meaningStatus?:'pending'};
+export type MeaningTranslation={text:string;basis:string;reference:string|null};
+export type RootItem={id:string;term:string;meaning:string;kind:'root'|'word';units:number[];families:string[];sources:SourceRef[];note?:string;reference?:string;aliases:string[];meaningStatus?:'pending'|'translated';translation?:MeaningTranslation};
 type RootGroup=typeof source.groups[number]&{supplemental?:boolean;reference?:string;note?:string;sourceKind?:string};
 export const originalRootGroups=source.groups;
 export const rootGroups:RootGroup[]=[...source.groups,...supplement.groups];
@@ -29,10 +30,13 @@ for(const g of rootGroups){
   if(c){item.note=c.note;item.reference=c.reference;}
  }
 }
-for(const {term,meaning,families,sources}of exercise.items){
+for(const {term,meaning,translation,families,sources}of exercise.items){
  const id='word-'+term;
  if(items.some(i=>i.id===id))throw Error('Duplicate extra: '+term);
- items.push({id,term,meaning:meaning??'课件未列中文释义',meaningStatus:meaning===null?'pending':undefined,kind:'word',units:[...new Set(sources.map(s=>s.unit))],families,sources,aliases:[],note:meaning===null?'对应练习页未列中文释义，暂不出题；已有学习记录保留。':undefined});
+ // Keep the original Chinese field empty when the slides do not provide it.
+ // Supplementary translations are separate provenance, not rewritten sources.
+ const translated=meaning===null?translation:undefined;
+ items.push({id,term,meaning:meaning??translated?.text??'课件未列中文释义',meaningStatus:meaning===null?(translated?'translated':'pending'):undefined,translation:translated,kind:'word',units:[...new Set(sources.map(s=>s.unit))],families,sources,aliases:[],note:meaning===null&&!translated?'对应练习页未列中文释义，暂不出题；已有学习记录保留。':undefined});
 }
 export const rootItems=items;
 export const rootItemMap=new Map(rootItems.map(i=>[i.id,i]));
@@ -40,6 +44,7 @@ export const rootItemMap=new Map(rootItems.map(i=>[i.id,i]));
 export function inStudyScope(item:RootItem){return item.kind==='root'||(item.meaningStatus!=='pending'&&item.sources.some(s=>s.unit===3||s.unit===4));}
 export const studyRootItems=rootItems.filter(inStudyScope);
 export const pendingMeaningItems=rootItems.filter(i=>i.meaningStatus==='pending');
+export const translatedMeaningItems=studyRootItems.filter(i=>i.meaningStatus==='translated');
 export function matchesRootUnit(item:RootItem,unit:number){return !unit||(unit===-1?item.families.some(id=>focusRootIds.includes(id)):item.units.includes(unit));}
 export function wordInFamily(item:RootItem,family?:string):RootItem{
  const group=family?rootGroups.find(g=>g.id===family):undefined;

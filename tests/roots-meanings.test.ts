@@ -1,8 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {originalRootGroups,rootItems,rootItemMap,studyRootItems,pendingMeaningItems,familyWords,wordInFamily,distractorsFor} from '../lib/roots-catalog';
+import {originalRootGroups,rootItems,rootItemMap,studyRootItems,pendingMeaningItems,translatedMeaningItems,familyWords,wordInFamily} from '../lib/roots-catalog';
 import {applyRootsAction,emptyRoots,rootsStateSchema,filteredRoots,cramRootQueue,continueCramRound,linkedRootReviews} from '../lib/roots-learning';
+import {hasRecording} from '../lib/roots-audio';
+import exercise from '../lib/roots-exercise-source.json';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {MeaningOrigin} from '../app/roots/meaning-origin';
 
 test('all 115 course table rows display the exact source spelling and Chinese meaning in their family',()=>{
  let checked=0;
@@ -12,7 +17,7 @@ test('all 115 course table rows display the exact source spelling and Chinese me
   assert.deepEqual(wordInFamily(rootItemMap.get(item.id)!,group.id),item);checked++;
  }
  assert.equal(checked,115);
- for(const item of studyRootItems.filter(i=>i.kind==='word'))assert(item.sources.some(s=>s.term===item.term&&s.meaning===item.meaning),item.id);
+ for(const item of studyRootItems.filter(i=>i.kind==='word'&&!i.translation))assert(item.sources.some(s=>s.term===item.term&&s.meaning===item.meaning),item.id);
  assert.equal(rootItemMap.get('word-encephalogram')!.meaning,'脑电图');
  assert.equal(rootItemMap.get('word-oncocyte')!.meaning,'肿瘤细胞');
  assert.equal(rootItemMap.get('word-oncogene')!.meaning,'（致）癌基因');
@@ -31,27 +36,49 @@ test('course variants keep their own meanings while sharing unchanged historical
  assert.equal(Object.keys(state.cards).length,2);
 });
 
-test('unverified exercise translations are absent from questions and distractors without losing their old records',()=>{
- assert.equal(rootItems.filter(i=>i.kind==='word').length,126);assert.equal(pendingMeaningItems.length,10);
- const pending=new Set(pendingMeaningItems.map(i=>i.id));let state=emptyRoots();
- for(const itemId of pending)state=applyRootsAction(state,{type:'review',id:randomUUID(),revision:0,itemId,skill:'reading',grade:1,assisted:false,heard:false,cardVersion:0});
+test('supplementary translations stay separate from course Chinese and are visibly labeled',()=>{
+ assert.equal(rootItems.filter(i=>i.kind==='word').length,126);assert.equal(pendingMeaningItems.length,0);assert.equal(translatedMeaningItems.length,10);
+ for(const item of translatedMeaningItems){
+  const original=exercise.items.find(i=>i.term===item.term)!;
+  assert.equal(original.meaning,null);assert(item.sources.every(s=>s.meaning===''));
+  assert.equal(item.meaning,item.translation!.text);assert.equal(item.meaningStatus,'translated');
+  assert(item.translation!.basis==='课件英文释义译文'||item.translation!.reference?.startsWith('https://'));
+  assert(renderToStaticMarkup(createElement(MeaningOrigin,{item})).includes('非课件原文'));
+ }
+ assert.equal(translatedMeaningItems.filter(i=>i.translation!.basis==='课件英文释义译文').length,5);
+ for(const item of studyRootItems.filter(i=>!i.translation))assert.equal(renderToStaticMarkup(createElement(MeaningOrigin,{item})), '');
+});
+
+test('restored exercise words use existing records in reading, available recordings and linked root review',()=>{
+ const ids=translatedMeaningItems.map(i=>i.id);let state=emptyRoots();
+ const now=new Date('2026-11-16T01:00:00Z');
+ for(const itemId of ids)state=applyRootsAction(state,{type:'review',id:randomUUID(),revision:0,itemId,skill:'reading',grade:1,assisted:false,heard:false,cardVersion:0},now);
  const before=JSON.stringify(state);assert.deepEqual(rootsStateSchema.parse(JSON.parse(before)),state);
  for(const skill of ['reading','listening'] as const){
   const filter={unit:0,kind:'word' as const,skill};
-  assert(filteredRoots(filter).every(i=>!pending.has(i.id)));
-  assert(cramRootQueue(state,filter,1000).every(i=>!pending.has(i.id)));
-  assert.deepEqual(continueCramRound([...pending],skill,state,new Date(Date.now()+600000)),[]);
+  for(const id of ids)assert.equal(filteredRoots(filter).some(i=>i.id===id),skill==='reading'||hasRecording(id));
  }
- assert.deepEqual(linkedRootReviews(state,'reading'),{});
- for(const group of originalRootGroups)assert(familyWords(group.id).every(i=>!pending.has(i.id)));
- for(const item of studyRootItems)assert(distractorsFor(item).every(i=>!pending.has(i.id)));
+ const queue=cramRootQueue(state,{unit:0,kind:'word',skill:'reading'},1000,{now:new Date(+now+600000)});
+ for(const id of ids)assert(queue.some(i=>i.id===id));
+ assert.deepEqual(continueCramRound(ids,'reading',state,new Date(+now+600000)),ids);
+ assert(linkedRootReviews(state,'reading')['root-peri'].includes('word-perineural'));
+ for(const item of translatedMeaningItems)for(const family of item.families)assert(familyWords(family).some(i=>i.id===item.id));
  assert.equal(JSON.stringify(state),before);
+});
+
+test('restored words with two spaced consolidations stay learned without changing any card or event',()=>{
+ let state=emptyRoots();const now=new Date('2026-11-16T01:00:00Z');
+ for(let cycle=0;cycle<3;cycle++)for(const item of translatedMeaningItems)state=applyRootsAction(state,{type:'review',id:randomUUID(),revision:0,itemId:item.id,skill:'reading',grade:3,assisted:false,heard:false,cardVersion:cycle},new Date(+now+cycle*360000));
+ const before=JSON.stringify(state),ids=translatedMeaningItems.map(i=>i.id),later=new Date(+now+1800000);
+ assert.deepEqual(continueCramRound(ids,'reading',state,later),[]);
+ assert(cramRootQueue(state,{unit:0,kind:'word',skill:'reading'},1000,{now:later}).every(i=>!ids.includes(i.id)));
+ assert.equal(JSON.stringify(state),before);assert.deepEqual(rootsStateSchema.parse(JSON.parse(before)),state);
 });
 
 test('exercise words with Chinese elsewhere in the slides retain exact text and real page provenance',()=>{
  for(const [id,meaning,unit,page] of [['electroencephalogram','脑电图',3,139],['oncogene','（致）癌基因',4,53],['antigen','抗原',4,77],['immunotherapy','免疫治疗',4,227]] as const){
   const item=rootItemMap.get('word-'+id)!;
-  assert.equal(item.meaning,meaning);assert(item.sources.some(s=>s.unit===unit&&s.page===page&&s.meaning===meaning&&s.quote?.includes(meaning)));
+  assert.equal(item.meaning,meaning);assert.equal(item.translation,undefined);assert(item.sources.some(s=>s.unit===unit&&s.page===page&&s.meaning===meaning&&s.quote?.includes(meaning)));
  }
  assert.equal(rootItemMap.get('word-electroencephalogram')!.sources[0].preview,null);
 });

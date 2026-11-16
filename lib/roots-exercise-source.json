@@ -1,9 +1,14 @@
 {
-  "checkedAt": "2026-11-15",
+  "checkedAt": "2026-11-16",
   "items": [
     {
       "term": "encephalopathic",
       "meaning": null,
+      "translation": {
+        "text": "与脑部疾病或病理状态有关的",
+        "basis": "课件英文释义译文",
+        "reference": null
+      },
       "families": [
         "root-encephalo",
         "root-pathic"
@@ -23,6 +28,11 @@
     {
       "term": "perineural",
       "meaning": null,
+      "translation": {
+        "text": "与神经有关的；神经周围的",
+        "basis": "课件英文释义译文",
+        "reference": null
+      },
       "families": [
         "root-peri",
         "root-neuro"
@@ -42,6 +52,11 @@
     {
       "term": "radiculopathy",
       "meaning": null,
+      "translation": {
+        "text": "脊神经根损伤引起的疾病",
+        "basis": "课件英文释义译文",
+        "reference": null
+      },
       "families": [
         "root-radic"
       ],
@@ -60,6 +75,11 @@
     {
       "term": "spinalgia",
       "meaning": null,
+      "translation": {
+        "text": "脊柱痛",
+        "basis": "词义译文，参照 Word Information 的 spinalgia 释义",
+        "reference": "https://wordinfo.info/unit/2008/s:latin"
+      },
       "families": [
         "root-spino",
         "root-algia"
@@ -79,6 +99,11 @@
     {
       "term": "meningitic",
       "meaning": null,
+      "translation": {
+        "text": "脑膜炎的；与脑膜炎有关的",
+        "basis": "词义译文，参照 Merriam-Webster Medical",
+        "reference": "https://www.merriam-webster.com/medical/meningitic"
+      },
       "families": [
         "root-meningo",
         "root-tic"
@@ -116,6 +141,11 @@
     {
       "term": "oncologist",
       "meaning": null,
+      "translation": {
+        "text": "研究和治疗肿瘤的专科医生",
+        "basis": "课件英文释义译文",
+        "reference": null
+      },
       "families": [
         "root-onco"
       ],
@@ -134,6 +164,11 @@
     {
       "term": "myoma",
       "meaning": null,
+      "translation": {
+        "text": "肌瘤（由肌肉组织构成的肿瘤）",
+        "basis": "课件英文释义译文",
+        "reference": null
+      },
       "families": [
         "root-oma"
       ],
@@ -189,6 +224,11 @@
     {
       "term": "esthesia",
       "meaning": null,
+      "translation": {
+        "text": "感觉；感受能力",
+        "basis": "词义译文，参照 Merriam-Webster Medical",
+        "reference": "https://www.merriam-webster.com/medical/esthesia"
+      },
       "families": [
         "root-esthesio",
         "root-ia"
@@ -208,6 +248,11 @@
     {
       "term": "gastrectomy",
       "meaning": null,
+      "translation": {
+        "text": "胃切除术",
+        "basis": "词义译文，参照 Merriam-Webster",
+        "reference": "https://www.merriam-webster.com/dictionary/gastrectomy"
+      },
       "families": [
         "root-ectomy"
       ],
@@ -226,6 +271,11 @@
     {
       "term": "mutilation",
       "meaning": null,
+      "translation": {
+        "text": "残损；毁伤",
+        "basis": "词义译文，参照 Merriam-Webster",
+        "reference": "https://www.merriam-webster.com/dictionary/mutilation"
+      },
       "families": [
         "root-muta"
       ],

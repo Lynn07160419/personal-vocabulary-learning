@@ -15,3 +15,5 @@
 @media(max-width:900px){.rw-mode-select{grid-template-columns:1fr;gap:0}}
 
 .rw-meaning-origin{display:block;font-size:11px;line-height:1.6;font-weight:400;color:var(--rw-muted);margin-top:4px;letter-spacing:0}.rw-option-meaning{min-width:0;overflow-wrap:anywhere}.rw-word-meaning{overflow-wrap:anywhere}
+
+.rw-practice-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px}.rw-practice-actions .rw-text-button{min-height:48px;font-size:15px!important}

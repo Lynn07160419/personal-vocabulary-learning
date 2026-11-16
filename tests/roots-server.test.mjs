@@ -37,6 +37,16 @@ test('root API: saves survive restart, duplicate/conflict/invalid audio/restore 
   assert.equal(latest.state.events.length,saved.state.events.length+2);assert(latest.state.events.some(e=>e.id===first.id));assert(latest.state.events.some(e=>e.id===second.id));
   const repeated=await post(first);assert.equal(repeated.status,200);assert.equal((await repeated.json()).state.events.length,latest.state.events.length);
   assert.equal((await post({type:'restore',id:randomUUID(),revision:saved.revision,state:saved.state})).status,409);
+  const startShuffle={type:'shuffle-start',id:randomUUID(),revision:latest.revision,filter:{unit:0,kind:'word',skill:'reading'}};
+  assert.equal((await post(startShuffle)).status,200);
+  let shuffled=await(await fetch(origin+'/api/roots')).json();
+  assert.equal(shuffled.state.shufflePasses['0:word:reading'].ids.length,124);
+  assert.deepEqual(shuffled.state.cards,latest.state.cards);assert.deepEqual(shuffled.state.events,latest.state.events);
+  assert.equal((await post(startShuffle)).status,200);assert.equal((await post({...startShuffle,id:randomUUID()})).status,200);
+  assert.equal((await(await fetch(origin+'/api/roots')).json()).revision,shuffled.revision);
+  assert.equal((await post({...parallel,id:randomUUID(),revision:latest.revision,cardVersion:latest.state.cards['word-neurology::reading'].version})).status,200);
+  shuffled=await(await fetch(origin+'/api/roots')).json();await stop();await start(true);
+  assert.deepEqual((await(await fetch(origin+'/api/roots')).json()).state,shuffled.state);
   await stop();await start(false);assert.equal((await fetch(origin+'/api/roots')).status,401);assert.equal((await post(a)).status,401);
  }finally{await stop();}
 });

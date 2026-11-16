@@ -8,10 +8,17 @@ const iso=z.string().datetime();
 const savedCard=z.object({due:iso,stability:z.number().finite().nonnegative(),difficulty:z.number().finite().nonnegative(),elapsed_days:z.number().nonnegative(),scheduled_days:z.number().nonnegative(),reps:z.number().int().nonnegative(),lapses:z.number().int().nonnegative(),learning_steps:z.number().int().nonnegative(),state:z.number().int().min(0).max(3),last_review:iso.optional()});
 const progress=z.object({card:savedCard,version:z.number().int().positive(),misses:z.number().int().nonnegative()});
 const event=z.object({id:z.string().uuid(),itemId:z.string(),skill:z.enum(['reading','listening']),at:iso,grade:z.number().int().min(1).max(4),assisted:z.boolean(),delayed:z.boolean()});
-export const rootsStateSchema=z.object({schema:z.literal(1),cards:z.record(progress),events:z.array(event).max(50000),operations:z.array(z.string().uuid()).max(5000)}).superRefine((s,ctx)=>{
+const shuffleFilterSchema=z.object({unit:z.union([z.literal(-1),z.literal(0),z.literal(2),z.literal(3),z.literal(4)]),kind:z.enum(['root','word']),skill:z.enum(['reading','listening'])});
+const shufflePassSchema=z.object({id:z.string().uuid(),filter:shuffleFilterSchema,ids:z.array(z.string()).min(1).max(300),afterEvent:z.number().int().nonnegative(),startedAt:iso});
+export const rootsStateSchema=z.object({schema:z.literal(1),cards:z.record(progress),events:z.array(event).max(50000),operations:z.array(z.string().uuid()).max(5000),shufflePasses:z.record(shufflePassSchema).optional(),shuffleOperations:z.array(z.string().uuid()).max(5000).optional()}).superRefine((s,ctx)=>{
  for(const k of Object.keys(s.cards)){const parts=k.split('::'),[id,skill]=parts,item=rootItemMap.get(id);if(parts.length!==2||!item||!['reading','listening'].includes(skill))ctx.addIssue({code:'custom',message:'无效能力记录'});}
  if(new Set(s.events.map(e=>e.id)).size!==s.events.length)ctx.addIssue({code:'custom',message:'重复学习记录'});
  for(const e of s.events)if(!rootItemMap.has(e.itemId)||(e.assisted&&e.grade!==1))ctx.addIssue({code:'custom',message:'无效学习记录'});
+ if(Object.keys(s.shufflePasses??{}).length>20)ctx.addIssue({code:'custom',message:'乱序范围过多'});
+ for(const [key,pass]of Object.entries(s.shufflePasses??{})){
+  const allowed=new Set(filteredRoots(pass.filter).map(i=>i.id));
+  if(key!==shuffleKey(pass.filter)||pass.afterEvent>s.events.length||new Set(pass.ids).size!==pass.ids.length||pass.ids.some(id=>!allowed.has(id)))ctx.addIssue({code:'custom',message:'无效乱序练习记录'});
+ }
 });
 export type RootsState=z.infer<typeof rootsStateSchema>;
 export type RootsSnapshot={revision:number;state:RootsState};
@@ -20,13 +27,21 @@ const base={id:z.string().uuid(),revision:z.number().int().nonnegative()};
 export const rootsActionSchema=z.discriminatedUnion('type',[
  z.object({...base,type:z.literal('review'),itemId:z.string().min(1),skill:z.enum(['reading','listening']),grade:z.number().int().min(1).max(4),assisted:z.boolean(),heard:z.boolean(),cardVersion:z.number().int().nonnegative()}),
  z.object({...base,type:z.literal('restore'),state:rootsStateSchema}),
+ z.object({...base,type:z.literal('shuffle-start'),filter:shuffleFilterSchema}),
 ]);
 export type RootsAction=z.infer<typeof rootsActionSchema>;
 export const rootsKey=(id:string,skill:RootSkill)=>`${id}::${skill}`;
 const scheduler=fsrs({request_retention:0.9});
-export function applyRootsAction(state:RootsState,action:RootsAction,now=new Date()):RootsState{
+export function applyRootsAction(state:RootsState,action:RootsAction,now=new Date(),random:()=>number=Math.random):RootsState{
  if(state.operations.includes(action.id)||state.events.some(e=>e.id===action.id))return state;
  if(action.type==='restore'){const next=rootsStateSchema.parse(action.state);next.operations=[...next.operations.slice(-4999),action.id];return next;}
+ if(action.type==='shuffle-start'){
+  if(shuffleProgress(state,action.filter).remaining.length)return state;
+  const ids=filteredRoots(action.filter).map(i=>i.id);
+  if(!ids.length)throw Error('当前范围没有可练习的内容。');
+  for(let n=ids.length-1;n>0;n--){const j=Math.floor(random()*(n+1));[ids[n],ids[j]]=[ids[j],ids[n]];}
+  return rootsStateSchema.parse({...state,shufflePasses:{...state.shufflePasses,[shuffleKey(action.filter)]:{id:action.id,filter:action.filter,ids,afterEvent:state.events.length,startedAt:now.toISOString()}},shuffleOperations:[...(state.shuffleOperations??[]).slice(-4999),action.id],operations:[...state.operations.slice(-4999),action.id]});
+ }
  const item=rootItemMap.get(action.itemId);
  if(!item)throw Error('没有找到这个学习条目。');
  if(action.skill==='listening'&&(!action.heard||!hasRecording(item.id)))throw Error('听辨须先完整播放已有的词典录音。');
@@ -37,11 +52,26 @@ export function applyRootsAction(state:RootsState,action:RootsAction,now=new Dat
  const nextCard=scheduler.next(card,now,grade as Grade).card;
  const serialized=JSON.parse(JSON.stringify(nextCard));
  const last=state.events.findLast(e=>e.itemId===item.id&&e.skill===action.skill);
- const next:RootsState={schema:1,cards:{...state.cards,[key]:{card:serialized,version:(previous?.version??0)+1,misses:grade===1?(previous?.misses??0)+1:0}},events:[...state.events,{id:action.id,itemId:item.id,skill:action.skill,at:now.toISOString(),grade,assisted:action.assisted,delayed:!!last&&now.getTime()-new Date(last.at).getTime()>=86400000}],operations:[...state.operations.slice(-4999),action.id]};
+ const next:RootsState={...state,schema:1,cards:{...state.cards,[key]:{card:serialized,version:(previous?.version??0)+1,misses:grade===1?(previous?.misses??0)+1:0}},events:[...state.events,{id:action.id,itemId:item.id,skill:action.skill,at:now.toISOString(),grade,assisted:action.assisted,delayed:!!last&&now.getTime()-new Date(last.at).getTime()>=86400000}],operations:[...state.operations.slice(-4999),action.id]};
  return rootsStateSchema.parse(next);
 }
 export type RootFilter={unit:number;kind:'all'|'root'|'word';skill:RootSkill;family?:string};
 export function filteredRoots(filter:RootFilter):RootItem[]{return studyRootItems.filter(i=>matchesRootUnit(i,filter.unit)&&(filter.kind==='all'||i.kind===filter.kind)&&(filter.skill!=='listening'||hasRecording(i.id))&&(!filter.family||i.families.includes(filter.family)));}
+export const shuffleKey=(filter:Pick<RootFilter,'unit'|'kind'|'skill'>)=>`${filter.unit}:${filter.kind}:${filter.skill}`;
+export function shuffleProgress(state:RootsState,filter:Pick<RootFilter,'unit'|'kind'|'skill'>){
+ const pass=state.shufflePasses?.[shuffleKey(filter)];
+ if(!pass)return {pass:undefined,total:0,completed:0,remaining:[] as string[]};
+ // Any real review in this ability since the pass began counts as seen,
+ // including an answer on another device or through the regular practice.
+ const seen=new Set(state.events.slice(pass.afterEvent).filter(e=>e.skill===pass.filter.skill).map(e=>e.itemId));
+ const remaining=pass.ids.filter(id=>!seen.has(id));
+ return {pass,total:pass.ids.length,completed:pass.ids.length-remaining.length,remaining};
+}
+export function continueShuffleRound(ids:string[],state:RootsState,key:string,passId:string){
+ const pass=state.shufflePasses?.[key];if(!pass||pass.id!==passId)return [];
+ const remaining=new Set(shuffleProgress(state,pass.filter).remaining);
+ return ids.filter(id=>remaining.has(id));
+}
 export function focusedRootReviews(state:RootsState,skill:RootSkill):Set<string>{return new Set(skill==='reading'?focusRootIds.filter(id=>!state.cards[rootsKey(id,'reading')]):[]);}
 export function linkedRootReviews(state:RootsState,skill:RootSkill):Record<string,string[]>{
  // A difficult word is a cue to recall its components' meanings, regardless of

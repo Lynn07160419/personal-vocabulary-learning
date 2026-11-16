@@ -26,6 +26,9 @@ test('desktop proxy and phone share one history, reject cross-origin writes, and
   assert.equal((await post(desktop,a)).status,200);assert.equal((await post(central,a)).status,200);
   const b={...a,id:randomUUID(),grade:2};assert.equal((await post(central,b)).status,200);
   assert.deepEqual(await get(desktop),await get(central));assert.equal((await get(central)).state.events.length,2);
+  const pass={type:'shuffle-start',id:randomUUID(),revision:2,filter:{unit:0,kind:'word',skill:'reading'}};
+  assert.equal((await post(central,pass)).status,200);assert.equal((await post(desktop,pass)).status,200);
+  assert.deepEqual(await get(desktop),await get(central));assert.equal((await get(central)).state.shufflePasses['0:word:reading'].ids.length,124);
   await stop(server.child);
   assert.equal((await post(desktop,{...b,id:randomUUID()})).status,503);
   assert.equal((await fetch(desktop+'/api/roots')).status,503);

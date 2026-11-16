@@ -3,7 +3,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen,Check,ChevronDown,Download,Headphones,Leaf,RotateCcw,Shuffle,Volume2,X} from 'lucide-react';
 import {rootGroups,studyRootItems,translatedMeaningItems,rootItemMap,inStudyScope,matchesRootUnit,wordInFamily,familyWords,distractorsFor,relatedRootIds,sourceURL,type RootItem} from '@/lib/roots-catalog';
-import {filteredRoots,cramRootQueue,cramRootStats,focusedRootReviews,linkedRootReviews,weakRootItems,rootConsolidation,continueCramRound,continueShuffleRound,shuffleProgress,shuffleKey,rootsKey,rootsStateSchema,type RootSkill,type RootFilter,type RootsAction,type RootsSnapshot} from '@/lib/roots-learning';
+import {filteredRoots,cramRootQueue,cramRootStats,focusedRootReviews,linkedRootReviews,weakRootItems,rootConsolidation,continueCramRound,continueShuffleRound,shuffleProgress,shuffleQueue,shuffleKey,rootsKey,rootsStateSchema,type RootSkill,type RootFilter,type RootsAction,type RootsSnapshot} from '@/lib/roots-learning';
 import {recordingFor,hasRecording} from '@/lib/roots-audio';
 import {createId} from '@/lib/id';
 import {MeaningOrigin} from './meaning-origin';
@@ -70,10 +70,11 @@ export default function RootsNotebook({local}:{local:boolean}){
  }
  function startShuffle(){if(!snapshot||pending||busy)return;void commit({type:'shuffle-start',id:createId(),revision:snapshot.revision,filter:{unit:unit as -1|0|2|3|4,kind,skill}});}
  function openShuffle(next:RootsSnapshot,filter:Extract<RootsAction,{type:'shuffle-start'}>['filter']){
-  const progress=shuffleProgress(next.state,filter);if(!progress.pass||!progress.remaining.length){setMessage('这一遍已完成，可以重新开始一遍乱序。');return;}
+  const progress=shuffleProgress(next.state,filter);if(!progress.pass||!progress.remaining.length){setMessage('这一遍已完整想起，可以重新开始一遍乱序。');return;}
+  const ids=shuffleQueue(next.state,filter);if(!ids.length){setMessage('待重练的题刚刚练过。先练其他内容，隔 5 个不同题目或两分钟后再来。');return;}
   const returnTo:ReturnTo={view,unit,selected,revealedWords:[...revealedWords],rootHidden,skill,kind,search,scrollY:window.scrollY,listTop:rootList.current?.scrollTop??0,listLeft:rootList.current?.scrollLeft??0};
   stopAudio();setChosen(null);setMessage('');setSkill(filter.skill);setKind(filter.kind);setUnit(filter.unit);
-  setRound({shuffle:{key:shuffleKey(filter),passId:progress.pass.id},ids:progress.remaining.slice(0,10),index:0,skill:filter.skill,phase:'recall',assisted:false,heard:false,choices:false,completed:0,mistakes:[],returnTo});setView('study');window.scrollTo({top:0,behavior:'instant'});
+  setRound({shuffle:{key:shuffleKey(filter),passId:progress.pass.id},ids,index:0,skill:filter.skill,phase:'recall',assisted:false,heard:false,choices:false,completed:0,mistakes:[],returnTo});setView('study');window.scrollTo({top:0,behavior:'instant'});
  }
  function startToday(){void start({unit,kind,skill});}
  function startRoots(mode:RootSkill='reading'){void start({unit,kind:'root',skill:mode});}
@@ -104,7 +105,7 @@ export default function RootsNotebook({local}:{local:boolean}){
  function grade(n:number){if(!snapshot||!round||!item||round.receipt||pending||busy||(round.skill==='listening'&&!round.heard))return;void commit({type:'review',id:createId(),revision:snapshot.revision,itemId:item.id,skill:round.skill,grade:n,assisted:round.assisted,heard:round.heard,cardVersion:snapshot.state.cards[rootsKey(item.id,round.skill)]?.version??0});}
  function reveal(){if(!round||pending||busy||(round.skill==='listening'&&!round.heard))return;setRound({...round,phase:'answer'});}
  async function next(){if(!round||!snapshot||pending||locked.current)return;if(round.index+1>=round.ids.length){leave(true);return;}locked.current=true;setBusy(true);let latest:RootsSnapshot;try{latest=await refresh();}catch{setMessage('暂时无法核对另一台设备的进度，连接恢复后继续。');return;}finally{locked.current=false;setBusy(false);}
-  const tail=round.ids.slice(round.index+1),remaining=remainingInRound(round,tail,latest.state);
+  const tail=round.ids.slice(round.index+1),remaining=remainingInRound(round,tail,latest.state,true);
   if(!remaining.length){leave(true);setMessage('本轮其余内容已完成或刚刚练过，先返回刚才的位置。');return;}
   stopAudio();const index=round.index+1;setChosen(null);setRound({...round,ids:[...round.ids.slice(0,index),...remaining],index,phase:'recall',heard:false,assisted:false,choices:false,receipt:undefined});if(remaining.length<tail.length)setMessage('已跳过已完成或刚练过的内容。');}
  function leave(completed=false){if(pending||busy){setMessage('先保存本次操作，再结束练习。');return;}stopAudio();const back=round?.returnTo;setRound(null);if(back){setView(back.view);setUnit(back.unit);setSelected(back.selected);setRevealedWords(back.revealedWords);setRootHidden(back.rootHidden);setSkill(back.skill);setKind(back.kind);setSearch(back.search);returnPosition.current=back;}else{setView('study');if(round){setSkill(round.skill);setKind(round.ids.every(id=>rootItemMap.get(id)?.kind==='root')?'root':'word');}}if(completed)setMessage(`这一轮完成 ${round?.completed??0} 项，已返回刚才的位置。`);}
@@ -151,7 +152,7 @@ export default function RootsNotebook({local}:{local:boolean}){
      {item.kind==='word'&&<p className="rw-family-hint">课件词族：{item.families.map(id=>rootItemMap.get(id)?.term).join(' · ')}</p>}
      {item.kind==='root'&&<p className="rw-family-hint" lang="en">{familyWords(item.id).slice(0,3).map(w=>w.term).join(' · ')}</p>}
      <SourceDetails item={item}/>
-     {round.receipt?<div className="rw-receipt" role="status"><p><Check size={16}/> 已同步 · {round.receipt.grade>=3?((rootConsolidation(snapshot.state,round.skill).passes.get(item.id)??0)>=2?'两次间隔巩固已完成':'已完整回忆，稍后随机巩固'):'还需加强，穿插其他题后再练'}</p>{round.receipt.grade<=2&&relatedRootIds(item).length>0&&<p className="rw-linked-message">已加入「词根词缀识义」：{relatedRootIds(item).map(id=>rootItemMap.get(id)?.term).join(' · ')}</p>}<button className="rw-primary" onClick={next}>{round.index+1===round.ids.length?'完成并返回上一页':'下一个'} <ArrowRight size={18}/></button></div>:
+     {round.receipt?<div className="rw-receipt" role="status"><p><Check size={16}/> 已同步 · {round.shuffle?(round.receipt.grade>=3?'已完整想起，本遍不再出现':'稍后再练，先穿插其他题'):round.receipt.grade>=3?((rootConsolidation(snapshot.state,round.skill).passes.get(item.id)??0)>=2?'两次间隔巩固已完成':'已完整回忆，稍后随机巩固'):'还需加强，穿插其他题后再练'}</p>{round.receipt.grade<=2&&relatedRootIds(item).length>0&&<p className="rw-linked-message">已加入「词根词缀识义」：{relatedRootIds(item).map(id=>rootItemMap.get(id)?.term).join(' · ')}</p>}<button className="rw-primary" onClick={next}>{round.index+1===round.ids.length?'完成并返回上一页':'下一个'} <ArrowRight size={18}/></button></div>:
      <><p className="rw-grade-caption">{round.assisted?'这次用过提示，先记为需要再练。':'揭晓前，你想起来了吗？'}</p><div className="rw-grades">{(round.assisted?[1]:[1,2,3]).map(n=><button key={n} className={n===3?'rw-primary':''} disabled={busy||!!pending||(round.skill==='listening'&&!round.heard)} onClick={()=>grade(n)}><span>{round.assisted?'记下来，下次再认':['没想起','回忆不完整','完整想起'][n-1]}</span><kbd>{n}</kbd></button>)}</div>{round.skill==='listening'&&!round.heard&&<p className="rw-muted">刷新或播放中断后，需要重新播放一次再记录。</p>}</>}
     </>}
    </div>}
@@ -175,7 +176,7 @@ export default function RootsNotebook({local}:{local:boolean}){
     <div className="rw-mode-select" aria-label="选择练习内容"><button aria-pressed={skill==='reading'&&kind==='root'} className={skill==='reading'&&kind==='root'?'active':''} onClick={()=>{setSkill('reading');setKind('root');}}><Leaf size={20}/><span>词根词缀识义<small>{focusReadingCount?`${focusReadingCount} 项易混器官词根重点`:(linkedReadingCount?`${linkedReadingCount} 项由不熟悉的单词加入`:'回忆词根词缀本身的意思')}</small></span></button><button aria-pressed={skill==='listening'&&kind==='root'} className={skill==='listening'&&kind==='root'?'active':''} disabled={!rootListening.length} onClick={()=>{setSkill('listening');setKind('root');}}><Headphones size={20}/><span>词根词缀听辨<small>隐藏英文，听录音想中文</small></span></button><button aria-pressed={skill==='reading'&&kind==='word'} className={skill==='reading'&&kind==='word'?'active':''} onClick={()=>{setSkill('reading');setKind('word');}}><BookOpen size={20}/><span>单词识义<small>看英文，回忆中文</small></span></button><button aria-pressed={skill==='listening'&&kind==='word'} className={skill==='listening'&&kind==='word'?'active':''} disabled={!wordListening.length} onClick={()=>{setSkill('listening');setKind('word');}}><Headphones size={20}/><span>单词听辨<small>听录音，回忆中文</small></span></button></div>
     <div className="rw-stat-line"><div><strong>{stats?.mastered}<small> / {stats?.total}</small></strong><span>已完整回忆</span></div><div><strong>{stats?.remaining}</strong><span>还需练习</span></div></div>
     <div className="rw-practice-actions"><button className="rw-primary" onClick={startToday} disabled={!!pending||busy||!(stats?.remaining||stats?.consolidation)}>按反馈复习 <ArrowRight size={18}/></button><button className="rw-text-button" onClick={startShuffle} disabled={!!pending||busy||!stats?.total}><Shuffle size={18}/>{shuffle?.remaining.length?'继续乱序再练':shuffle?.pass?'再乱序刷一遍':'全部乱序再练'}</button></div>
-    <p className="rw-muted rw-small">{shuffle?.pass?`乱序再练：这遍已练 ${shuffle.completed} / ${shuffle.total} 项。 `:''}已会题也会出现，每轮最多 10 项，刷完这一遍前不重复。原有进度保留。</p>
+    <p className="rw-muted rw-small">{shuffle?.pass?`乱序再练：这遍已完整想起 ${shuffle.completed} / ${shuffle.total} 项${shuffle.retry.length?`，${shuffle.retry.length} 项待重练`:''}。 `:''}从头打乱，每轮最多 10 次。没想起或回忆不完整，隔 5 道其他题或两分钟再练；完整想起，本遍不再出现。</p>
     <p className="rw-muted rw-small">本轮范围：{unit===-1?'易混器官词根':unit?'Unit '+unit:'全部内容'} · 每轮最多 10 项，含 1–2 道已会题的间隔巩固（有合适题目时）。</p>
     {!!stats?.consolidation&&<p className="rw-muted rw-small">有 {stats.consolidation} 项可间隔巩固，本轮随机抽 1–2 项。</p>}
     {!!stats?.cooling&&<p className="rw-muted rw-small">{stats.cooling} 项刚练过，隔 5 个不同条目或两分钟后再出现。</p>}
@@ -193,4 +194,8 @@ export default function RootsNotebook({local}:{local:boolean}){
 function hash(s:string){let n=0;for(const c of s)n=(n*31+c.charCodeAt(0))>>>0;return n;}
 function highlight(term:string,form:string){const part=form.replaceAll('/','').replaceAll('-','');let start=term.toLowerCase().indexOf(part.toLowerCase());let size=part.length;if(start<0&&form.includes('/')){const stem=form.split('/')[0];start=term.indexOf(stem);size=stem.length;}return start<0?term:<>{term.slice(0,start)}<mark>{term.slice(start,start+size)}</mark>{term.slice(start+size)}</>;}
 
-function remainingInRound(round:Round,ids:string[],state:RootsSnapshot['state']){return round.shuffle?continueShuffleRound(ids,state,round.shuffle.key,round.shuffle.passId):continueCramRound(ids,round.skill,state);}
+function remainingInRound(round:Round,ids:string[],state:RootsSnapshot['state'],replan=false){
+ if(!round.shuffle)return continueCramRound(ids,round.skill,state);
+ const pass=state.shufflePasses?.[round.shuffle.key];if(!pass||pass.id!==round.shuffle.passId)return [];
+ return continueShuffleRound(replan?shuffleQueue(state,pass.filter,ids.length):ids,state,round.shuffle.key,round.shuffle.passId);
+}

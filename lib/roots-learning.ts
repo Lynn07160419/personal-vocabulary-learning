@@ -60,17 +60,37 @@ export function filteredRoots(filter:RootFilter):RootItem[]{return studyRootItem
 export const shuffleKey=(filter:Pick<RootFilter,'unit'|'kind'|'skill'>)=>`${filter.unit}:${filter.kind}:${filter.skill}`;
 export function shuffleProgress(state:RootsState,filter:Pick<RootFilter,'unit'|'kind'|'skill'>){
  const pass=state.shufflePasses?.[shuffleKey(filter)];
- if(!pass)return {pass:undefined,total:0,completed:0,remaining:[] as string[]};
- // Any real review in this ability since the pass began counts as seen,
- // including an answer on another device or through the regular practice.
- const seen=new Set(state.events.slice(pass.afterEvent).filter(e=>e.skill===pass.filter.skill).map(e=>e.itemId));
- const remaining=pass.ids.filter(id=>!seen.has(id));
- return {pass,total:pass.ids.length,completed:pass.ids.length-remaining.length,remaining};
+ if(!pass)return {pass:undefined,total:0,completed:0,remaining:[] as string[],fresh:[] as string[],retry:[] as string[]};
+ // Completion means an independent full recall during this pass. Historical
+ // grades and the saved shuffled order remain unchanged; old misses re-enter.
+ const events=state.events.slice(pass.afterEvent).filter(e=>e.skill===pass.filter.skill);
+ const seen=new Set(events.map(e=>e.itemId)),passed=new Set(events.filter(e=>e.grade>=3&&!e.assisted).map(e=>e.itemId));
+ const remaining=pass.ids.filter(id=>!passed.has(id));
+ return {pass,total:pass.ids.length,completed:pass.ids.length-remaining.length,remaining,fresh:remaining.filter(id=>!seen.has(id)),retry:remaining.filter(id=>seen.has(id))};
 }
-export function continueShuffleRound(ids:string[],state:RootsState,key:string,passId:string){
+export function shuffleQueue(state:RootsState,filter:Pick<RootFilter,'unit'|'kind'|'skill'>,limit=10,now=new Date()){
+ const p=shuffleProgress(state,filter);if(!p.pass)return [];
+ const events=state.events.slice(p.pass.afterEvent).filter(e=>e.skill===p.pass!.filter.skill&&p.pass!.ids.includes(e.itemId));
+ const last=events.at(-1),lastWasRetry=!!last&&events.filter(e=>e.itemId===last.itemId).length>1;
+ const latest=new Map(events.map((e,n)=>[e.itemId,n]));
+ const fresh=[...p.fresh],retry=[...p.retry].sort((a,b)=>latest.get(a)!-latest.get(b)!);
+ const ready=cramSpacing(state,now),result:string[]=[];let wantRetry=!lastWasRetry;
+ while(result.length<limit){
+  const retryIndex=retry.findIndex(id=>ready(id,result));
+  if(!fresh.length&&retryIndex<0)break;
+  const takeRetry=retryIndex>=0&&(wantRetry||!fresh.length);
+  result.push(takeRetry?retry.splice(retryIndex,1)[0]:fresh.shift()!);wantRetry=!takeRetry;
+ }
+ return result;
+}
+export function continueShuffleRound(ids:string[],state:RootsState,key:string,passId:string,now=new Date()){
  const pass=state.shufflePasses?.[key];if(!pass||pass.id!==passId)return [];
- const remaining=new Set(shuffleProgress(state,pass.filter).remaining);
- return ids.filter(id=>remaining.has(id));
+ const p=shuffleProgress(state,pass.filter),remaining=new Set(p.remaining),retry=new Set(p.retry),ready=cramSpacing(state,now);
+ const valid=[...new Set(ids)].filter(id=>remaining.has(id));
+ const index=valid.findIndex(id=>!retry.has(id)||ready(id));
+ // Planned intervening questions are not completed practice. Recheck actual
+ // shared history before displaying a retry, including after refresh.
+ return index<0?[]:[...valid.slice(index),...valid.slice(0,index)];
 }
 export function focusedRootReviews(state:RootsState,skill:RootSkill):Set<string>{return new Set(skill==='reading'?focusRootIds.filter(id=>!state.cards[rootsKey(id,'reading')]):[]);}
 export function linkedRootReviews(state:RootsState,skill:RootSkill):Record<string,string[]>{

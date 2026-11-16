@@ -1,14 +1,24 @@
 import {config} from '../../../server/database.mjs';
 import {allowRequest,readLimitedBody} from '../../../server/public-access.mjs';
 import {session,validWrite} from '../../../server/security.mjs';
-import {readRoots,saveRoots} from '@/lib/roots-storage';
+import {readRoots,readRootsRevision,saveRoots} from '@/lib/roots-storage';
 import {rootsActionSchema} from '@/lib/roots-learning';
 import {prepareRootsSave} from '@/lib/roots-sync';
 import {rootsSyncOrigin,forwardRoots} from '../../../server/roots-sync.mjs';
 export const dynamic='force-dynamic';
 const json=(value:unknown,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'private, no-store'}});
 export async function GET(req:Request){
- try{if(!config().publicShared&&!session(req.headers))return json({error:'请先登录'},401);if(!allowRequest(false))return json({error:'请求频繁，请稍后重试'},429);if(rootsSyncOrigin())return await forwardRoots('GET');return json({...readRoots(),csrf:config().publicShared?undefined:session(req.headers)?.csrf});}
+ try{
+  const shared=config().publicShared,viewer=shared?undefined:session(req.headers);
+  if(!shared&&!viewer)return json({error:'请先登录'},401);
+  if(!allowRequest(false))return json({error:'请求频繁，请稍后重试'},429);
+  const raw=new URL(req.url).searchParams.get('revision'),revision=raw!==null&&/^\d+$/.test(raw)&&Number.isSafeInteger(Number(raw))?Number(raw):undefined;
+  if(rootsSyncOrigin())return await forwardRoots('GET',undefined,revision);
+  // Poll only the revision when this client already has the complete state.
+  // Old clients, changed revisions and restores still receive a full snapshot.
+  if(revision!==undefined&&revision===readRootsRevision())return json({revision,unchanged:true,csrf:viewer?.csrf});
+  return json({...readRoots(),csrf:viewer?.csrf});
+ }
  catch{return json({error:'无法读取学习记录。现有数据库未被替换，请检查学习服务。'},503);}
 }
 export async function POST(req:Request){

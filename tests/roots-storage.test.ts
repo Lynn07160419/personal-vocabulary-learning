@@ -6,14 +6,16 @@ import {tmpdir} from 'node:os';
 import {DatabaseSync} from 'node:sqlite';
 const dir=mkdtempSync(join(tmpdir(),'roots-storage-test-'));
 process.env.APP_DATA_DIR=dir;process.env.ALLOW_EPHEMERAL_TEST_DATA='1';process.env.PUBLIC_SHARED_MODE='1';process.env.APP_ORIGIN='http://127.0.0.1:3100';
-const {readRoots,saveRoots}=await import('../lib/roots-storage');
+const {readRoots,readRootsRevision,saveRoots}=await import('../lib/roots-storage');
 const {emptyRoots}=await import('../lib/roots-learning');
 const {database}=await import('../server/database.mjs');
 test('root storage is isolated from legacy notebook, backs up and uses CAS across parallel writes',async()=>{
  const d=database();d.prepare('INSERT INTO notebook VALUES (?,190,?)').run('owner','{"original":"untouched"}');
  assert.deepEqual(readRoots(),{revision:0,state:emptyRoots()});
+ assert.equal(readRootsRevision(),0);
  const results=await Promise.all([saveRoots(0,emptyRoots()),saveRoots(0,emptyRoots())]);assert.deepEqual(results.sort(),[false,true]);
  assert.equal(readRoots().revision,1);
+ assert.equal(readRootsRevision(),1);
  assert.equal(d.prepare('SELECT payload FROM notebook').get()?.payload,'{"original":"untouched"}');
  const backups=readdirSync(join(dir,'backups/automatic')).filter(p=>p.endsWith('.sqlite'));assert(backups.length);
  const b=new DatabaseSync(join(dir,'backups/automatic',backups[0]),{readOnly:true});assert.equal(b.prepare('PRAGMA integrity_check').get()?.integrity_check,'ok');assert.equal(b.prepare('SELECT payload FROM notebook').get()?.payload,'{"original":"untouched"}');b.close();

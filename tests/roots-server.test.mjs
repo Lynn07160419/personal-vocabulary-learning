@@ -13,6 +13,9 @@ test('root API: saves survive restart, duplicate/conflict/invalid audio/restore 
  const post=(body,headers={Origin:origin,'Content-Type':'application/json'})=>fetch(origin+'/api/roots',{method:'POST',headers,body:JSON.stringify(body)});
  try{
   await start(true);const initial=await(await fetch(origin+'/api/roots')).json();assert.equal(initial.revision,0);
+  const unchanged=await fetch(origin+'/api/roots?revision=0');assert.equal(unchanged.status,200);assert.match(unchanged.headers.get('cache-control'),/no-store/);
+  assert.deepEqual(await unchanged.json(),{revision:0,unchanged:true});
+  for(const query of ['','-1','oops','9007199254740992','1'])assert((await(await fetch(origin+'/api/roots?revision='+query)).json()).state,'Invalid or different revision must receive complete state');
   const a={type:'review',id:randomUUID(),revision:0,itemId:'word-neurology',skill:'reading',grade:3,assisted:false,heard:false,cardVersion:0};
   assert.equal((await post(a,{'Content-Type':'application/json',Origin:'https://other.test'})).status,403);
   assert.equal((await post({...a,skill:'listening'})).status,400);
@@ -20,6 +23,8 @@ test('root API: saves survive restart, duplicate/conflict/invalid audio/restore 
   assert.equal((await post(a)).status,200);assert.equal((await post(a)).status,200);
   assert.equal((await post({...a,id:randomUUID(),revision:100})).status,409);
   let saved=await(await fetch(origin+'/api/roots')).json();assert.equal(saved.revision,1);assert.equal(saved.state.events.length,1);
+  assert.deepEqual(await(await fetch(origin+'/api/roots?revision=0')).json(),saved);
+  assert.deepEqual(await(await fetch(origin+'/api/roots?revision=1')).json(),{revision:1,unchanged:true});
   const listening={...a,id:randomUUID(),revision:1,skill:'listening',heard:true};assert.equal((await post(listening)).status,200);
   saved=await(await fetch(origin+'/api/roots')).json();assert.equal(Object.keys(saved.state.cards).length,2);
   const rootListening={...listening,id:randomUUID(),revision:2,itemId:'root-neuro'};
@@ -47,6 +52,7 @@ test('root API: saves survive restart, duplicate/conflict/invalid audio/restore 
   assert.equal((await post({...parallel,id:randomUUID(),revision:latest.revision,cardVersion:latest.state.cards['word-neurology::reading'].version})).status,200);
   shuffled=await(await fetch(origin+'/api/roots')).json();await stop();await start(true);
   assert.deepEqual((await(await fetch(origin+'/api/roots')).json()).state,shuffled.state);
-  await stop();await start(false);assert.equal((await fetch(origin+'/api/roots')).status,401);assert.equal((await post(a)).status,401);
+  const compact=await(await fetch(origin+'/api/roots?revision='+shuffled.revision)).text();assert(compact.length<100);assert.equal(JSON.parse(compact).unchanged,true);
+  await stop();await start(false);assert.equal((await fetch(origin+'/api/roots')).status,401);assert.equal((await fetch(origin+'/api/roots?revision=0')).status,401);assert.equal((await post(a)).status,401);
  }finally{await stop();}
 });

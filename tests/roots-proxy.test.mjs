@@ -26,12 +26,15 @@ test('desktop proxy and phone share one history, reject cross-origin writes, and
   assert.equal((await post(desktop,a)).status,200);assert.equal((await post(central,a)).status,200);
   const b={...a,id:randomUUID(),grade:2};assert.equal((await post(central,b)).status,200);
   assert.deepEqual(await get(desktop),await get(central));assert.equal((await get(central)).state.events.length,2);
+  assert.deepEqual(await(await fetch(desktop+'/api/roots?revision=2')).json(),{revision:2,unchanged:true});
+  assert.deepEqual(await(await fetch(desktop+'/api/roots?revision=1')).json(),await get(central));
   const pass={type:'shuffle-start',id:randomUUID(),revision:2,filter:{unit:0,kind:'word',skill:'reading'}};
   assert.equal((await post(central,pass)).status,200);assert.equal((await post(desktop,pass)).status,200);
   assert.deepEqual(await get(desktop),await get(central));assert.equal((await get(central)).state.shufflePasses['0:word:reading'].ids.length,124);
   await stop(server.child);
   assert.equal((await post(desktop,{...b,id:randomUUID()})).status,503);
   assert.equal((await fetch(desktop+'/api/roots')).status,503);
+  assert.equal((await fetch(desktop+'/api/roots?revision=3')).status,503);
   const db=new DatabaseSync(join(local.dir,'app.sqlite'),{readOnly:true});
   assert.equal(db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name='roots_notebook'").get().n,0);db.close();
  }finally{for(const child of children)await stop(child);}

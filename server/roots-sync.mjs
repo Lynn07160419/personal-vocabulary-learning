@@ -9,11 +9,12 @@ export function rootsSyncOrigin(){
  return target.origin;
 }
 
-export async function forwardRoots(method,body){
+export async function forwardRoots(method,body,revision){
  const origin=rootsSyncOrigin();
  if(!origin)throw Error('Root sync is not configured');
  // Only this API is forwarded; never send local cookies, credentials or database files.
- const res=await fetch(origin+'/api/roots',{method,body,headers:{Origin:origin,'Content-Type':'application/json'},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});
+ const query=method==='GET'&&Number.isSafeInteger(revision)&&revision>=0?'?revision='+revision:'';
+ const res=await fetch(origin+'/api/roots'+query,{method,body,headers:{Origin:origin,'Content-Type':'application/json'},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});
  const data=await res.json();
  return Response.json(data,{status:res.status,headers:{'Cache-Control':'private, no-store'}});
 }

@@ -26,6 +26,7 @@ export default function RootsNotebook({local}:{local:boolean}){
  const [restore,setRestore]=useState<RootsSnapshot['state']|null>(null),[search,setSearch]=useState(''),[chosen,setChosen]=useState<string|null>(null);
  const locked=useRef(false),audioToken=useRef(0),roundRef=useRef(round),csrfRef=useRef(csrf);
  const snapshotRef=useRef(snapshot),pendingRef=useRef(pending),refreshing=useRef(false),syncTick=useRef<()=>void>(()=>{});
+ const verifiedAt=useRef(0),refreshFlight=useRef<Promise<RootsSnapshot>|null>(null);
  const player=useRef<HTMLAudioElement|null>(null),rootList=useRef<HTMLDivElement|null>(null),returnPosition=useRef<ReturnTo|null>(null);
  roundRef.current=round;csrfRef.current=csrf;pendingRef.current=pending;
  const group=rootGroups.find(g=>g.id===selected)??rootGroups[0],groupRoot=rootItemMap.get(group.id)!,words=familyWords(group.id);
@@ -36,8 +37,34 @@ export default function RootsNotebook({local}:{local:boolean}){
  const rootListening=filteredRoots({unit,kind:'root',skill:'listening'}),wordListening=filteredRoots({unit,kind:'word',skill:'listening'});
  const groups=rootGroups.filter(g=>matchesRootUnit(rootItemMap.get(g.id)!,unit)&&(!search||[g.form,g.meaning,...familyWords(g.id).map(w=>w.term)].join(' ').toLowerCase().includes(search.toLowerCase())));
 
- function acceptSnapshot(next:RootsSnapshot){if(!snapshotRef.current||next.revision>=snapshotRef.current.revision){snapshotRef.current=next;setSnapshot(next);}setSyncError(false);setSyncedAt(new Date().toISOString());return snapshotRef.current!;}
- async function refresh(){try{const res=await fetch('/api/roots',{cache:'no-store',signal:AbortSignal.timeout(12000)});const data=await res.json() as {revision:number;state:unknown;csrf?:string;error?:string};if(!res.ok)throw Error(data.error);const next=acceptSnapshot({revision:data.revision,state:rootsStateSchema.parse(data.state)});if(data.csrf){csrfRef.current=data.csrf;setCsrf(data.csrf);}return next;}catch(e){setSyncError(true);throw e;}}
+ function acceptSnapshot(next:RootsSnapshot){
+  if(!snapshotRef.current||next.revision>=snapshotRef.current.revision){
+   if(!snapshotRef.current||next.revision>snapshotRef.current.revision){snapshotRef.current=next;setSnapshot(next);}
+   verifiedAt.current=Date.now();setSyncError(false);setSyncedAt(new Date().toISOString());
+  }
+  return snapshotRef.current!;
+ }
+ function refresh():Promise<RootsSnapshot>{
+  if(refreshFlight.current)return refreshFlight.current;
+  const requestedRevision=snapshotRef.current?.revision;
+  const request=(async()=>{try{
+   const res=await fetch('/api/roots'+(requestedRevision===undefined?'':'?revision='+requestedRevision),{cache:'no-store',signal:AbortSignal.timeout(12000)});
+   const data=await res.json() as {revision:number;state?:unknown;unchanged?:boolean;csrf?:string;error?:string};
+   if(!res.ok)throw Error(data.error);
+   if(!Number.isSafeInteger(data.revision)||data.revision<0)throw Error('学习记录版本无效，请重试。');
+   if(data.csrf){csrfRef.current=data.csrf;setCsrf(data.csrf);}
+   if(data.unchanged){
+    const current=snapshotRef.current;
+    if(!current||data.revision!==requestedRevision||data.revision>current.revision)throw Error('无法核对学习记录，请重试。');
+    // A slower poll must not roll back or renew an older snapshot after a save.
+    return data.revision===current.revision?acceptSnapshot(current):current;
+   }
+   return acceptSnapshot({revision:data.revision,state:rootsStateSchema.parse(data.state)});
+  }catch(e){verifiedAt.current=0;setSyncError(true);throw e;}})();
+  refreshFlight.current=request;
+  const clear=()=>{if(refreshFlight.current===request)refreshFlight.current=null;};void request.then(clear,clear);
+  return request;
+ }
  useEffect(()=>{
   let live=true;
   refresh().catch(e=>setMessage(e.message)).finally(()=>{if(live)setLoaded(true);});
@@ -104,7 +131,11 @@ export default function RootsNotebook({local}:{local:boolean}){
  }
  function grade(n:number){if(!snapshot||!round||!item||round.receipt||pending||busy||(round.skill==='listening'&&!round.heard))return;void commit({type:'review',id:createId(),revision:snapshot.revision,itemId:item.id,skill:round.skill,grade:n,assisted:round.assisted,heard:round.heard,cardVersion:snapshot.state.cards[rootsKey(item.id,round.skill)]?.version??0});}
  function reveal(){if(!round||pending||busy||(round.skill==='listening'&&!round.heard))return;setRound({...round,phase:'answer'});}
- async function next(){if(!round||!snapshot||pending||locked.current)return;if(round.index+1>=round.ids.length){leave(true);return;}locked.current=true;setBusy(true);let latest:RootsSnapshot;try{latest=await refresh();}catch{setMessage('暂时无法核对另一台设备的进度，连接恢复后继续。');return;}finally{locked.current=false;setBusy(false);}
+ async function next(){if(!round||!snapshot||pending||locked.current)return;if(round.index+1>=round.ids.length){leave(true);return;}
+  // The successful save already returned the newest shared history. Reuse it
+  // within the existing five-second sync window instead of downloading twice.
+  const age=Date.now()-verifiedAt.current;let latest=snapshotRef.current!;
+  if(!latest||syncError||age<0||age>=5000){locked.current=true;setBusy(true);try{latest=await refresh();}catch{setMessage('暂时无法核对另一台设备的进度，连接恢复后继续。');return;}finally{locked.current=false;setBusy(false);}}
   const tail=round.ids.slice(round.index+1),remaining=remainingInRound(round,tail,latest.state,true);
   if(!remaining.length){leave(true);setMessage('本轮其余内容已完成或刚刚练过，先返回刚才的位置。');return;}
   stopAudio();const index=round.index+1;setChosen(null);setRound({...round,ids:[...round.ids.slice(0,index),...remaining],index,phase:'recall',heard:false,assisted:false,choices:false,receipt:undefined});if(remaining.length<tail.length)setMessage('已跳过已完成或刚练过的内容。');}

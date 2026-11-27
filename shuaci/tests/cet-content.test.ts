@@ -8,9 +8,18 @@ test('all supplemental entries have audit provenance; unsupported factual fields
  for(const raw of Object.values(entries)){
   const e=enrichmentEntrySchema.parse(raw);assert(e.review);
   for(const field of ['root','his','tip','forms'] as const)if(e[field])assert(e.review.sources[field],e.term+' '+field);
-  if(e.ex.length)assert.equal(e.review.examples,'reviewed');
+  assert(e.ex.length>0,e.term+' has no example');
+  assert(['reviewed','ai-reviewed'].includes(e.review.examples));
+  assert(e.sentenceUsage.length>5,e.term+' has no usage explanation');
   for(const ex of e.ex){assert(ex.en.length>10&&ex.zh.length>3);assert(!ex.en.includes('…')&&!ex.zh.includes('…'));assert(!/^Example \d/.test(ex.en));}
  }
+});
+test('every learnable word has bilingual context; betray explains both common meanings',()=>{
+ const entries=read('enrichment.json'),words=read('catalog.json');
+ for(const w of words.filter((w:{meaning:string})=>w.meaning))assert(entries[w.term.toLowerCase().trim()]?.ex.length,w.term);
+ assert.equal(entries.betray.ex.length,2);assert(entries.betray.sentenceUsage.includes('不经意'));
+ assert.equal(entries.betray.review.sources.usage,'https://dictionary.cambridge.org/dictionary/english/betray');
+ const report=read('sentence-review-20261127.json');assert.equal(report.withExamples,7861);assert.equal(report.missingExamples,0);
 });
 test('confirmed lexical corrections and example alignment are preserved',()=>{
  const entries=read('enrichment.json');

@@ -54,9 +54,9 @@
 - 10 条词源均有上述可核查来源，其余不填写。
 - 这批内容只提供答后理解支持。回忆与拼写是否掌握，应依据用户实际独立作答记录，不能因看过例句或词源就算作掌握。
 
-## 2026-11-27 勘误后的当前展示范围
+## 2026-11-27 首次勘误（历史状态）
 
-当前展示数据改由 `scripts/audit-cet-enrichment.py` 生成。共扫描 7,861 条，展示 129 个词的核对例句、17 个词的有源构词或词源，以及 5,891 个词的 ECDICT 结构化词形。其余未经逐条核对的补充例句与 AI 事实解释暂时撤下。详见 [逐条审查记录](audit-20261127/README.md)。
+首次勘误由 `scripts/audit-cet-enrichment.py` 生成，随后按下一节补齐例句。共扫描 7,861 条，展示 129 个词的核对例句、17 个词的有源构词或词源，以及 5,891 个词的 ECDICT 结构化词形。其余未经逐条核对的补充例句与 AI 事实解释暂时撤下。详见 [逐条审查记录](audit-20261127/README.md)。
 
 复习中未独立完成的题先进入讲解，讲解确认单独保存，不产生答题分数；完整回忆仍直接继续。摸底只负责检查。
 
@@ -84,3 +84,18 @@ vocab4u 的 `robots.txt` 允许抓取 `/w/` 词条页，禁止 `/assets/` 与 `/
 ### 生成与复核
 
 生成脚本：`output/hotwords-discrimination-20261127/working/merge-enrichment.py`；抓取脚本：`.shuaci-enrich/scrape.py`。复核结果：7861 词条、**0 词缺例句**；6209 词有词根词缀、6206 词有词源历史、6201 词有记忆辅助、6192 词有小故事；1551 词在现成词本中无对应词条，只有本页原创例句，不编造词源与助记。
+
+
+## 2026-11-27：补齐每个可练词的语境
+
+当前 `enrichment.json` 覆盖 7,861 个可练词，零缺例句。155 项为编辑编写或核对的内容，7,706 项为既有学习素材经 hy4-flash 辅助校订后的句子、译文和简短用法。机器校订不标作人工逐句核验。沿用素材时保留原出处，涉及公开词本的改编继续按 CC BY-SA 4.0 署名与共享。
+
+原有句子优先保留；纠正截断、翻译错位、代词或否定意义不对应、用近义词替换目标词等问题。除批量校订外，目标词/词形覆盖与中英完整性逐条检查，抽查发现的问题另记在 `sentence-edits-20261127.json`。重点补充了 betray 的背叛与不经意流露两种用法，依据 Cambridge 词条编写原创例句。
+
+- [Cambridge：betray](https://dictionary.cambridge.org/dictionary/english/betray)
+- [Cambridge：retarded 的使用限制](https://dictionary.cambridge.org/dictionary/english/retarded)
+- [Cambridge：retard 的动词义](https://dictionary.cambridge.org/dictionary/english/retard)
+
+校订结果一次性存入词库，不在每次学习时自动调用付费模型。新字段 `sentenceUsage` 是句中用法，不能当作历史词源；旧词源继续仅显示带有查核来源的字段。没有改写主词库或学习记录。
+
+完整覆盖记录：`sentence-review-20261127.json`。重建入口：`scripts/merge-reviewed-sentences.py`，校订检查点存于固定目录 `/Users/lynn/Documents/网页资料/刷词/20261127-sentence-review`。报告 token 数为已保留的调用用量，早期格式失败的部分调用未记入，不用于精确账单。

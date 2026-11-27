@@ -1,0 +1,242 @@
+{
+  "betray": {
+    "ex": [
+      {
+        "en": "I trusted you with that secret. Why did you betray me?",
+        "zh": "我信任你，才把那个秘密告诉你。你为什么要背叛我？"
+      },
+      {
+        "en": "She said she was fine, but her trembling voice betrayed her anxiety.",
+        "zh": "她说自己没事，颤抖的声音却暴露了她的焦虑。"
+      }
+    ],
+    "usage": "betray someone / someone's trust 指背叛某人、辜负信任；betray a feeling 也可以指不经意地流露感情，第二句就是这个意思。",
+    "referenceUrl": "https://dictionary.cambridge.org/dictionary/english/betray"
+  },
+  "abortion": {
+    "ex": [
+      {
+        "en": "She chose to write about abortion laws for her sociology class.",
+        "zh": "她选择为社会学课写一篇关于堕胎法律的文章。"
+      }
+    ],
+    "usage": "这里 abortion 指人工流产；abortion laws 是有关人工流产的法律。常见语境并不是普通计划的失败。"
+  },
+  "above": {
+    "ex": [
+      {
+        "en": "The temperature stayed above thirty degrees all week.",
+        "zh": "整个星期的气温都在三十度以上。"
+      }
+    ],
+    "usage": "above + 数值表示高于这个数值；这里是气温超过三十度。"
+  },
+  "save": {
+    "ex": [
+      {
+        "en": "I save a little money each month in case my laptop breaks.",
+        "zh": "我每个月存一点钱，以备笔记本电脑坏了的时候用。"
+      }
+    ],
+    "usage": "save money 在这里指存钱；in case 引出存钱所防备的情况，不是拯救金钱。"
+  },
+  "infinity": {
+    "ex": [
+      {
+        "en": "In the diagram, the two lines seem to stretch into infinity.",
+        "zh": "图中的两条线看起来一直延伸到无穷远处。"
+      }
+    ],
+    "usage": "infinity 是名词，表示无穷或无限远；stretch into infinity 指延伸到无穷远处。"
+  },
+  "following": {
+    "ex": [
+      {
+        "en": "Please read the following paragraph before answering the question.",
+        "zh": "请先读下面这段话，再回答问题。"
+      }
+    ],
+    "usage": "the following + 名词表示下述的、接下来的；这里 following 修饰 paragraph。"
+  },
+  "commonwealth": {
+    "ex": [
+      {
+        "en": "Our seminar compared universities in several Commonwealth countries.",
+        "zh": "我们的研讨课比较了几个英联邦国家的大学。"
+      }
+    ],
+    "usage": "Commonwealth countries 指英联邦国家；作专有名称时 Commonwealth 首字母大写。"
+  },
+  "heighten": {
+    "ex": [
+      {
+        "en": "The unexplained delay only heightened our concern about the results.",
+        "zh": "这次原因不明的延误反而加深了我们对结果的担忧。"
+      }
+    ],
+    "usage": "heighten concern 指加深担忧；heighten 常用于感受或程度的增强。"
+  },
+  "budget": {
+    "ex": [
+      {
+        "en": "We are on a tight budget this month, so we are cooking at home.",
+        "zh": "这个月我们的预算很紧，所以都在家做饭。"
+      }
+    ],
+    "usage": "be on a tight budget 指预算有限、需要省着花钱；tight 在这里不是物理上的紧。"
+  },
+  "disrupt": {
+    "ex": [
+      {
+        "en": "The construction noise outside disrupted our discussion in the seminar room.",
+        "zh": "外面的施工噪声打断了我们在研讨室里的讨论。"
+      }
+    ],
+    "usage": "disrupt a discussion 指扰乱或打断讨论，使原本的活动难以继续。"
+  },
+  "existence": {
+    "ex": [
+      {
+        "en": "The existence of a second entrance surprised everyone in our group.",
+        "zh": "还有第二个入口这件事，让我们组里的人都很惊讶。"
+      }
+    ],
+    "usage": "the existence of something 指某事物的存在；existence 是名词，不是动词 exist。"
+  },
+  "exclude": {
+    "ex": [
+      {
+        "en": "The course fee excludes the cost of textbooks.",
+        "zh": "课程费用不包括教材费。"
+      }
+    ],
+    "usage": "exclude the cost of something 表示不包含某项费用；这里与 include 的意思相反。"
+  },
+  "melon": {
+    "ex": [
+      {
+        "en": "We cut up a ripe melon to share after lunch.",
+        "zh": "午饭后我们切开一个熟甜瓜，大家一起吃。"
+      }
+    ],
+    "usage": "a ripe melon 指一个熟甜瓜；cut up 表示切成小块。"
+  },
+  "hive": {
+    "ex": [
+      {
+        "en": "We watched the bees return to their hive before sunset.",
+        "zh": "日落前，我们看着蜜蜂飞回蜂巢。"
+      }
+    ],
+    "usage": "return to their hive 指回到蜂巢；hive 是蜜蜂居住的巢或蜂箱。"
+  },
+  "limb": {
+    "ex": [
+      {
+        "en": "The injury made it difficult for him to move his lower limbs.",
+        "zh": "受伤使他难以活动下肢。"
+      }
+    ],
+    "usage": "lower limbs 指下肢；limb 可以指人的胳膊或腿。"
+  },
+  "reliance": {
+    "ex": [
+      {
+        "en": "Our reliance on one printer became a problem when it broke.",
+        "zh": "那台打印机一坏，我们依赖这一台机器的问题就显现出来了。"
+      }
+    ],
+    "usage": "reliance on something 表示对某事物的依赖，本身不一定含有过度的意思。"
+  },
+  "reflective": {
+    "ex": [
+      {
+        "en": "Reading those old letters put me in a reflective mood.",
+        "zh": "读到那些旧信，我不禁陷入沉思。"
+      }
+    ],
+    "usage": "a reflective mood 指沉思的心境；这里 reflective 形容思考往事的状态。"
+  },
+  "recurrence": {
+    "ex": [
+      {
+        "en": "We changed the procedure to prevent a recurrence of the same mistake.",
+        "zh": "我们修改了流程，以免再次犯同样的错误。"
+      }
+    ],
+    "usage": "a recurrence of something 指某事再次发生；prevent a recurrence 表示防止重演。"
+  },
+  "rigor": {
+    "ex": [
+      {
+        "en": "The rigor of her analysis impressed the whole research group.",
+        "zh": "她分析的严谨程度给整个研究组留下了深刻印象。"
+      }
+    ],
+    "usage": "the rigor of an analysis 指分析的严谨性；英式常拼作 rigour。"
+  },
+  "summon": {
+    "ex": [
+      {
+        "en": "The manager summoned us to her office after the meeting.",
+        "zh": "会议结束后，经理把我们叫到她的办公室。"
+      }
+    ],
+    "usage": "summon someone to a place 指召某人到某处，比一般的叫来更正式。"
+  },
+  "news": {
+    "ex": [
+      {
+        "en": "Did you hear the news? Tom got promoted.",
+        "zh": "你听说这个消息了吗？汤姆升职了。"
+      }
+    ],
+    "usage": "hear the news 指听说这个消息；news 虽然以 s 结尾，通常作不可数名词。"
+  },
+  "spontaneity": {
+    "ex": [
+      {
+        "en": "The spontaneity of our weekend trip made it especially memorable.",
+        "zh": "那次周末旅行说走就走，因此格外难忘。"
+      }
+    ],
+    "usage": "spontaneity 指自然流露或未经事先安排的随性；这里是旅行临时起意。"
+  },
+  "spiral": {
+    "ex": [
+      {
+        "en": "During the meeting, the argument began to spiral out of control.",
+        "zh": "会议上，争论开始逐渐失控。"
+      }
+    ],
+    "usage": "spiral out of control 表示情况不断恶化、逐渐失去控制。"
+  },
+  "uniform": {
+    "ex": [
+      {
+        "en": "The students designed a simple uniform for the school band.",
+        "zh": "学生们为校乐队设计了一套简洁的制服。"
+      }
+    ],
+    "usage": "a uniform 指一套制服；这里 uniform 是名词，不是表示一致的形容词。"
+  },
+  "retarded": {
+    "ex": [
+      {
+        "en": "Poor funding retarded the progress of the project.",
+        "zh": "资金不足拖慢了项目的进展。"
+      }
+    ],
+    "usage": "这里 retarded 是 retard 的过去式，表示延缓；用它形容人通常含冒犯意味，应避免。",
+    "referenceUrl": "https://dictionary.cambridge.org/dictionary/english/retarded"
+  },
+  "please": {
+    "ex": [
+      {
+        "en": "Please leave your wet umbrella by the door before coming in.",
+        "zh": "进来之前，请把湿伞放在门边。"
+      }
+    ],
+    "usage": "please 放在请求前，使表达更礼貌；leave something by the door 指把东西放在门边。"
+  }
+}

@@ -27,7 +27,7 @@ def summary(db):
         item = {'revision': revision, 'sha256': digest(payload)}
         if table == 'cet_state':
             answered = {e['taskId'] for e in value['events']}
-            item.update(answers=len(value['events']), cards=len(value['cards']), sessions=len(value['sessions']),
+            item.update(answers=len(value['events']), cards=len(value['cards']), sessions=len(value['sessions']), personalNotes=sum(bool(n['text'].strip()) for n in value.get('personalNotes', {}).values()),
                         lastAnswer=value['events'][-1]['at'] if value['events'] else None,
                         testedBySkill={skill: len({e['wordId'] for e in value['events'] if e['skill'] == skill}) for skill in ['reading', 'production', 'spelling']},
                         unfinishedSessions=[{'kind': s['kind'], 'answered': sum(t['id'] in answered for t in s['tasks']), 'total': len(s['tasks'])} for s in value['sessions'] if any(t['id'] not in answered for t in s['tasks'])])
@@ -42,7 +42,7 @@ def save_json(path, value):
 
 mode, location = sys.argv[1:3]
 path = Path(location)
-assert str(path).startswith('/var/backups/shuaci-stage-lessons-20261127/')
+assert any(str(path).startswith('/var/backups/'+name+'/') for name in ['shuaci-stage-lessons-20261127','shuaci-personal-notes-20261127','shuaci-notes-context-20261127'])
 if mode == 'snapshot':
     assert not path.exists()
     db = connect(DB)
@@ -69,6 +69,7 @@ elif mode == 'verify':
     changed_keys = {e['wordId'] + '::' + e['skill'] for e in new['events'] if e['id'] not in prior_ids}
     assert all(new['cards'][key] == value for key, value in old['cards'].items() if key not in changed_keys)
     assert old['settings'] == new['settings'], 'Learning settings changed during release'
+    assert all(key in new.get('personalNotes', {}) and new['personalNotes'][key]['version'] >= note['version'] for key, note in old.get('personalNotes', {}).items()), 'A personal note disappeared or moved backwards'
     assert state(before, 'notebook')[1] == state(after, 'notebook')[1], 'General notebook changed during release'
     assert before.execute('SELECT * FROM auth_owner').fetchall() == after.execute('SELECT * FROM auth_owner').fetchall(), 'Account credentials changed'
     old_answered = {e['taskId'] for e in old['events']}

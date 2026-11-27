@@ -51,7 +51,7 @@ export function saveCet(action:CetAction){return mutateCet(before=>{if(before.st
 export function restoreCet(state:CetState,revision:number,epoch:string,id:string,history:AiResult[]=[] ){return mutateCet(before=>{
  if(before.state.operations.includes(id))return before.state;
  if(before.revision!==revision||before.state.epoch!==epoch)throw new LearningError('备份确认后有新的进度，请重新载入再恢复。',409);
- const ids=new Set(cetCatalog().words.map(w=>w.id));if(state.events.some(e=>!ids.has(e.wordId))||state.sessions.some(s=>s.tasks.some(t=>!ids.has(t.wordId))))throw new LearningError('备份含有当前词库没有的词条，请使用与备份匹配的词库版本。');
+ const ids=new Set(cetCatalog().words.map(w=>w.id));if(state.events.some(e=>!ids.has(e.wordId))||state.sessions.some(s=>s.tasks.some(t=>!ids.has(t.wordId)))||Object.keys(state.personalNotes).some(id=>!ids.has(id)))throw new LearningError('备份含有当前词库没有的词条，请使用与备份匹配的词库版本。');
  const file=join(dataDir(),'backups','cet-before-restore-'+randomUUID()+'.json');mkdirSync(join(dataDir(),'backups'),{recursive:true,mode:0o700});writeFileSync(file,JSON.stringify(before),{mode:0o600});
  for(const item of history){const checked=aiResultSchema.parse(item);aiDB().prepare('INSERT OR IGNORE INTO cet_ai_requests VALUES(?,?,?,?)').run(checked.id,'complete',JSON.stringify(checked),checked.createdAt);}
  return {...state,epoch:randomUUID(),operations:[...state.operations.slice(-4999),id]};

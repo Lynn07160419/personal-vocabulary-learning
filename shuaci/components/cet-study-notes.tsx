@@ -17,7 +17,7 @@ export function CetStudyNotes({word,note,compact=false,askDisabled,onAsk}:{word:
   return()=>{live=false;};
  },[key,attempt]);
  const reviewed=extra?.review;
- const ex=reviewed?.examples==='reviewed'?extra?.ex??[]:[];
+ const ex=reviewed&&reviewed.examples!=='withheld'?extra?.ex??[]:[];
  const main=note?{en:note.contextEnglish,zh:note.contextChinese}:ex[0];
  const more=ex.filter(x=>x.en!==main?.en);
  const fact=(field:'root'|'his'|'tip'|'forms')=>reviewed?.sources[field]?extra?.[field]:'';
@@ -29,18 +29,19 @@ export function CetStudyNotes({word,note,compact=false,askDisabled,onAsk}:{word:
   {(note?.etymology||fact('his'))&&<p><b>词源</b> {note?.etymology?.text||fact('his')}</p>}
   {(!compact||main)&&fact('forms')&&<p><b>常见词形</b> {fact('forms')}</p>}
   {!!note?.confusable.length&&<div><h3>易混对照</h3>{note.confusable.map(c=><p key={c.term}><b>{c.term}</b>：{c.distinction}</p>)}</div>}
-  {more.map((x,i)=><blockquote key={i}>{x.en}<span>{x.zh}</span></blockquote>)}
   <details className="cet-source"><summary>内容来源</summary>
-   <p>例句为编辑核对的学习例句；助记为情境联想。未经核实的补充词源和例句已暂时撤下。</p>
-   {!main&&<p>这个词的补充语境尚待核对；先按词条释义学习。</p>}
+   <p>{reviewed?.examples==='ai-reviewed'?'例句和译文取自原有学习素材，经 hy4-flash 辅助校订；句中用法为 AI 辅助说明。':'例句为编辑编写或核对的学习例句。'}助记是联想，词源使用所列词典依据。</p>
+   {reviewed?.examples==='ai-reviewed'&&extra?.url&&<p><a href={extra.url} target="_blank" rel="noreferrer">原例句素材</a> · 改编学习材料，沿用 CC BY-SA 4.0。</p>}
    {note?.etymology&&<p><a href={note.etymology.sourceUrl} target="_blank" rel="noreferrer">词源：Merriam-Webster</a></p>}
-   {reviewed&&Object.entries(reviewed.sources).filter(([field])=>!(field==='his'&&note?.etymology)).map(([field,url])=><p key={field}><a href={url} target="_blank" rel="noreferrer">{({root:'构词',his:'词源',tip:'用法',forms:'词形'} as Record<string,string>)[field]||field}：{url.includes('ECDICT')?'ECDICT 词形数据':'Merriam-Webster'}</a></p>)}
+   {reviewed&&Object.entries(reviewed.sources).filter(([field])=>!(field==='his'&&note?.etymology)).map(([field,url])=><p key={field}><a href={url} target="_blank" rel="noreferrer">{({root:'构词',his:'词源',tip:'用法',forms:'词形',usage:'用法核对'} as Record<string,string>)[field]||field}：{url.includes('ECDICT')?'ECDICT 词形数据':url.includes('cambridge.org')?'Cambridge Dictionary':url.includes('oxfordlearnersdictionaries.com')?'Oxford Learner’s Dictionaries':'Merriam-Webster'}</a></p>)}
   </details>
   <button className="text-button" disabled={askDisabled} onClick={onAsk}>请教练讲解 {word.term}</button>
   <small>AI 讲解由 TokenHub 生成，按 API 用量计费。</small>
  </>;
  return <div className="cet-notes">
   {main&&<blockquote>{main.en}<span>{main.zh}</span></blockquote>}
+  {more.map((x,i)=><blockquote key={i}>{x.en}<span>{x.zh}</span></blockquote>)}
+  {extra?.sentenceUsage&&<p><b>这句怎么用</b> {extra.sentenceUsage}</p>}
   {collocation&&<p><b>一起记</b> {collocation}</p>}
   {mnemonic&&<p>{mnemonic}</p>}
   {compact&&!mnemonic&&fact('tip')&&<p><b>记住这一点</b> {fact('tip')}</p>}

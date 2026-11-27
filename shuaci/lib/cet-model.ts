@@ -6,6 +6,8 @@ export const cetWordSchema=z.object({id:z.string(),term:z.string(),meaning:z.str
 export type CetWord=z.infer<typeof cetWordSchema>;
 export const learningNoteSchema=z.object({term:z.string(),meaningFocus:z.string(),contextEnglish:z.string(),contextChinese:z.string(),collocation:z.string(),mnemonic:z.string(),confusable:z.array(z.object({term:z.string(),distinction:z.string()})),etymology:z.object({text:z.string(),sourceUrl:z.string().url()}).optional()});
 export type LearningNote=z.infer<typeof learningNoteSchema>;
+export const personalNoteSchema=z.object({text:z.string().max(5000),version:z.number().int().positive(),updatedAt:z.string().datetime()});
+export type PersonalNote=z.infer<typeof personalNoteSchema>;
 // 词条补充内容：由 sources/cet/enrichment.json 按需提供，不随 catalog 全量下发。
 // Only reviewed examples and source-backed factual supplements are displayed.
 export const enrichmentEntrySchema=z.object({
@@ -17,7 +19,8 @@ export const enrichmentEntrySchema=z.object({
  syn:z.string().default(''),forms:z.string().default(''),family:z.string().default(''),
  src:z.string().default('none'),url:z.string().default(''),ai:z.number().default(0),
  curated:z.number().default(0),
- review:z.object({date:z.string(),examples:z.enum(['reviewed','withheld']),sources:z.record(z.string().url()),withheldFields:z.array(z.string())}).optional()
+ sentenceUsage:z.string().default(''),
+ review:z.object({date:z.string(),examples:z.enum(['reviewed','ai-reviewed','withheld']),sources:z.record(z.string().url()),withheldFields:z.array(z.string())}).optional()
 });
 export type EnrichmentEntry=z.infer<typeof enrichmentEntrySchema>;
 export const settingsSchema=z.object({examDate:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(v=>!isNaN(Date.parse(v)),'日期无效'),dailyMinutes:z.number().int().min(10).max(240),newWordCap:z.number().int().min(0).max(100),feedback:z.enum(['easy','right','hard']).default('right')});
@@ -37,7 +40,7 @@ export const aiProposalSchema=z.object({reply:z.string().min(1).max(5000),focusW
 export type AiProposal=z.infer<typeof aiProposalSchema>;
 export const aiResultSchema=z.object({id:z.string().uuid(),proposal:aiProposalSchema,planVersion:z.number().int().nonnegative(),usage:z.object({prompt_tokens:z.number().optional(),completion_tokens:z.number().optional(),total_tokens:z.number().optional()}).optional(),message:z.string().max(3000),createdAt:z.string().datetime()});
 export type AiResult=z.infer<typeof aiResultSchema>;
-export const cetStateSchema=z.object({schema:z.literal(1),epoch:z.string().uuid(),settings:settingsSchema,events:z.array(cetEventSchema).max(100000),cards:z.record(cardSchema),sessions:z.array(sessionSchema).max(250),stage:cetStageSchema.nullable().default(null),focusWordIds:z.array(z.string()).max(500),confusionGroups:z.array(z.object({wordIds:z.array(z.string()).max(6),explanation:z.string().max(1000)})).max(100),planVersion:z.number().int().nonnegative(),appliedProposals:z.array(z.string().uuid()).max(500),operations:z.array(z.string().uuid()).max(5000)}).superRefine((s,c)=>{
+export const cetStateSchema=z.object({schema:z.literal(1),epoch:z.string().uuid(),settings:settingsSchema,events:z.array(cetEventSchema).max(100000),cards:z.record(cardSchema),sessions:z.array(sessionSchema).max(250),stage:cetStageSchema.nullable().default(null),personalNotes:z.record(personalNoteSchema).default({}),focusWordIds:z.array(z.string()).max(500),confusionGroups:z.array(z.object({wordIds:z.array(z.string()).max(6),explanation:z.string().max(1000)})).max(100),planVersion:z.number().int().nonnegative(),appliedProposals:z.array(z.string().uuid()).max(500),operations:z.array(z.string().uuid()).max(5000)}).superRefine((s,c)=>{
  if(new Set(s.events.map(e=>e.id)).size!==s.events.length||new Set(s.events.map(e=>e.taskId)).size!==s.events.length)c.addIssue({code:'custom',message:'重复的答题记录'});
  for(const e of s.events)if(e.independent!==(e.grade===3&&e.hintLevel===0)||(e.hintLevel>0&&e.grade!==1))c.addIssue({code:'custom',message:'回忆记录不一致'});
  for(const session of s.sessions)if(session.lessonEventId&&(session.kind!=='practice'||!s.events.some(e=>e.id===session.lessonEventId&&e.sessionId===session.id&&!e.independent)))c.addIssue({code:'custom',message:'讲解对应的答题记录不存在'});
@@ -49,10 +52,11 @@ export const cetActionSchema=z.discriminatedUnion('type',[
  z.object({...base,type:z.literal('start'),kind:z.enum(['diagnostic','practice'])}),
  z.object({...base,type:z.literal('review'),sessionId:z.string().uuid(),taskId:z.string().uuid(),grade:z.number().int().min(1).max(3),hintLevel:z.number().int().min(0).max(120),answer:z.string().max(500),seconds:z.number().min(1).max(300)}),
  z.object({...base,type:z.literal('lesson'),sessionId:z.string().uuid(),eventId:z.string().uuid()}),
+ z.object({...base,type:z.literal('personal-note'),wordId:z.string(),text:z.string().max(5000),baseVersion:z.number().int().nonnegative()}),
  z.object({...base,type:z.literal('settings'),settings:settingsSchema}),
  z.object({...base,type:z.literal('focus'),wordId:z.string(),enabled:z.boolean()}),
 ]);
 export type CetAction=z.infer<typeof cetActionSchema>;
 export const cetKey=(wordId:string,skill:CetSkill)=>wordId+'::'+skill;
 export const cetSkills:CetSkill[]=['reading','production','spelling'];
-export function initialCetState():CetState{return {schema:1,epoch:crypto.randomUUID(),settings:{examDate:'2026-12-12',dailyMinutes:60,newWordCap:30,feedback:'right'},events:[],cards:{},sessions:[],stage:null,focusWordIds:[],confusionGroups:[],planVersion:0,appliedProposals:[],operations:[]};}
+export function initialCetState():CetState{return {schema:1,epoch:crypto.randomUUID(),settings:{examDate:'2026-12-12',dailyMinutes:60,newWordCap:30,feedback:'right'},events:[],cards:{},sessions:[],stage:null,personalNotes:{},focusWordIds:[],confusionGroups:[],planVersion:0,appliedProposals:[],operations:[]};}

@@ -149,6 +149,13 @@ export function makeSession(s:CetState,words:CetWord[],kind:CetSession['kind'],n
 export function applyCetAction(old:CetState,action:CetAction,words:CetWord[],now=new Date()):CetState{
  if(old.operations.includes(action.id))return old;
  if(action.epoch!==old.epoch)throw new LearningError('数据已恢复，请重新读取当前进度。输入已保留。',409);
+ if(action.type==='personal-note'){
+  if(!words.some(w=>w.id===action.wordId))throw new LearningError('词条不存在');
+  const version=old.personalNotes[action.wordId]?.version??0;
+  if(version!==action.baseVersion)throw new LearningError('这份笔记已在另一台设备更新，你的输入已保留，请选择要保存的版本。',409);
+  // An empty note retains its version so an older device cannot resurrect deleted text.
+  return {...old,personalNotes:{...old.personalNotes,[action.wordId]:{text:action.text,version:version+1,updatedAt:now.toISOString()}},operations:[...old.operations.slice(-4999),action.id]};
+ }
  let s={...reconcileStagePasses(old),events:[...old.events],cards:{...old.cards}};
  if(action.type==='start'){
   if(activeSession(s,action.kind))return old;

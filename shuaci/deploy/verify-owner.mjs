@@ -27,7 +27,12 @@ try{
  const session=s.state.sessions[0],task=session.tasks[0],answer={id:randomUUID(),type:'review',epoch:s.state.epoch,revision:s.revision,sessionId:session.id,taskId:task.id,grade:2,hintLevel:0,answer:'testing',seconds:20};
  assert.equal((await req('/api/cet',answer,desktop)).status,200);assert.equal((await req('/api/cet',answer,desktop)).status,200);assert.equal((await req('/api/cet',{...answer,id:randomUUID()},phone)).status,409);checks+=3;
  const d=await get(desktop),p=await get(phone);assert.deepEqual(d,p);assert.equal(p.state.events.length,1);checks++;
- const backup=await(await req('/api/cet/backup',null,desktop)).json();assert.equal(backup.state.events.length,1);assert(!JSON.stringify(backup).includes(code));assert(!JSON.stringify(backup).includes('token_hash'));checks++;
+ const noteAction={id:randomUUID(),type:'personal-note',epoch:p.state.epoch,revision:p.revision,wordId:task.wordId,text:'联想到图书馆的场景。\n疑问：这里为什么这样搭配？',baseVersion:0};
+ assert.equal((await req('/api/cet',noteAction)).status,401);checks++;
+ assert.equal((await req('/api/cet',noteAction,desktop)).status,200);assert.equal((await req('/api/cet',noteAction,desktop)).status,200);checks++;
+ const phoneNote=await get(phone);assert.equal(phoneNote.state.personalNotes[task.wordId].text,noteAction.text);assert.deepEqual(phoneNote.state.events,p.state.events);assert.deepEqual(phoneNote.state.cards,p.state.cards);checks++;
+ assert.equal((await req('/api/cet',{...noteAction,id:randomUUID(),text:'手机上的旧稿'},phone)).status,409);checks++;
+ const backup=await(await req('/api/cet/backup',null,desktop)).json();assert.equal(backup.state.events.length,1);assert.equal(backup.state.personalNotes[task.wordId].text,noteAction.text);assert(!JSON.stringify(backup).includes(code));assert(!JSON.stringify(backup).includes('token_hash'));checks++;
  assert.equal((await req('/api/auth/logout',{},desktop)).status,200);assert.equal((await req('/api/cet',null,desktop)).status,401);assert.equal((await req('/api/cet',null,phone)).status,200);checks++;
  const html=await(await req('/cet')).text();const assets=[...html.matchAll(/(?:src|href)="(\/words\/_next\/[^\"]+)"/g)].map(m=>m[1]);assert(assets.length>0);for(const path of new Set(assets)){assert.equal((await fetch(origin+path)).status,200);}assert(!/src="\/_next\//.test(html));checks++;
  const preReset=await get(phone);const resetPassword=randomBytes(20).toString('hex');

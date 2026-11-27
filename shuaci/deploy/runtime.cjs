@@ -6649,6 +6649,7 @@ var import_node_crypto4 = require("node:crypto");
 var cetSkill = external_exports.enum(["reading", "production", "spelling"]);
 var cetWordSchema = external_exports.object({ id: external_exports.string(), term: external_exports.string(), meaning: external_exports.string(), pos: external_exports.string().default(""), variants: external_exports.array(external_exports.string()).default([]), pages: external_exports.array(external_exports.number()).default([]), starred: external_exports.boolean().default(false), derivative: external_exports.boolean().default(false), phonetic: external_exports.string().optional(), frequency: external_exports.number().optional(), definitionSource: external_exports.string().optional(), definitionStatus: external_exports.string().optional(), definitionSourceUrl: external_exports.string().optional(), definitionTreatment: external_exports.string().optional() });
 var learningNoteSchema = external_exports.object({ term: external_exports.string(), meaningFocus: external_exports.string(), contextEnglish: external_exports.string(), contextChinese: external_exports.string(), collocation: external_exports.string(), mnemonic: external_exports.string(), confusable: external_exports.array(external_exports.object({ term: external_exports.string(), distinction: external_exports.string() })), etymology: external_exports.object({ text: external_exports.string(), sourceUrl: external_exports.string().url() }).optional() });
+var personalNoteSchema = external_exports.object({ text: external_exports.string().max(5e3), version: external_exports.number().int().positive(), updatedAt: external_exports.string().datetime() });
 var enrichmentEntrySchema = external_exports.object({
   term: external_exports.string(),
   meaning: external_exports.string().default(""),
@@ -6667,7 +6668,8 @@ var enrichmentEntrySchema = external_exports.object({
   url: external_exports.string().default(""),
   ai: external_exports.number().default(0),
   curated: external_exports.number().default(0),
-  review: external_exports.object({ date: external_exports.string(), examples: external_exports.enum(["reviewed", "withheld"]), sources: external_exports.record(external_exports.string().url()), withheldFields: external_exports.array(external_exports.string()) }).optional()
+  sentenceUsage: external_exports.string().default(""),
+  review: external_exports.object({ date: external_exports.string(), examples: external_exports.enum(["reviewed", "ai-reviewed", "withheld"]), sources: external_exports.record(external_exports.string().url()), withheldFields: external_exports.array(external_exports.string()) }).optional()
 });
 var settingsSchema = external_exports.object({ examDate: external_exports.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((v) => !isNaN(Date.parse(v)), "\u65E5\u671F\u65E0\u6548"), dailyMinutes: external_exports.number().int().min(10).max(240), newWordCap: external_exports.number().int().min(0).max(100), feedback: external_exports.enum(["easy", "right", "hard"]).default("right") });
 var taskSchema = external_exports.object({ id: external_exports.string().uuid(), wordId: external_exports.string(), skill: cetSkill, kind: external_exports.enum(["diagnostic", "review", "new", "check"]) });
@@ -6677,7 +6679,7 @@ var cetEventSchema = external_exports.object({ id: external_exports.string().uui
 var cardSchema = external_exports.object({ due: external_exports.string().datetime(), stability: external_exports.number(), difficulty: external_exports.number(), elapsed_days: external_exports.number(), scheduled_days: external_exports.number(), reps: external_exports.number().int(), lapses: external_exports.number().int(), learning_steps: external_exports.number().int(), state: external_exports.number().int(), last_review: external_exports.string().datetime().optional() });
 var aiProposalSchema = external_exports.object({ reply: external_exports.string().min(1).max(5e3), focusWordIds: external_exports.array(external_exports.string()).max(40), confusionGroups: external_exports.array(external_exports.object({ wordIds: external_exports.array(external_exports.string()).min(2).max(6), explanation: external_exports.string().max(1e3) })).max(6), suggestedNewWordCap: external_exports.number().int().min(0).max(100).nullable(), suggestedDailyMinutes: external_exports.number().int().min(10).max(240).nullable(), reason: external_exports.string().max(2e3) }).strict();
 var aiResultSchema = external_exports.object({ id: external_exports.string().uuid(), proposal: aiProposalSchema, planVersion: external_exports.number().int().nonnegative(), usage: external_exports.object({ prompt_tokens: external_exports.number().optional(), completion_tokens: external_exports.number().optional(), total_tokens: external_exports.number().optional() }).optional(), message: external_exports.string().max(3e3), createdAt: external_exports.string().datetime() });
-var cetStateSchema = external_exports.object({ schema: external_exports.literal(1), epoch: external_exports.string().uuid(), settings: settingsSchema, events: external_exports.array(cetEventSchema).max(1e5), cards: external_exports.record(cardSchema), sessions: external_exports.array(sessionSchema).max(250), stage: cetStageSchema.nullable().default(null), focusWordIds: external_exports.array(external_exports.string()).max(500), confusionGroups: external_exports.array(external_exports.object({ wordIds: external_exports.array(external_exports.string()).max(6), explanation: external_exports.string().max(1e3) })).max(100), planVersion: external_exports.number().int().nonnegative(), appliedProposals: external_exports.array(external_exports.string().uuid()).max(500), operations: external_exports.array(external_exports.string().uuid()).max(5e3) }).superRefine((s, c) => {
+var cetStateSchema = external_exports.object({ schema: external_exports.literal(1), epoch: external_exports.string().uuid(), settings: settingsSchema, events: external_exports.array(cetEventSchema).max(1e5), cards: external_exports.record(cardSchema), sessions: external_exports.array(sessionSchema).max(250), stage: cetStageSchema.nullable().default(null), personalNotes: external_exports.record(personalNoteSchema).default({}), focusWordIds: external_exports.array(external_exports.string()).max(500), confusionGroups: external_exports.array(external_exports.object({ wordIds: external_exports.array(external_exports.string()).max(6), explanation: external_exports.string().max(1e3) })).max(100), planVersion: external_exports.number().int().nonnegative(), appliedProposals: external_exports.array(external_exports.string().uuid()).max(500), operations: external_exports.array(external_exports.string().uuid()).max(5e3) }).superRefine((s, c) => {
   if (new Set(s.events.map((e) => e.id)).size !== s.events.length || new Set(s.events.map((e) => e.taskId)).size !== s.events.length) c.addIssue({ code: "custom", message: "\u91CD\u590D\u7684\u7B54\u9898\u8BB0\u5F55" });
   for (const e of s.events) if (e.independent !== (e.grade === 3 && e.hintLevel === 0) || e.hintLevel > 0 && e.grade !== 1) c.addIssue({ code: "custom", message: "\u56DE\u5FC6\u8BB0\u5F55\u4E0D\u4E00\u81F4" });
   for (const session of s.sessions) if (session.lessonEventId && (session.kind !== "practice" || !s.events.some((e) => e.id === session.lessonEventId && e.sessionId === session.id && !e.independent))) c.addIssue({ code: "custom", message: "\u8BB2\u89E3\u5BF9\u5E94\u7684\u7B54\u9898\u8BB0\u5F55\u4E0D\u5B58\u5728" });
@@ -6687,13 +6689,14 @@ var cetActionSchema = external_exports.discriminatedUnion("type", [
   external_exports.object({ ...base2, type: external_exports.literal("start"), kind: external_exports.enum(["diagnostic", "practice"]) }),
   external_exports.object({ ...base2, type: external_exports.literal("review"), sessionId: external_exports.string().uuid(), taskId: external_exports.string().uuid(), grade: external_exports.number().int().min(1).max(3), hintLevel: external_exports.number().int().min(0).max(120), answer: external_exports.string().max(500), seconds: external_exports.number().min(1).max(300) }),
   external_exports.object({ ...base2, type: external_exports.literal("lesson"), sessionId: external_exports.string().uuid(), eventId: external_exports.string().uuid() }),
+  external_exports.object({ ...base2, type: external_exports.literal("personal-note"), wordId: external_exports.string(), text: external_exports.string().max(5e3), baseVersion: external_exports.number().int().nonnegative() }),
   external_exports.object({ ...base2, type: external_exports.literal("settings"), settings: settingsSchema }),
   external_exports.object({ ...base2, type: external_exports.literal("focus"), wordId: external_exports.string(), enabled: external_exports.boolean() })
 ]);
 var cetKey = (wordId, skill) => wordId + "::" + skill;
 var cetSkills = ["reading", "production", "spelling"];
 function initialCetState() {
-  return { schema: 1, epoch: crypto.randomUUID(), settings: { examDate: "2026-12-12", dailyMinutes: 60, newWordCap: 30, feedback: "right" }, events: [], cards: {}, sessions: [], stage: null, focusWordIds: [], confusionGroups: [], planVersion: 0, appliedProposals: [], operations: [] };
+  return { schema: 1, epoch: crypto.randomUUID(), settings: { examDate: "2026-12-12", dailyMinutes: 60, newWordCap: 30, feedback: "right" }, events: [], cards: {}, sessions: [], stage: null, personalNotes: {}, focusWordIds: [], confusionGroups: [], planVersion: 0, appliedProposals: [], operations: [] };
 }
 
 // lib/cet-engine.ts
@@ -6881,6 +6884,12 @@ function makeSession(s, words, kind, now = /* @__PURE__ */ new Date(), uuid = ()
 function applyCetAction(old, action, words, now = /* @__PURE__ */ new Date()) {
   if (old.operations.includes(action.id)) return old;
   if (action.epoch !== old.epoch) throw new LearningError("\u6570\u636E\u5DF2\u6062\u590D\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6\u5F53\u524D\u8FDB\u5EA6\u3002\u8F93\u5165\u5DF2\u4FDD\u7559\u3002", 409);
+  if (action.type === "personal-note") {
+    if (!words.some((w) => w.id === action.wordId)) throw new LearningError("\u8BCD\u6761\u4E0D\u5B58\u5728");
+    const version2 = old.personalNotes[action.wordId]?.version ?? 0;
+    if (version2 !== action.baseVersion) throw new LearningError("\u8FD9\u4EFD\u7B14\u8BB0\u5DF2\u5728\u53E6\u4E00\u53F0\u8BBE\u5907\u66F4\u65B0\uFF0C\u4F60\u7684\u8F93\u5165\u5DF2\u4FDD\u7559\uFF0C\u8BF7\u9009\u62E9\u8981\u4FDD\u5B58\u7684\u7248\u672C\u3002", 409);
+    return { ...old, personalNotes: { ...old.personalNotes, [action.wordId]: { text: action.text, version: version2 + 1, updatedAt: now.toISOString() } }, operations: [...old.operations.slice(-4999), action.id] };
+  }
   let s = { ...reconcileStagePasses(old), events: [...old.events], cards: { ...old.cards } };
   if (action.type === "start") {
     if (activeSession(s, action.kind)) return old;
@@ -7008,7 +7017,7 @@ function restoreCet(state, revision, epoch, id, history = []) {
     if (before.state.operations.includes(id)) return before.state;
     if (before.revision !== revision || before.state.epoch !== epoch) throw new LearningError("\u5907\u4EFD\u786E\u8BA4\u540E\u6709\u65B0\u7684\u8FDB\u5EA6\uFF0C\u8BF7\u91CD\u65B0\u8F7D\u5165\u518D\u6062\u590D\u3002", 409);
     const ids = new Set(cetCatalog().words.map((w) => w.id));
-    if (state.events.some((e) => !ids.has(e.wordId)) || state.sessions.some((s) => s.tasks.some((t) => !ids.has(t.wordId)))) throw new LearningError("\u5907\u4EFD\u542B\u6709\u5F53\u524D\u8BCD\u5E93\u6CA1\u6709\u7684\u8BCD\u6761\uFF0C\u8BF7\u4F7F\u7528\u4E0E\u5907\u4EFD\u5339\u914D\u7684\u8BCD\u5E93\u7248\u672C\u3002");
+    if (state.events.some((e) => !ids.has(e.wordId)) || state.sessions.some((s) => s.tasks.some((t) => !ids.has(t.wordId))) || Object.keys(state.personalNotes).some((id2) => !ids.has(id2))) throw new LearningError("\u5907\u4EFD\u542B\u6709\u5F53\u524D\u8BCD\u5E93\u6CA1\u6709\u7684\u8BCD\u6761\uFF0C\u8BF7\u4F7F\u7528\u4E0E\u5907\u4EFD\u5339\u914D\u7684\u8BCD\u5E93\u7248\u672C\u3002");
     const file2 = (0, import_node_path6.join)(dataDir(), "backups", "cet-before-restore-" + (0, import_node_crypto4.randomUUID)() + ".json");
     (0, import_node_fs6.mkdirSync)((0, import_node_path6.join)(dataDir(), "backups"), { recursive: true, mode: 448 });
     (0, import_node_fs6.writeFileSync)(file2, JSON.stringify(before), { mode: 384 });

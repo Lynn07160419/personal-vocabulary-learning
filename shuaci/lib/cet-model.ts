@@ -8,6 +8,15 @@ export const learningNoteSchema=z.object({term:z.string(),meaningFocus:z.string(
 export type LearningNote=z.infer<typeof learningNoteSchema>;
 export const personalNoteSchema=z.object({text:z.string().max(5000),version:z.number().int().positive(),updatedAt:z.string().datetime()});
 export type PersonalNote=z.infer<typeof personalNoteSchema>;
+// Curated relationships only: matching a spelling pattern is not evidence of a shared origin.
+export const wordFamilySchema=z.object({
+ id:z.string().min(1),checkedAt:z.string(),
+ members:z.array(z.object({term:z.string().min(1),pos:z.string().min(1),meaning:z.string().min(1),sourceUrl:z.string().url()})).min(2),
+ etymology:z.array(z.string().min(1)).min(1),formNote:z.string().min(1),
+ mnemonic:z.string().min(1),note:z.string().optional(),
+ sources:z.array(z.object({label:z.string().min(1),url:z.string().url()})).min(1)
+});
+export type WordFamily=z.infer<typeof wordFamilySchema>;
 // 词条补充内容：由 sources/cet/enrichment.json 按需提供，不随 catalog 全量下发。
 // Only reviewed examples and source-backed factual supplements are displayed.
 export const enrichmentEntrySchema=z.object({
@@ -20,6 +29,7 @@ export const enrichmentEntrySchema=z.object({
  src:z.string().default('none'),url:z.string().default(''),ai:z.number().default(0),
  curated:z.number().default(0),
  sentenceUsage:z.string().default(''),
+ wordFamily:wordFamilySchema.optional(),
  review:z.object({date:z.string(),examples:z.enum(['reviewed','ai-reviewed','withheld']),sources:z.record(z.string().url()),withheldFields:z.array(z.string())}).optional()
 });
 export type EnrichmentEntry=z.infer<typeof enrichmentEntrySchema>;

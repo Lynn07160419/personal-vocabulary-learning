@@ -50,6 +50,19 @@ export function CetStudyNotes({word,note,compact=false,englishOnly=false,askDisa
   {main&&<blockquote>{main.en}<span>{main.zh}</span></blockquote>}
   {more.map((x,i)=><blockquote key={i}>{x.en}<span>{x.zh}</span></blockquote>)}
   {extra?.sentenceUsage&&<p><b>这句怎么用</b> {extra.sentenceUsage}</p>}
+  {extra?.wordFamily&&<section className="cet-word-family" aria-label="同源词，一起记">
+   <h3>同源词，一起记</h3>
+   <dl>{extra.wordFamily.members.map(member=><div key={member.term}>
+    <dt lang="en">{member.term}<span>{member.pos}</span></dt><dd>{member.meaning}</dd>
+   </div>)}</dl>
+   <p><b>词形变化</b> {extra.wordFamily.formNote}</p>
+   <div className="cet-family-origin"><h4>词源</h4>{extra.wordFamily.etymology.map(text=><p key={text}>{text}</p>)}</div>
+   {extra.wordFamily.note&&<p>{extra.wordFamily.note}</p>}
+   <p><b>联想</b> {extra.wordFamily.mnemonic}</p>
+   <details className="cet-source"><summary>词源与词义依据</summary>
+    {[...new Map([...extra.wordFamily.members.map(member=>({label:member.term,url:member.sourceUrl})),...extra.wordFamily.sources].map(source=>[source.url,source])).values()].map(source=><p key={source.url}><a href={source.url} target="_blank" rel="noreferrer">Merriam-Webster · {source.label}</a></p>)}
+   </details>
+  </section>}
   {collocation&&<p><b>一起记</b> {collocation}</p>}
   {mnemonic&&<p>{mnemonic}</p>}
   {compact&&!mnemonic&&fact('tip')&&<p><b>记住这一点</b> {fact('tip')}</p>}

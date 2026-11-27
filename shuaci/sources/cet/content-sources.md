@@ -99,3 +99,11 @@ vocab4u 的 `robots.txt` 允许抓取 `/w/` 词条页，禁止 `/assets/` 与 `/
 校订结果一次性存入词库，不在每次学习时自动调用付费模型。新字段 `sentenceUsage` 是句中用法，不能当作历史词源；旧词源继续仅显示带有查核来源的字段。没有改写主词库或学习记录。
 
 完整覆盖记录：`sentence-review-20261127.json`。重建入口：`scripts/merge-reviewed-sentences.py`，校订检查点存于固定目录 `/Users/lynn/Documents/网页资料/刷词/20261127-sentence-review`。报告 token 数为已保留的调用用量，早期格式失败的部分调用未记入，不用于精确账单。
+
+## 2026-11-27：同源词与可核查的词源
+
+新增 `word-families.json`，首批六组：retain / retention / retentive，simulate / simulation / similar，receive / reception / receptive，deceive / deception / deceptive，perceive / perception / perceptive，maintain / maintenance。词义和词源按每组记录的 Merriam-Webster 词条核对，以中文概括；助记单列为“联想”。词族只按明确列出的词形关联，不根据相似拼写推断同源关系。
+
+retention 的正文明确解释 retinēre、tenēre、retentus 与 retent- 的关系，并单独说明 retent 的名词用法。相关词作为学习讲解展示，不自动添加学习任务或改写主词库。查核链接逐条保存在 JSON 中并在网页可点开。
+
+词族正文在揭晓答案后的“放进语境里记”、错后讲解及词条详情中直接显示；词源内容不折叠，只有依据链接折叠。揭晓前仍只展示英文例句。通过已有单词补充内容接口按需下发，不调用付费模型，不改变答题记录、能力状态或个人笔记。

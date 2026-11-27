@@ -8,8 +8,8 @@ var __export = (target, all) => {
 // deploy/runtime.ts
 var import_node_http = require("node:http");
 var import_node_stream = require("node:stream");
-var import_node_fs8 = require("node:fs");
-var import_node_path8 = require("node:path");
+var import_node_fs9 = require("node:fs");
+var import_node_path9 = require("node:path");
 
 // app/api/notebook/route.ts
 var route_exports = {};
@@ -6641,8 +6641,8 @@ __export(route_exports4, {
 });
 
 // server/cet-store.ts
-var import_node_fs6 = require("node:fs");
-var import_node_path6 = require("node:path");
+var import_node_fs7 = require("node:fs");
+var import_node_path7 = require("node:path");
 var import_node_crypto4 = require("node:crypto");
 
 // lib/cet-model.ts
@@ -6650,6 +6650,16 @@ var cetSkill = external_exports.enum(["reading", "production", "spelling"]);
 var cetWordSchema = external_exports.object({ id: external_exports.string(), term: external_exports.string(), meaning: external_exports.string(), pos: external_exports.string().default(""), variants: external_exports.array(external_exports.string()).default([]), pages: external_exports.array(external_exports.number()).default([]), starred: external_exports.boolean().default(false), derivative: external_exports.boolean().default(false), phonetic: external_exports.string().optional(), frequency: external_exports.number().optional(), definitionSource: external_exports.string().optional(), definitionStatus: external_exports.string().optional(), definitionSourceUrl: external_exports.string().optional(), definitionTreatment: external_exports.string().optional() });
 var learningNoteSchema = external_exports.object({ term: external_exports.string(), meaningFocus: external_exports.string(), contextEnglish: external_exports.string(), contextChinese: external_exports.string(), collocation: external_exports.string(), mnemonic: external_exports.string(), confusable: external_exports.array(external_exports.object({ term: external_exports.string(), distinction: external_exports.string() })), etymology: external_exports.object({ text: external_exports.string(), sourceUrl: external_exports.string().url() }).optional() });
 var personalNoteSchema = external_exports.object({ text: external_exports.string().max(5e3), version: external_exports.number().int().positive(), updatedAt: external_exports.string().datetime() });
+var wordFamilySchema = external_exports.object({
+  id: external_exports.string().min(1),
+  checkedAt: external_exports.string(),
+  members: external_exports.array(external_exports.object({ term: external_exports.string().min(1), pos: external_exports.string().min(1), meaning: external_exports.string().min(1), sourceUrl: external_exports.string().url() })).min(2),
+  etymology: external_exports.array(external_exports.string().min(1)).min(1),
+  formNote: external_exports.string().min(1),
+  mnemonic: external_exports.string().min(1),
+  note: external_exports.string().optional(),
+  sources: external_exports.array(external_exports.object({ label: external_exports.string().min(1), url: external_exports.string().url() })).min(1)
+});
 var enrichmentEntrySchema = external_exports.object({
   term: external_exports.string(),
   meaning: external_exports.string().default(""),
@@ -6669,6 +6679,7 @@ var enrichmentEntrySchema = external_exports.object({
   ai: external_exports.number().default(0),
   curated: external_exports.number().default(0),
   sentenceUsage: external_exports.string().default(""),
+  wordFamily: wordFamilySchema.optional(),
   review: external_exports.object({ date: external_exports.string(), examples: external_exports.enum(["reviewed", "ai-reviewed", "withheld"]), sources: external_exports.record(external_exports.string().url()), withheldFields: external_exports.array(external_exports.string()) }).optional()
 });
 var settingsSchema = external_exports.object({ examDate: external_exports.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((v) => !isNaN(Date.parse(v)), "\u65E5\u671F\u65E0\u6548"), dailyMinutes: external_exports.number().int().min(10).max(240), newWordCap: external_exports.number().int().min(0).max(100), feedback: external_exports.enum(["easy", "right", "hard"]).default("right") });
@@ -6934,33 +6945,51 @@ function applyCetAction(old, action, words, now = /* @__PURE__ */ new Date()) {
   return s;
 }
 
+// server/cet-word-families.ts
+var import_node_fs6 = require("node:fs");
+var import_node_path6 = require("node:path");
+var families;
+function cetWordFamily(term) {
+  if (!families) {
+    const rows = external_exports.array(wordFamilySchema).parse(JSON.parse((0, import_node_fs6.readFileSync)((0, import_node_path6.join)(process.cwd(), "sources/cet/word-families.json"), "utf8")));
+    const index = /* @__PURE__ */ new Map();
+    for (const row of rows) for (const member of row.members) {
+      const key = normalize(member.term);
+      if (index.has(key)) throw Error("Duplicate word-family membership: " + key);
+      index.set(key, row);
+    }
+    families = index;
+  }
+  return families.get(normalize(term));
+}
+
 // server/cet-store.ts
 var catalogCache;
 function cetCatalog() {
   if (catalogCache) return catalogCache;
-  const folder = (0, import_node_path6.join)(process.cwd(), "sources/cet"), file2 = (0, import_node_path6.join)(folder, "catalog.json");
-  if (!(0, import_node_fs6.existsSync)(file2)) throw new LearningError("\u516D\u7EA7\u8BCD\u5E93\u6B63\u5728\u51C6\u5907\uFF0C\u8BF7\u7A0D\u540E\u91CD\u65B0\u6253\u5F00\u3002", 503);
-  const raw = JSON.parse((0, import_node_fs6.readFileSync)(file2, "utf8")), items = Array.isArray(raw) ? raw : raw.entries;
+  const folder = (0, import_node_path7.join)(process.cwd(), "sources/cet"), file2 = (0, import_node_path7.join)(folder, "catalog.json");
+  if (!(0, import_node_fs7.existsSync)(file2)) throw new LearningError("\u516D\u7EA7\u8BCD\u5E93\u6B63\u5728\u51C6\u5907\uFF0C\u8BF7\u7A0D\u540E\u91CD\u65B0\u6253\u5F00\u3002", 503);
+  const raw = JSON.parse((0, import_node_fs7.readFileSync)(file2, "utf8")), items = Array.isArray(raw) ? raw : raw.entries;
   const words = external_exports.array(cetWordSchema).max(2e4).parse(items.map((r) => ({ ...r, id: (0, import_node_crypto4.createHash)("sha256").update("cet2016:" + normalize(String(r.term))).digest("hex").slice(0, 24) })));
   if (new Set(words.map((w) => w.id)).size !== words.length) throw Error("Catalog contains duplicate forms");
-  const notesFile = (0, import_node_path6.join)(folder, "learning-notes.json"), notes = {};
-  if ((0, import_node_fs6.existsSync)(notesFile)) {
-    const rows = JSON.parse((0, import_node_fs6.readFileSync)(notesFile, "utf8"));
+  const notesFile = (0, import_node_path7.join)(folder, "learning-notes.json"), notes = {};
+  if ((0, import_node_fs7.existsSync)(notesFile)) {
+    const rows = JSON.parse((0, import_node_fs7.readFileSync)(notesFile, "utf8"));
     for (const note of Array.isArray(rows) ? rows : rows.entries ?? []) notes[normalize(note.term)] = learningNoteSchema.parse(note);
   }
-  const metaFile = ["catalog-metadata.json", "metadata.json", "catalog-meta.json"].map((f) => (0, import_node_path6.join)(folder, f)).find(import_node_fs6.existsSync);
-  const metadata = metaFile ? JSON.parse((0, import_node_fs6.readFileSync)(metaFile, "utf8")) : { officialHeadwordCount: 5418, sourceUrl: "https://cet.neea.edu.cn/res/Home/1704/55b02330ac17274664f06d9d3db8249d.pdf", note: "\u6765\u6E90\u7EDF\u8BA1\u4E0E\u63D0\u53D6\u5BA1\u8BA1\u89C1\u9879\u76EE sources/cet\u3002" };
+  const metaFile = ["catalog-metadata.json", "metadata.json", "catalog-meta.json"].map((f) => (0, import_node_path7.join)(folder, f)).find(import_node_fs7.existsSync);
+  const metadata = metaFile ? JSON.parse((0, import_node_fs7.readFileSync)(metaFile, "utf8")) : { officialHeadwordCount: 5418, sourceUrl: "https://cet.neea.edu.cn/res/Home/1704/55b02330ac17274664f06d9d3db8249d.pdf", note: "\u6765\u6E90\u7EDF\u8BA1\u4E0E\u63D0\u53D6\u5BA1\u8BA1\u89C1\u9879\u76EE sources/cet\u3002" };
   return catalogCache = { words, metadata, notes };
 }
 var enrichmentCache;
 function cetNote(term) {
   if (!enrichmentCache) {
-    const file2 = (0, import_node_path6.join)(process.cwd(), "sources/cet", "enrichment.json");
-    enrichmentCache = (0, import_node_fs6.existsSync)(file2) ? JSON.parse((0, import_node_fs6.readFileSync)(file2, "utf8")) : {};
+    const file2 = (0, import_node_path7.join)(process.cwd(), "sources/cet", "enrichment.json");
+    enrichmentCache = (0, import_node_fs7.existsSync)(file2) ? JSON.parse((0, import_node_fs7.readFileSync)(file2, "utf8")) : {};
   }
   const cache2 = enrichmentCache;
   const entry = cache2[normalize(term)];
-  return entry ? enrichmentEntrySchema.parse(entry) : null;
+  return entry ? { ...enrichmentEntrySchema.parse(entry), wordFamily: cetWordFamily(term) } : null;
 }
 function cetDB() {
   const db = database();
@@ -6990,12 +7019,12 @@ function mutateCet(reduce) {
     }
     const checked = cetStateSchema.parse(next), payload = JSON.stringify(checked);
     if (Buffer.byteLength(payload) > 4e7) throw new LearningError("\u516D\u7EA7\u8BB0\u5F55\u63A5\u8FD1\u5BB9\u91CF\u4E0A\u9650\uFF0C\u8BF7\u5148\u5907\u4EFD\u3002", 413);
-    const folder = (0, import_node_path6.join)(dataDir(), "backups");
-    (0, import_node_fs6.mkdirSync)(folder, { recursive: true, mode: 448 });
-    const file2 = (0, import_node_path6.join)(folder, "cet-" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 13).replace(/:/g, "-") + ".json");
-    if (!(0, import_node_fs6.existsSync)(file2)) {
-      (0, import_node_fs6.writeFileSync)(file2 + ".partial", JSON.stringify(before), { mode: 384 });
-      (0, import_node_fs6.renameSync)(file2 + ".partial", file2);
+    const folder = (0, import_node_path7.join)(dataDir(), "backups");
+    (0, import_node_fs7.mkdirSync)(folder, { recursive: true, mode: 448 });
+    const file2 = (0, import_node_path7.join)(folder, "cet-" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 13).replace(/:/g, "-") + ".json");
+    if (!(0, import_node_fs7.existsSync)(file2)) {
+      (0, import_node_fs7.writeFileSync)(file2 + ".partial", JSON.stringify(before), { mode: 384 });
+      (0, import_node_fs7.renameSync)(file2 + ".partial", file2);
     }
     db.prepare("UPDATE cet_state SET revision=revision+1,payload=? WHERE id=1").run(payload);
     db.exec("COMMIT");
@@ -7018,9 +7047,9 @@ function restoreCet(state, revision, epoch, id, history = []) {
     if (before.revision !== revision || before.state.epoch !== epoch) throw new LearningError("\u5907\u4EFD\u786E\u8BA4\u540E\u6709\u65B0\u7684\u8FDB\u5EA6\uFF0C\u8BF7\u91CD\u65B0\u8F7D\u5165\u518D\u6062\u590D\u3002", 409);
     const ids = new Set(cetCatalog().words.map((w) => w.id));
     if (state.events.some((e) => !ids.has(e.wordId)) || state.sessions.some((s) => s.tasks.some((t) => !ids.has(t.wordId))) || Object.keys(state.personalNotes).some((id2) => !ids.has(id2))) throw new LearningError("\u5907\u4EFD\u542B\u6709\u5F53\u524D\u8BCD\u5E93\u6CA1\u6709\u7684\u8BCD\u6761\uFF0C\u8BF7\u4F7F\u7528\u4E0E\u5907\u4EFD\u5339\u914D\u7684\u8BCD\u5E93\u7248\u672C\u3002");
-    const file2 = (0, import_node_path6.join)(dataDir(), "backups", "cet-before-restore-" + (0, import_node_crypto4.randomUUID)() + ".json");
-    (0, import_node_fs6.mkdirSync)((0, import_node_path6.join)(dataDir(), "backups"), { recursive: true, mode: 448 });
-    (0, import_node_fs6.writeFileSync)(file2, JSON.stringify(before), { mode: 384 });
+    const file2 = (0, import_node_path7.join)(dataDir(), "backups", "cet-before-restore-" + (0, import_node_crypto4.randomUUID)() + ".json");
+    (0, import_node_fs7.mkdirSync)((0, import_node_path7.join)(dataDir(), "backups"), { recursive: true, mode: 448 });
+    (0, import_node_fs7.writeFileSync)(file2, JSON.stringify(before), { mode: 384 });
     for (const item of history) {
       const checked = aiResultSchema.parse(item);
       aiDB().prepare("INSERT OR IGNORE INTO cet_ai_requests VALUES(?,?,?,?)").run(checked.id, "complete", JSON.stringify(checked), checked.createdAt);
@@ -7106,25 +7135,25 @@ __export(route_exports7, {
 });
 
 // server/tokenhub.ts
-var import_node_fs7 = require("node:fs");
-var import_node_path7 = require("node:path");
+var import_node_fs8 = require("node:fs");
+var import_node_path8 = require("node:path");
 var endpoint = "https://tokenhub.tencentmaas.com/v1/chat/completions";
 function keyPath() {
-  return (0, import_node_path7.join)(dataDir(), "tokenhub-private.json");
+  return (0, import_node_path8.join)(dataDir(), "tokenhub-private.json");
 }
 function configured() {
-  return (0, import_node_fs7.existsSync)(keyPath());
+  return (0, import_node_fs8.existsSync)(keyPath());
 }
 function saveTokenhubKey(key) {
   if (!/^sk-[A-Za-z0-9_-]{20,200}$/.test(key)) throw new LearningError("\u8BF7\u586B\u5199\u6709\u6548\u7684 TokenHub API Key\u3002");
   const file2 = keyPath();
-  (0, import_node_fs7.writeFileSync)(file2 + ".partial", JSON.stringify({ apiKey: key }), { mode: 384 });
-  (0, import_node_fs7.chmodSync)(file2 + ".partial", 384);
-  (0, import_node_fs7.renameSync)(file2 + ".partial", file2);
+  (0, import_node_fs8.writeFileSync)(file2 + ".partial", JSON.stringify({ apiKey: key }), { mode: 384 });
+  (0, import_node_fs8.chmodSync)(file2 + ".partial", 384);
+  (0, import_node_fs8.renameSync)(file2 + ".partial", file2);
 }
 function getKey() {
   if (!configured()) throw new LearningError("\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u586B\u5199 TokenHub API Key\u3002");
-  return external_exports.object({ apiKey: external_exports.string() }).parse(JSON.parse((0, import_node_fs7.readFileSync)(keyPath(), "utf8"))).apiKey;
+  return external_exports.object({ apiKey: external_exports.string() }).parse(JSON.parse((0, import_node_fs8.readFileSync)(keyPath(), "utf8"))).apiKey;
 }
 async function callTokenhub(messages, maxTokens = 1800) {
   const key = getKey();
@@ -7412,10 +7441,10 @@ var port = Number(process.env.PORT || 3216);
 var routes = { "/api/notebook": route_exports, "/api/recordings": route_exports2, "/api/backup": route_exports3, "/api/cet": route_exports4, "/api/cet/catalog": route_exports5, "/api/cet/note": route_exports6, "/api/cet/ai": route_exports7, "/api/cet/backup": route_exports8, "/api/auth/login": route_exports9, "/api/auth/logout": route_exports10, "/api/auth/status": route_exports11, "/api/auth/account": route_exports12, "/api/auth/recover": route_exports13 };
 var mime = { html: "text/html; charset=utf-8", rsc: "text/x-component", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", json: "application/json", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", ico: "image/x-icon", woff: "font/woff", woff2: "font/woff2", csv: "text/csv; charset=utf-8", ogg: "audio/ogg", mp3: "audio/mpeg", txt: "text/plain; charset=utf-8" };
 function file(root, relative, immutable = false) {
-  const base3 = (0, import_node_fs8.realpathSync)((0, import_node_path8.resolve)(root)), target = (0, import_node_path8.resolve)(base3, relative);
-  if (!target.startsWith(base3 + import_node_path8.sep) || !(0, import_node_fs8.existsSync)(target) || !(0, import_node_fs8.statSync)(target).isFile()) return null;
-  if (!(0, import_node_fs8.realpathSync)(target).startsWith(base3 + import_node_path8.sep)) return null;
-  const bytes = (0, import_node_fs8.readFileSync)(target), ext = target.split(".").at(-1);
+  const base3 = (0, import_node_fs9.realpathSync)((0, import_node_path9.resolve)(root)), target = (0, import_node_path9.resolve)(base3, relative);
+  if (!target.startsWith(base3 + import_node_path9.sep) || !(0, import_node_fs9.existsSync)(target) || !(0, import_node_fs9.statSync)(target).isFile()) return null;
+  if (!(0, import_node_fs9.realpathSync)(target).startsWith(base3 + import_node_path9.sep)) return null;
+  const bytes = (0, import_node_fs9.readFileSync)(target), ext = target.split(".").at(-1);
   return new Response(bytes, { headers: { "Content-Type": mime[ext] || "application/octet-stream", "Content-Length": String(bytes.length), "Cache-Control": immutable ? "public, max-age=31536000, immutable" : "private, no-store", "X-Content-Type-Options": "nosniff", "Cross-Origin-Resource-Policy": "same-origin" } });
 }
 async function handle(req, res) {

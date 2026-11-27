@@ -1,0 +1,117 @@
+[
+  {
+    "id": "retain-retention",
+    "checkedAt": "2026-11-27",
+    "members": [
+      {"term":"retain","pos":"v.","meaning":"保留；保持；记住","sourceUrl":"https://www.merriam-webster.com/dictionary/retain"},
+      {"term":"retention","pos":"n.","meaning":"保留；保持；记忆保持能力","sourceUrl":"https://www.merriam-webster.com/dictionary/retention"},
+      {"term":"retentive","pos":"adj.","meaning":"能保持的；记性好的","sourceUrl":"https://www.merriam-webster.com/dictionary/retentive"}
+    ],
+    "etymology": [
+      "这一组词可追溯到拉丁语 retinēre（留住、约束）。它由 re- 与 tenēre（握住、持有）构成。retain 经法语进入英语。",
+      "retinēre 的过去分词是 retentus，retent- 就来自这种词干形式。retention 来自拉丁语名词 retentio；retentive 则可追溯到由 retentus 构成的 retentivus。"
+    ],
+    "formNote": "retain 是动词；相关名词 retention 和形容词 retentive 使用 retent- 形式。一起记 retain / retent- 的变化。",
+    "mnemonic": "把知识留在脑子里：retain what you learn；留住知识的能力：memory retention；记性好的：a retentive memory。",
+    "note": "你提到的 retent 也有独立的名词用法，指留存之物，尤其是记在心里的内容。理解 retention 时，先抓住这一组共同的“留住”含义。",
+    "sources": [
+      {"label":"retain · 词源","url":"https://www.merriam-webster.com/dictionary/retain"},
+      {"label":"retention · 词源","url":"https://www.merriam-webster.com/dictionary/retention"},
+      {"label":"retentive · retentus 的来源","url":"https://www.merriam-webster.com/dictionary/retentive"},
+      {"label":"retent · 名词用法","url":"https://www.merriam-webster.com/dictionary/retent"}
+    ]
+  },
+  {
+    "id": "simulate-similar",
+    "checkedAt": "2026-11-27",
+    "members": [
+      {"term":"simulate","pos":"v.","meaning":"模拟；模仿；假装","sourceUrl":"https://www.merriam-webster.com/dictionary/simulate"},
+      {"term":"simulation","pos":"n.","meaning":"模拟；仿真；假装","sourceUrl":"https://www.merriam-webster.com/dictionary/simulation"},
+      {"term":"similar","pos":"adj.","meaning":"相似的；类似的","sourceUrl":"https://www.merriam-webster.com/dictionary/similar"}
+    ],
+    "etymology": [
+      "simulate 来自拉丁语 simulāre（模仿、假装）的过去分词形式；simulāre 又与 similis（相似的）相连。similar 也可追溯到 similis。",
+      "simulation 来自拉丁语 simulatio，是与 simulāre 对应的动作名词。这组词的联系是“相似”与“模仿出相似的效果”。"
+    ],
+    "formNote": "simulate 是动作，simulation 是模拟的过程或活动；similar 描述“相似”这一性质。",
+    "mnemonic": "飞行模拟要让练习接近真实飞行：simulate a flight；练习本身是 a simulation；练习与真实飞行是 similar。",
+    "sources": [
+      {"label":"simulate · 词源","url":"https://www.merriam-webster.com/dictionary/simulate"},
+      {"label":"simulation · 词源","url":"https://www.merriam-webster.com/dictionary/simulation"},
+      {"label":"similar · similis 的来源","url":"https://www.merriam-webster.com/dictionary/similar"}
+    ]
+  },
+  {
+    "id": "receive-reception",
+    "checkedAt": "2026-11-27",
+    "members": [
+      {"term":"receive","pos":"v.","meaning":"收到；接收；接待","sourceUrl":"https://www.merriam-webster.com/dictionary/receive"},
+      {"term":"reception","pos":"n.","meaning":"接待；接待会；接收；反应","sourceUrl":"https://www.merriam-webster.com/dictionary/reception"},
+      {"term":"receptive","pos":"adj.","meaning":"乐于接受的；善于接纳的","sourceUrl":"https://www.merriam-webster.com/dictionary/receptive"}
+    ],
+    "etymology": [
+      "receive 经法语来自拉丁语 recipere，由 re- 与 capere（拿、取）构成。reception 来自拉丁语 receptio，与 recipere 同源。"
+    ],
+    "formNote": "动词 receive 对应名词 reception；receptive 表示愿意接纳。注意 receive / recept- 的词形变化。",
+    "mnemonic": "收到建议用 receive advice；愿意听取新想法用 be receptive to new ideas；给来访者热情接待用 a warm reception。",
+    "sources": [
+      {"label":"receive · 词源","url":"https://www.merriam-webster.com/dictionary/receive"},
+      {"label":"reception · 词源","url":"https://www.merriam-webster.com/dictionary/reception"}
+    ]
+  },
+  {
+    "id": "deceive-deception",
+    "checkedAt": "2026-11-27",
+    "members": [
+      {"term":"deceive","pos":"v.","meaning":"欺骗；使产生错误认识","sourceUrl":"https://www.merriam-webster.com/dictionary/deceive"},
+      {"term":"deception","pos":"n.","meaning":"欺骗；骗局","sourceUrl":"https://www.merriam-webster.com/dictionary/deception"},
+      {"term":"deceptive","pos":"adj.","meaning":"骗人的；容易使人误解的","sourceUrl":"https://www.merriam-webster.com/dictionary/deceptive"}
+    ],
+    "etymology": [
+      "deceive 经法语来自拉丁语 decipere（欺骗），它由 de- 与 capere（拿、取）构成。deception 来自与 decipere 同源的名词 deceptio。"
+    ],
+    "formNote": "deceive 是动词，deception 是名词，deceptive 是形容词。注意 deceive / decept- 的变化；deceive 结尾的 -ive 并不是这里的形容词后缀。",
+    "mnemonic": "一张照片可能 deceive you（骗过你）；这种 deception（欺骗）来自 deceptive lighting（具有迷惑性的光线）。",
+    "sources": [
+      {"label":"deceive · 词源","url":"https://www.merriam-webster.com/dictionary/deceive"},
+      {"label":"deception · 词源","url":"https://www.merriam-webster.com/dictionary/deception"},
+      {"label":"deceptive · 词源关联","url":"https://www.merriam-webster.com/dictionary/deceptive"}
+    ]
+  },
+  {
+    "id": "perceive-perception",
+    "checkedAt": "2026-11-27",
+    "members": [
+      {"term":"perceive","pos":"v.","meaning":"察觉；感知；理解","sourceUrl":"https://www.merriam-webster.com/dictionary/perceive"},
+      {"term":"perception","pos":"n.","meaning":"感知；认识；看法","sourceUrl":"https://www.merriam-webster.com/dictionary/perception"},
+      {"term":"perceptive","pos":"adj.","meaning":"敏锐的；有洞察力的","sourceUrl":"https://www.merriam-webster.com/dictionary/perceptive"}
+    ],
+    "etymology": [
+      "perceive 经法语来自拉丁语 percipere，由 per-（彻底地）与 capere（拿、取）构成。perception 来自拉丁语 perceptio，表示感知的行为，与 percipere 相连。"
+    ],
+    "formNote": "perceive 是动词，perception 是名词，perceptive 描述感知敏锐的人或表现。注意 perceive / percept- 的变化。",
+    "mnemonic": "把“抓住细节”当作联想：perceive a change 是察觉变化；a perceptive friend 是能看出你情绪变化的朋友。",
+    "sources": [
+      {"label":"perceive · 词源","url":"https://www.merriam-webster.com/dictionary/perceive"},
+      {"label":"perception · 词源","url":"https://www.merriam-webster.com/dictionary/perception"}
+    ]
+  },
+  {
+    "id": "maintain-maintenance",
+    "checkedAt": "2026-11-27",
+    "members": [
+      {"term":"maintain","pos":"v.","meaning":"维持；维护；坚持主张","sourceUrl":"https://www.merriam-webster.com/dictionary/maintain"},
+      {"term":"maintenance","pos":"n.","meaning":"维护；保养；维持","sourceUrl":"https://www.merriam-webster.com/dictionary/maintenance"}
+    ],
+    "etymology": [
+      "maintain 经法语 maintenir 来自中世纪拉丁语 manutenēre，更早的表达是 manu tenēre（握在手中）。其中 tenēre 表示“握住、持有”，也见于 retain 的词源。maintenance 经法语来自 maintenir。"
+    ],
+    "formNote": "maintain 是动词，maintenance 是相应的名词。拼写时留意 maintain 中的 -tain 与 maintenance 中的 -ten-。",
+    "mnemonic": "把设备稳稳照看好：maintain the equipment；按时进行的保养是 regular maintenance。",
+    "sources": [
+      {"label":"maintain · 词源","url":"https://www.merriam-webster.com/dictionary/maintain"},
+      {"label":"maintenance · 词源","url":"https://www.merriam-webster.com/dictionary/maintenance"},
+      {"label":"retain · tenēre 的含义","url":"https://www.merriam-webster.com/dictionary/retain"}
+    ]
+  }
+]

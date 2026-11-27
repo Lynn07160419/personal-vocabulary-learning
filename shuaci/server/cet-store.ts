@@ -6,6 +6,7 @@ import {database,dataDir} from './store';
 import {LearningError,normalize} from '../lib/model';
 import {cetWordSchema,cetStateSchema,initialCetState,aiResultSchema,enrichmentEntrySchema,learningNoteSchema,type AiResult,type CetWord,type CetState,type CetAction,type CetSnapshot} from '../lib/cet-model';
 import {applyCetAction,readingFirstQueues} from '../lib/cet-engine';
+import {cetWordFamily} from './cet-word-families';
 let catalogCache:{words:CetWord[];metadata:unknown;notes:Record<string,unknown>}|undefined;
 export function cetCatalog(){
  if(catalogCache)return catalogCache;
@@ -29,7 +30,7 @@ export function cetNote(term:string):unknown{
  }
  const cache=enrichmentCache as Record<string,unknown>;
  const entry=cache[normalize(term)];
- return entry?enrichmentEntrySchema.parse(entry):null;
+ return entry?{...enrichmentEntrySchema.parse(entry),wordFamily:cetWordFamily(term)}:null;
 }
 function cetDB(){const db=database();db.exec('CREATE TABLE IF NOT EXISTS cet_state(id INTEGER PRIMARY KEY CHECK(id=1),revision INTEGER NOT NULL,payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS cet_ai_requests(id TEXT PRIMARY KEY,status TEXT NOT NULL,payload TEXT NOT NULL,created_at TEXT NOT NULL);');if(!db.prepare('SELECT id FROM cet_state WHERE id=1').get())db.prepare('INSERT INTO cet_state VALUES(1,1,?)').run(JSON.stringify(initialCetState()));return db;}
 function readCetRow():CetSnapshot{const row=cetDB().prepare('SELECT revision,payload FROM cet_state WHERE id=1').get() as {revision:number;payload:string};return {revision:row.revision,state:cetStateSchema.parse(JSON.parse(row.payload))};}

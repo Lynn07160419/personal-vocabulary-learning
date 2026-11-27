@@ -1,0 +1,10 @@
+import {spawn} from 'node:child_process';
+import {homedir} from 'node:os';
+import {resolve} from 'node:path';
+const port=process.env.PORT||'3210';if(!/^\d+$/.test(port)||+port<1024||+port>65535)throw Error('PORT 无效');
+const dir=process.env.SHUACI_DATA_DIR||resolve(homedir(),'Library/Application Support/shuaci');
+const env={...process.env,SHUACI_DATA_DIR:dir,SHUACI_ORIGIN:process.env.SHUACI_ORIGIN||'http://127.0.0.1:'+port};
+console.log('刷词数据：'+dir+'\n本地预览：'+env.SHUACI_ORIGIN);
+const dev=process.argv[2]==='dev';
+const child=spawn(process.execPath,['node_modules/next/dist/bin/next',dev?'dev':'start',...(dev?['--webpack']:[]),'--hostname','127.0.0.1','--port',port],{stdio:'inherit',env});
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>child.kill(signal));child.on('exit',code=>process.exit(code??1));

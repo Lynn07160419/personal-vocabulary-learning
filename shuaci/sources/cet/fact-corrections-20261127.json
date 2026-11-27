@@ -1,0 +1,57 @@
+{
+  "abandon": {
+    "his": "经中古英语、盎格鲁法语传入；法语来源与 a bandun（处于某人的支配之下）有关。",
+    "reason": "撤掉 aban- 与 -don 的伪拆分及其拉丁词源说法。",
+    "sourceUrl": "https://www.merriam-webster.com/dictionary/abandon"
+  },
+  "accept": {
+    "his": "经法语传入，追溯到拉丁语 acceptare、accipere；accipere 由 ad- 与 capere（拿取）构成。",
+    "reason": "不把 -cept 同时称作现代英语后缀和词根。",
+    "sourceUrl": "https://www.merriam-webster.com/dictionary/accept"
+  },
+  "deceive": {
+    "his": "经盎格鲁法语 deceivre 传入，追溯到拉丁语 decipere，由 de- 与 capere（拿取）构成。",
+    "tip": "deceive 是动词，表示欺骗。常见形式为 deceived、deceiving。",
+    "reason": "撤掉把 -ive 当作形容词后缀的错误拆词，以及未经核实的起源年代叙述。",
+    "sourceUrl": "https://www.merriam-webster.com/dictionary/deceive"
+  },
+  "receive": {
+    "his": "经中古英语、盎格鲁法语 receivre 传入，追溯到拉丁语 recipere，由 re- 与 capere（拿取）构成。",
+    "reason": "撤掉源自古英语、首次用于宗教，以及反复获取等无依据的词源推断。",
+    "sourceUrl": "https://www.merriam-webster.com/dictionary/receive"
+  },
+  "severity": {
+    "meaning": "严重程度；严厉；苛刻",
+    "pos": "n.",
+    "tip": "severity 表示严重或严厉的程度；与形容词 severe 一起记。",
+    "reason": "补正遗漏的核心义，撤掉与 sever（切断）混淆的拆词。",
+    "sourceUrl": "https://www.merriam-webster.com/dictionary/severity"
+  },
+  "heir": {
+    "forms": "常用名词复数：heirs",
+    "reason": "本词条按常用名词学习，撤掉把 heired、heiring 当作常规学习词形的说明；不声称历史上绝无动词用法。",
+    "sourceUrl": "https://www.merriam-webster.com/dictionary/heir"
+  },
+  "invaluable": {
+    "root": "in-（否定）＋动词 value（估价）＋-able：无法估量其价值，由此表示极宝贵的。",
+    "tip": "常用义是极有价值的、极有帮助的；副词 invaluably 确实存在。",
+    "reason": "纠正不存在副词的绝对说法，并厘清与无价值的区别。",
+    "sourceUrl": "https://www.merriam-webster.com/dictionary/invaluable"
+  },
+  "inhabit": {
+    "his": "经盎格鲁法语、拉丁语传入；拉丁语 inhabitare 由 in- 与 habitare（居住）构成。",
+    "tip": "inhabit 后可直接接居住或栖息的地方。",
+    "reason": "撤掉错误年代，重写生硬的被动句译文。",
+    "sourceUrl": "https://www.merriam-webster.com/dictionary/inhabit"
+  },
+  "understand": {
+    "his": "来自古英语 understandan，其构成与 under 和 standan（站立）有关。",
+    "reason": "删除站在下面看所以理解的无依据语义故事。",
+    "sourceUrl": "https://www.merriam-webster.com/dictionary/understand"
+  },
+  "butterfly": {
+    "forms": "常用名词复数：butterflies",
+    "reason": "撤下未经支持的荷兰语来源故事，以及没有词形变化的错误概括。",
+    "sourceUrl": "https://www.merriam-webster.com/dictionary/butterfly"
+  }
+}

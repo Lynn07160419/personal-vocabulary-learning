@@ -1,0 +1,882 @@
+[
+  {
+    "term": "abandon",
+    "meaningFocus": "v. 放弃（计划、尝试等）",
+    "contextEnglish": "We had to abandon our picnic plans when the rain started.",
+    "contextChinese": "开始下雨后，我们只好放弃野餐计划。",
+    "collocation": "abandon a plan / an attempt",
+    "mnemonic": "助记：想象出门前收起野餐垫：这个计划不做了。这里记的是放弃，不只是暂时停一下。",
+    "confusable": [
+      {
+        "term": "postpone",
+        "distinction": "abandon 是放弃；postpone 是推迟，通常仍打算以后做。"
+      }
+    ]
+  },
+  {
+    "term": "abstract",
+    "meaningFocus": "adj. 抽象的",
+    "contextEnglish": "The idea still feels abstract. Could you give us an example from campus life?",
+    "contextChinese": "这个想法听起来还是很抽象。你能举一个校园生活中的例子吗？",
+    "collocation": "an abstract idea / concept",
+    "mnemonic": "助记：把“公平”放在脑中，再想一想食堂排队。前者是抽象概念，后者是具体例子。",
+    "confusable": [
+      {
+        "term": "concrete",
+        "distinction": "abstract 是抽象的；concrete 作形容词时可指具体的。abstract 作名词还可指论文摘要，本题不考该义。"
+      }
+    ]
+  },
+  {
+    "term": "accommodate",
+    "meaningFocus": "v. 容纳；为……提供空间",
+    "contextEnglish": "The seminar room can accommodate twenty people, so we need a bigger room.",
+    "contextChinese": "这间研讨室能容纳二十人，所以我们需要更大的房间。",
+    "collocation": "accommodate twenty people",
+    "mnemonic": "助记：用教室座位记这个词——来的人有没有地方坐？拼写时留意两个 c、两个 m。",
+    "confusable": [
+      {
+        "term": "adapt",
+        "distinction": "这里 accommodate 是容纳，不是适应。adapt to 是适应；accommodate 也有适应、照顾需求等其他用法，要看句子。"
+      }
+    ]
+  },
+  {
+    "term": "accumulate",
+    "meaningFocus": "v. 积累；逐渐堆积",
+    "contextEnglish": "Unread papers accumulate on my desk whenever deadlines get close.",
+    "contextChinese": "每到临近截止日期，没读完的论文就会在我桌上越堆越多。",
+    "collocation": "accumulate evidence / experience / debt",
+    "mnemonic": "助记：今天一篇，明天两篇，桌上的论文慢慢堆起来。把“逐渐增加”的过程一起记住。",
+    "confusable": [
+      {
+        "term": "collect",
+        "distinction": "collect 常强调收集的动作；accumulate 强调随着时间积少成多，也可不由人主动进行。"
+      }
+    ],
+    "etymology": {
+      "text": "来自拉丁语 accumulare，意为堆积、增加；其中 cumulare 指堆成一堆。",
+      "sourceUrl": "https://www.merriam-webster.com/dictionary/accumulate"
+    }
+  },
+  {
+    "term": "adequate",
+    "meaningFocus": "adj. 足够的；能满足需要的",
+    "contextEnglish": "One small bottle of water isn't adequate for a whole afternoon in the field.",
+    "contextChinese": "只带一小瓶水，不够在野外待一整个下午。",
+    "collocation": "adequate for the task; adequate support",
+    "mnemonic": "助记：把它理解成“够用线”：达到实际需要即可，不等于特别好。",
+    "confusable": [
+      {
+        "term": "excellent",
+        "distinction": "adequate 是足以满足需要；excellent 是优秀的。评价工作时说 adequate，通常没有 excellent 那么高。"
+      }
+    ]
+  },
+  {
+    "term": "adjacent",
+    "meaningFocus": "adj. 邻近的；相邻的",
+    "contextEnglish": "Our tutorial is in the room adjacent to the language lab.",
+    "contextChinese": "我们的辅导课在语言实验室旁边的房间里上。",
+    "collocation": "adjacent to the library",
+    "mnemonic": "助记：在校园地图上给两间挨着的教室画圈，同时记住搭配 adjacent to。",
+    "confusable": [
+      {
+        "term": "nearby",
+        "distinction": "adjacent 通常强调紧挨着或相邻；nearby 只表示附近，距离可以更宽泛。"
+      }
+    ],
+    "etymology": {
+      "text": "可追溯到拉丁语 adjacere，意为位于近旁；由 ad- 与表示躺着、处于某处的 jacere 构成。",
+      "sourceUrl": "https://www.merriam-webster.com/dictionary/adjacent"
+    }
+  },
+  {
+    "term": "advocate",
+    "meaningFocus": "v. 提倡；公开支持",
+    "contextEnglish": "Several student groups advocate keeping the library open later during exams.",
+    "contextChinese": "几个学生团体提倡在考试期间延长图书馆的开放时间。",
+    "collocation": "advocate change; advocate doing something",
+    "mnemonic": "助记：不只是自己喜欢晚关门，还站出来替这个建议发声。",
+    "confusable": [
+      {
+        "term": "advise",
+        "distinction": "advocate 强调提倡某种做法或立场；advise 强调给某人建议，如 advise someone to do something。"
+      }
+    ]
+  },
+  {
+    "term": "ambiguous",
+    "meaningFocus": "adj. 含糊的；可作不止一种解释的",
+    "contextEnglish": "The deadline was ambiguous: did 'Friday night' mean before dinner or before midnight?",
+    "contextChinese": "截止时间说得含糊：“周五晚上”是晚饭前，还是午夜前？",
+    "collocation": "an ambiguous statement / instruction",
+    "mnemonic": "助记：同一句通知，两位同学理解成了两个时间。不是看不清字，而是意思不止一种。",
+    "confusable": [
+      {
+        "term": "vague",
+        "distinction": "ambiguous 常指存在两种或更多解释；vague 常指不具体、细节不足。二者可能同时出现。"
+      }
+    ]
+  },
+  {
+    "term": "analyze",
+    "meaningFocus": "v. 分析",
+    "contextEnglish": "Let's analyze the survey results before we decide what to put in the presentation.",
+    "contextChinese": "先分析问卷结果，再决定汇报里放什么吧。",
+    "collocation": "analyze data / results",
+    "mnemonic": "助记：拿到问卷后，先分组、比较、找规律，再写结论。把这个过程连成一个动作。",
+    "confusable": [
+      {
+        "term": "summarize",
+        "distinction": "analyze 是分析组成、关系或原因；summarize 是概括主要内容。英式拼写 analyse 与 analyze 都可接受。"
+      }
+    ]
+  },
+  {
+    "term": "anticipate",
+    "meaningFocus": "v. 预料；预计",
+    "contextEnglish": "I didn't anticipate such a long queue for the campus shuttle.",
+    "contextChinese": "我没料到坐校园班车要排这么长的队。",
+    "collocation": "anticipate a problem / a delay",
+    "mnemonic": "助记：出发前脑中先过一遍可能发生什么；这里偏偏漏想了排队。",
+    "confusable": [
+      {
+        "term": "participate",
+        "distinction": "anticipate 是预料；participate 是参加，常与 in 连用。两词结尾相像，意思不同。"
+      }
+    ]
+  },
+  {
+    "term": "apparent",
+    "meaningFocus": "adj. 明显的；清楚可见的",
+    "contextEnglish": "It became apparent halfway through the meeting that nobody had read the email.",
+    "contextChinese": "会开到一半时，大家显然都没有读过那封邮件。",
+    "collocation": "it becomes apparent that…",
+    "mnemonic": "助记：一开始还不确定，问了几句后就看明白了。这里是“明显”，不是“表面上的”。",
+    "confusable": [
+      {
+        "term": "apparent（表面上的）",
+        "distinction": "apparent 还可表示表面上如此、未必实际如此，如 an apparent success。要靠语境区分，不能一律翻成明显的。"
+      }
+    ]
+  },
+  {
+    "term": "arbitrary",
+    "meaningFocus": "adj. 任意的；缺乏合理依据的",
+    "contextEnglish": "The rule feels arbitrary: why can we book a room for fifty minutes but not an hour?",
+    "contextChinese": "这条规定让人觉得没什么道理：为什么能订五十分钟，却不能订一小时？",
+    "collocation": "an arbitrary rule / decision",
+    "mnemonic": "助记：追问“为什么这么定”，却找不到一致的理由。记住的是缺乏依据的决定。",
+    "confusable": [
+      {
+        "term": "random",
+        "distinction": "arbitrary 强调由个人意愿或缺乏原则决定；random 强调随机、没有可预测的选择模式。"
+      }
+    ]
+  },
+  {
+    "term": "assess",
+    "meaningFocus": "v. 评估；评定",
+    "contextEnglish": "Our tutor will assess both the final report and how well we worked as a team.",
+    "contextChinese": "导师会同时评估最终报告和我们的团队合作情况。",
+    "collocation": "assess progress / the risk",
+    "mnemonic": "助记：老师拿着评价标准，逐项判断做得怎么样。拼写留意两组 ss。",
+    "confusable": [
+      {
+        "term": "access",
+        "distinction": "assess 是评估；access 作动词是访问、获取，作名词是进入或使用的机会。别把中间的 ss 写成 cc。"
+      }
+    ]
+  },
+  {
+    "term": "assign",
+    "meaningFocus": "v. 分配；指派",
+    "contextEnglish": "Can we assign the tasks now so nobody ends up doing the same thing twice?",
+    "contextChinese": "我们现在把任务分好吧，免得有人重复做同一件事。",
+    "collocation": "assign a task to someone",
+    "mnemonic": "助记：在小组任务清单旁写上每个人的名字——这项由谁负责。",
+    "confusable": [
+      {
+        "term": "assume",
+        "distinction": "assign a task 是给某人分配任务；assume responsibility 是承担责任。"
+      }
+    ]
+  },
+  {
+    "term": "assume",
+    "meaningFocus": "v. 假定；想当然地认为",
+    "contextEnglish": "Don't assume everyone in the group can stay late; some of us have a bus to catch.",
+    "contextChinese": "别想当然地认为组里每个人都能留到很晚；我们有些人还得赶公交。",
+    "collocation": "assume that…; assume responsibility",
+    "mnemonic": "助记：还没问过别人，就把一件事当作真的。这是本句的用法；另一个常见义是承担。",
+    "confusable": [
+      {
+        "term": "confirm",
+        "distinction": "assume 是先当作成立，未必核实；confirm 是经核实后确认。"
+      }
+    ]
+  },
+  {
+    "term": "attain",
+    "meaningFocus": "v. 达到；获得（通常经过努力）",
+    "contextEnglish": "It takes practice to attain the level of accuracy this experiment requires.",
+    "contextChinese": "要达到这个实验要求的准确程度，需要练习。",
+    "collocation": "attain a goal / a high standard",
+    "mnemonic": "助记：把目标想成刻度线，经过练习终于够到了。",
+    "confusable": [
+      {
+        "term": "retain",
+        "distinction": "attain 是达到、获得；retain 是保留、保持已经有的东西。"
+      }
+    ]
+  },
+  {
+    "term": "attribute",
+    "meaningFocus": "v. 把……归因于",
+    "contextEnglish": "I wouldn't attribute the better scores to the app alone; we also studied longer.",
+    "contextChinese": "我不会把成绩提高只归因于这个应用；我们学习的时间也变长了。",
+    "collocation": "attribute A to B",
+    "mnemonic": "助记：写一条原因箭头：成绩提高 ← 学习时间变长。搭配中 A 是结果，B 是你认为的原因。",
+    "confusable": [
+      {
+        "term": "contribute",
+        "distinction": "attribute A to B 是把 A 归因于 B；B contributes to A 是 B 促成了 A。注意句子的方向。"
+      }
+    ]
+  },
+  {
+    "term": "authentic",
+    "meaningFocus": "adj. 真实的；真正的；非伪造的",
+    "contextEnglish": "Before sharing the notice, check whether the account that posted it is authentic.",
+    "contextChinese": "转发通知前，先确认发布它的账号是不是真的。",
+    "collocation": "an authentic document / account",
+    "mnemonic": "助记：看到一张“学校通知”截图，先找真正的发布账号。它强调真伪。",
+    "confusable": [
+      {
+        "term": "accurate",
+        "distinction": "authentic 关注来源或事物是否真实；accurate 关注内容或测量是否准确。真实的账号也可能发出不准确的信息。"
+      }
+    ]
+  },
+  {
+    "term": "beneficial",
+    "meaningFocus": "adj. 有益的；有利的",
+    "contextEnglish": "A short walk after lunch is beneficial to me; I feel less sleepy in class.",
+    "contextChinese": "午饭后走一会儿对我有好处；上课时我没那么困了。",
+    "collocation": "be beneficial to someone / something",
+    "mnemonic": "助记：先想到名词 benefit（益处），再把整句连起来记成“对……有益”。这是词形联想。",
+    "confusable": [
+      {
+        "term": "beneficent",
+        "distinction": "beneficial 是有益的；beneficent 指行善的、仁慈的，常形容人或行为。"
+      }
+    ]
+  },
+  {
+    "term": "coherent",
+    "meaningFocus": "adj. 连贯的；条理清楚的",
+    "contextEnglish": "You have good examples, but the essay needs a more coherent argument.",
+    "contextChinese": "你的例子不错，但文章的论证还需要更连贯。",
+    "collocation": "a coherent argument / explanation",
+    "mnemonic": "助记：每一段都回答上一段留下的问题，读者能顺着思路走下去。",
+    "confusable": [
+      {
+        "term": "consistent",
+        "distinction": "coherent 强调各部分连成清楚的整体；consistent 强调前后相符、不矛盾或表现稳定。"
+      }
+    ],
+    "etymology": {
+      "text": "可追溯到拉丁语 cohaerens，含相接、相连之意，是 cohaerere 的分词形式。",
+      "sourceUrl": "https://www.merriam-webster.com/dictionary/coherent"
+    }
+  },
+  {
+    "term": "coincide",
+    "meaningFocus": "v. 同时发生；时间重合",
+    "contextEnglish": "My lab hours coincide with the only workshop I wanted to attend.",
+    "contextChinese": "我的实验课时间，正好和唯一想参加的工作坊撞上了。",
+    "collocation": "coincide with an event",
+    "mnemonic": "助记：打开日历，两件事落在同一段时间上。把介词 with 一起记。",
+    "confusable": [
+      {
+        "term": "collide",
+        "distinction": "coincide 是时间或意见等重合、一致；collide 主要指碰撞，也可指利益或意见冲突。"
+      }
+    ]
+  },
+  {
+    "term": "compensate",
+    "meaningFocus": "v. 补偿；弥补",
+    "contextEnglish": "A free coffee won't compensate for losing a whole morning to a booking error.",
+    "contextChinese": "因为预约错误白白耗掉一上午，一杯免费咖啡可弥补不了。",
+    "collocation": "compensate for a loss; compensate someone for something",
+    "mnemonic": "助记：一边是损失，一边是补偿，想象天平能不能重新平衡。",
+    "confusable": [
+      {
+        "term": "compliment",
+        "distinction": "compensate 是补偿；compliment 是赞美。感谢或夸奖一个人，不等于补偿他的损失。"
+      }
+    ],
+    "etymology": {
+      "text": "来自拉丁语 compensare，含平衡、弥补之意；其中 pensare 与称量有关。",
+      "sourceUrl": "https://www.merriam-webster.com/dictionary/compensate"
+    }
+  },
+  {
+    "term": "comprehensive",
+    "meaningFocus": "adj. 全面的；详尽的",
+    "contextEnglish": "The guide is comprehensive, but I only need the section on applying for a room.",
+    "contextChinese": "这份指南很全面，但我只需要申请房间的那一部分。",
+    "collocation": "a comprehensive guide / review",
+    "mnemonic": "助记：翻开一本办事指南，从申请到退费都讲到了——覆盖得全面。",
+    "confusable": [
+      {
+        "term": "comprehensible",
+        "distinction": "comprehensive 是内容全面；comprehensible 是容易理解。一本书可能很全面，却不好懂。"
+      }
+    ]
+  },
+  {
+    "term": "compromise",
+    "meaningFocus": "n. 妥协；折中方案",
+    "contextEnglish": "We reached a compromise: rehearse on Friday, but finish before seven.",
+    "contextChinese": "我们达成了折中方案：周五排练，但七点前结束。",
+    "collocation": "reach a compromise; compromise on something",
+    "mnemonic": "助记：一方想排练，一方想早点走，最后各让一步。另需留意：作动词时也可表示危及。",
+    "confusable": [
+      {
+        "term": "consensus",
+        "distinction": "compromise 常包含各方让步；consensus 是广泛的一致意见，不一定强调让步过程。"
+      }
+    ]
+  },
+  {
+    "term": "conceal",
+    "meaningFocus": "v. 隐藏；隐瞒",
+    "contextEnglish": "Changing the chart's scale can conceal how small the difference really is.",
+    "contextChinese": "改变图表的刻度，可能会掩盖实际差异很小这一点。",
+    "collocation": "conceal the truth / evidence",
+    "mnemonic": "助记：把该让人看到的部分挡住了；既能藏东西，也能隐瞒信息。",
+    "confusable": [
+      {
+        "term": "reveal",
+        "distinction": "conceal 是遮住、隐藏；reveal 是揭示、显露，方向相反。"
+      }
+    ]
+  },
+  {
+    "term": "concrete",
+    "meaningFocus": "adj. 具体的；明确的",
+    "contextEnglish": "Could you give me one concrete example of what you want changed?",
+    "contextChinese": "你能具体举个例子，说说想改什么吗？",
+    "collocation": "a concrete example / proposal",
+    "mnemonic": "助记：把“做得更好”改成“把截止日期写在首页”，就从笼统要求变成具体建议。",
+    "confusable": [
+      {
+        "term": "abstract",
+        "distinction": "concrete 是具体可指明的；abstract 是抽象的。concrete 作名词还可指混凝土，本题考形容词。"
+      }
+    ]
+  },
+  {
+    "term": "consent",
+    "meaningFocus": "n. 同意；许可",
+    "contextEnglish": "Please get everyone's consent before posting the group photo online.",
+    "contextChinese": "把合照发到网上之前，请先征得每个人的同意。",
+    "collocation": "give / obtain consent; consent to something",
+    "mnemonic": "助记：照片拍好了，还要逐个问一句“可以发吗”。没有反对声，不等于已经同意。",
+    "confusable": [
+      {
+        "term": "consensus",
+        "distinction": "consent 是对某件事的同意或许可，可来自一个人；consensus 是群体中的普遍一致意见。"
+      }
+    ],
+    "etymology": {
+      "text": "动词可追溯到拉丁语 consentire，含共同感受、意见一致之意；其中 sentire 表示感知、感觉。",
+      "sourceUrl": "https://www.merriam-webster.com/dictionary/consent"
+    }
+  },
+  {
+    "term": "considerable",
+    "meaningFocus": "adj. 相当大的；可观的",
+    "contextEnglish": "Collecting the interviews took a considerable amount of time.",
+    "contextChinese": "收集这些访谈花了相当多的时间。",
+    "collocation": "a considerable amount of time / effort",
+    "mnemonic": "助记：看着排得满满的访谈日程，感叹“这可花了不少时间”。重点是数量或程度大。",
+    "confusable": [
+      {
+        "term": "considerate",
+        "distinction": "considerable 是相当大的；considerate 是体贴的。a considerate roommate 是体贴的室友。"
+      }
+    ]
+  },
+  {
+    "term": "consistent",
+    "meaningFocus": "adj. 一致的；相符的",
+    "contextEnglish": "The interview answers are consistent with what we saw during the observation.",
+    "contextChinese": "访谈回答与我们观察到的情况相符。",
+    "collocation": "be consistent with the evidence",
+    "mnemonic": "助记：把两份材料并排放，关键内容对得上。记住 consistent with。",
+    "confusable": [
+      {
+        "term": "constant",
+        "distinction": "consistent 强调相符或表现稳定；constant 强调持续不断或数值不变。"
+      }
+    ]
+  },
+  {
+    "term": "constitute",
+    "meaningFocus": "v. 构成；组成",
+    "contextEnglish": "First-year students constitute nearly half of our volunteer team.",
+    "contextChinese": "我们志愿者团队中，大一学生占了将近一半。",
+    "collocation": "constitute a majority / a large proportion",
+    "mnemonic": "助记：在人数饼图里涂出大一学生那一块——这些人构成整体的一部分。",
+    "confusable": [
+      {
+        "term": "consist",
+        "distinction": "A constitutes part of B 是 A 构成 B 的一部分；B consists of A and C 是 B 由 A 和 C 组成。consist of 的主语是整体。"
+      }
+    ]
+  },
+  {
+    "term": "constrain",
+    "meaningFocus": "v. 限制；约束",
+    "contextEnglish": "Limited funds constrain what the club can offer, so we're starting with two workshops.",
+    "contextChinese": "经费有限，社团能提供的活动也受到限制，所以我们先办两场工作坊。",
+    "collocation": "constrain spending; be constrained by time / money",
+    "mnemonic": "助记：想做的事情列了一整页，但预算给它画了边界。",
+    "confusable": [
+      {
+        "term": "restrain",
+        "distinction": "constrain 常指条件限制了选择或行动空间；restrain 常指阻止行动，或克制某种冲动、情绪。两词有重叠。"
+      }
+    ]
+  },
+  {
+    "term": "contradict",
+    "meaningFocus": "v. 与……矛盾；反驳",
+    "contextEnglish": "These results contradict our first explanation, so we need to look again.",
+    "contextChinese": "这些结果与我们最初的解释矛盾，所以得重新看看。",
+    "collocation": "contradict the evidence / a statement",
+    "mnemonic": "助记：你说“越多越好”，数据却显示相反。把两个不能同时成立的说法放在一起。",
+    "confusable": [
+      {
+        "term": "contrast",
+        "distinction": "contradict 指相互矛盾或反驳；contrast 指对比差异。有差异不一定构成矛盾。"
+      }
+    ],
+    "etymology": {
+      "text": "来自拉丁语 contradicere，含反对、说相反的话之意；contra 表示反对，dicere 表示说。",
+      "sourceUrl": "https://www.merriam-webster.com/dictionary/contradict"
+    }
+  },
+  {
+    "term": "conventional",
+    "meaningFocus": "adj. 传统的；常规的",
+    "contextEnglish": "Instead of a conventional lecture, we spent the class comparing real news reports.",
+    "contextChinese": "这节课没有采用常规讲授，而是让我们比较真实的新闻报道。",
+    "collocation": "a conventional approach / method",
+    "mnemonic": "助记：想到大家熟悉、一直这么做的那套方法。常规不自动等于不好。",
+    "confusable": [
+      {
+        "term": "convenient",
+        "distinction": "conventional 是传统的、常规的；convenient 是方便的。拼写相近，意义无此对应。"
+      }
+    ]
+  },
+  {
+    "term": "convert",
+    "meaningFocus": "v. 转换；转变",
+    "contextEnglish": "Could you convert the document to a PDF before you send it?",
+    "contextChinese": "你能先把文档转成 PDF 再发吗？",
+    "collocation": "convert A into / to B",
+    "mnemonic": "助记：同一份内容，从文档格式变成 PDF。一起记住从 A 转成 B 的方向。",
+    "confusable": [
+      {
+        "term": "converse",
+        "distinction": "convert 是转换；converse 作动词是交谈。不要只看开头 conve- 就认词。"
+      }
+    ]
+  },
+  {
+    "term": "convey",
+    "meaningFocus": "v. 传达；表达",
+    "contextEnglish": "The photo doesn't convey how crowded the station was that evening.",
+    "contextChinese": "这张照片没能表现出那天晚上车站有多挤。",
+    "collocation": "convey a message / an idea / a feeling",
+    "mnemonic": "助记：你当时的感受，能不能借照片传到别人那里？重点是意思或感受被传达出去。",
+    "confusable": [
+      {
+        "term": "convince",
+        "distinction": "convey 是传达信息；convince 是使某人相信或信服。传达了，不代表对方就信了。"
+      }
+    ]
+  },
+  {
+    "term": "crucial",
+    "meaningFocus": "adj. 至关重要的；关键的",
+    "contextEnglish": "It's crucial to back up the recordings before we lend out the recorder.",
+    "contextChinese": "把录音机借出去之前，备份录音至关重要。",
+    "collocation": "crucial to success; play a crucial role",
+    "mnemonic": "助记：漏掉这一步，前面的访谈可能全没了。用“缺了会影响成败”来记关键程度。",
+    "confusable": [
+      {
+        "term": "casual",
+        "distinction": "crucial 是关键的；casual 是随意的、非正式的。不要因字形略像而混淆。"
+      }
+    ]
+  },
+  {
+    "term": "decline",
+    "meaningFocus": "v. 婉拒；谢绝",
+    "contextEnglish": "I had to decline the invitation because my exam was the next morning.",
+    "contextChinese": "因为第二天早上有考试，我只好婉拒邀请。",
+    "collocation": "decline an invitation / offer",
+    "mnemonic": "助记：朋友邀你出去，你礼貌地说“这次真不行”。别把这个语境译成下降。",
+    "confusable": [
+      {
+        "term": "decline（下降）",
+        "distinction": "decline 也常表示下降、衰退，如 sales decline。本题有 invitation，考的是婉拒；同一词要分语境。"
+      }
+    ]
+  },
+  {
+    "term": "deduce",
+    "meaningFocus": "v. 推断；演绎出",
+    "contextEnglish": "From the booking times, we can deduce that the room was empty after four.",
+    "contextChinese": "根据预约时间，我们可以推断四点以后房间是空的。",
+    "collocation": "deduce something from the evidence",
+    "mnemonic": "助记：不是凭空猜，而是沿着已有信息一步步推出结论。记住 from 后面接依据。",
+    "confusable": [
+      {
+        "term": "guess",
+        "distinction": "deduce 强调依据已知信息进行推理；guess 可以在依据很少时作猜测。"
+      }
+    ],
+    "etymology": {
+      "text": "来自拉丁语 deducere，字面义为引走、带离；由 de- 与表示引领的 ducere 构成。",
+      "sourceUrl": "https://www.merriam-webster.com/dictionary/deduce"
+    }
+  },
+  {
+    "term": "derive",
+    "meaningFocus": "v. 从……获得；源自",
+    "contextEnglish": "Many students derive a sense of belonging from the societies they join.",
+    "contextChinese": "许多学生从自己参加的社团中获得归属感。",
+    "collocation": "derive something from something",
+    "mnemonic": "助记：问“这份感受从哪里来”，再把来源放到 from 后面。",
+    "confusable": [
+      {
+        "term": "deprive",
+        "distinction": "derive A from B 是从 B 获得 A；deprive someone of something 是剥夺某人某物。获得与失去方向相反。"
+      }
+    ],
+    "etymology": {
+      "text": "可追溯到拉丁语 derivare，字面指把水引出；其中 rivus 表示溪流。",
+      "sourceUrl": "https://www.merriam-webster.com/dictionary/derive"
+    }
+  },
+  {
+    "term": "diminish",
+    "meaningFocus": "v. 减少；减弱",
+    "contextEnglish": "My doubts began to diminish after we tried the new system for a week.",
+    "contextChinese": "试用新系统一周后，我的疑虑开始减少。",
+    "collocation": "diminish in importance; diminish the impact",
+    "mnemonic": "助记：心里的问号从一大串慢慢变少。它可以形容数量、强度或重要性变小。",
+    "confusable": [
+      {
+        "term": "eliminate",
+        "distinction": "diminish 是减少或减弱，不一定归零；eliminate 是消除、排除。"
+      }
+    ]
+  },
+  {
+    "term": "distinguish",
+    "meaningFocus": "v. 区分；辨别",
+    "contextEnglish": "It's hard to distinguish the two speakers on this recording because their voices overlap.",
+    "contextChinese": "这段录音里两个人同时说话，很难分辨各自的声音。",
+    "collocation": "distinguish A from B; distinguish between A and B",
+    "mnemonic": "助记：听录音时给两位说话人分不同颜色，确认哪句是谁说的。",
+    "confusable": [
+      {
+        "term": "extinguish",
+        "distinction": "distinguish 是辨别；extinguish 是熄灭，如 extinguish a fire。注意开头不同。"
+      }
+    ]
+  },
+  {
+    "term": "diverse",
+    "meaningFocus": "adj. 多种多样的；不同的",
+    "contextEnglish": "We need a more diverse sample; everyone we've interviewed so far studies medicine.",
+    "contextChinese": "我们需要更多样的样本；到现在为止采访的全是医学生。",
+    "collocation": "a diverse group; diverse backgrounds",
+    "mnemonic": "助记：把同专业的一排头像，换成来自不同专业和背景的人。",
+    "confusable": [
+      {
+        "term": "adverse",
+        "distinction": "diverse 是多样的；adverse 是不利的，如 adverse effects。"
+      }
+    ]
+  },
+  {
+    "term": "efficient",
+    "meaningFocus": "adj. 效率高的；少浪费时间或资源的",
+    "contextEnglish": "Dividing the reading list made our group work more efficient.",
+    "contextChinese": "分工阅读文献后，我们小组做事的效率更高了。",
+    "collocation": "an efficient method / system",
+    "mnemonic": "助记：同样完成任务，花的时间和力气更少。别只问有没有效果，还要问用了多少资源。",
+    "confusable": [
+      {
+        "term": "effective",
+        "distinction": "effective 是能达到预期效果；efficient 是以较少浪费完成事情。一个办法可以有效，但耗时很多。"
+      }
+    ]
+  },
+  {
+    "term": "eliminate",
+    "meaningFocus": "v. 排除；消除",
+    "contextEnglish": "Checking the IDs should eliminate duplicate responses from the survey data.",
+    "contextChinese": "核对编号应该能从问卷数据中剔除重复回答。",
+    "collocation": "eliminate errors / duplicates / a possibility",
+    "mnemonic": "助记：找出重复的一行，再把它从数据里移除。这里不是仅仅减少一点。",
+    "confusable": [
+      {
+        "term": "illuminate",
+        "distinction": "eliminate 是消除；illuminate 是照亮，也可指阐明。两词后半部分相像。"
+      }
+    ]
+  },
+  {
+    "term": "emerge",
+    "meaningFocus": "v. 出现；逐渐显现",
+    "contextEnglish": "A pattern began to emerge once we put all the interviews side by side.",
+    "contextChinese": "把所有访谈放在一起比较后，一个规律开始显现出来。",
+    "collocation": "a pattern emerges; emerge from something",
+    "mnemonic": "助记：单看一份记录看不出来，拼在一起，规律才慢慢露出来。",
+    "confusable": [
+      {
+        "term": "immerse",
+        "distinction": "emerge 是出现、浮现；immerse 是使浸入，常见 immerse yourself in something 表示沉浸其中。"
+      }
+    ]
+  },
+  {
+    "term": "empirical",
+    "meaningFocus": "adj. 以观察或实验为依据的；实证的",
+    "contextEnglish": "The idea sounds reasonable, but we still need empirical evidence from actual users.",
+    "contextChinese": "这个想法听起来合理，但我们仍需要来自真实用户的实证证据。",
+    "collocation": "empirical evidence / research / data",
+    "mnemonic": "助记：把“我觉得会这样”换成“观察和测量显示这样”。这里强调证据来自实际观察或实验。",
+    "confusable": [
+      {
+        "term": "theoretical",
+        "distinction": "empirical 强调观察或实验所得；theoretical 强调理论层面的推演。实证研究也可以由理论指导。"
+      }
+    ],
+    "etymology": {
+      "text": "由 empiric 加 -al 构成，可追溯到希腊语 empeirikos，含有经验的、依据观察之意。",
+      "sourceUrl": "https://www.merriam-webster.com/dictionary/empirical"
+    }
+  },
+  {
+    "term": "enhance",
+    "meaningFocus": "v. 提高；增强",
+    "contextEnglish": "Clearer labels would enhance the usefulness of this map.",
+    "contextChinese": "把标注写得更清楚，会提高这张地图的实用性。",
+    "collocation": "enhance understanding / performance / the quality",
+    "mnemonic": "助记：东西已经有了，再让它更好用、更有效。想象模糊的地图标注被改清楚。",
+    "confusable": [
+      {
+        "term": "enlarge",
+        "distinction": "enhance 常指提高质量、价值或效果；enlarge 主要指扩大尺寸或范围。把地图放大未必能提高它的实用性。"
+      }
+    ]
+  },
+  {
+    "term": "establish",
+    "meaningFocus": "v. 建立；设立",
+    "contextEnglish": "We want to establish a regular time for the group to meet.",
+    "contextChinese": "我们想给小组确定一个固定的碰面时间。",
+    "collocation": "establish a routine / a system / a relationship",
+    "mnemonic": "助记：不再每次临时找时间，而是把一个固定安排建起来。另一个常见义是查明、证实。",
+    "confusable": [
+      {
+        "term": "maintain",
+        "distinction": "establish 是建立、确立；maintain 是让已建立的事物继续保持下去。"
+      }
+    ]
+  },
+  {
+    "term": "evident",
+    "meaningFocus": "adj. 明显的；清楚的",
+    "contextEnglish": "The difference was evident even before we calculated the averages.",
+    "contextChinese": "还没算平均值，差异就已经很明显了。",
+    "collocation": "it is evident that…; become evident",
+    "mnemonic": "助记：看到两组数据，不用细算也能看出差别。把形容词与 evidence（证据）作词形联想。",
+    "confusable": [
+      {
+        "term": "evidence",
+        "distinction": "evident 是形容词，意为明显的；evidence 是名词，意为证据。不能说 an evident 来表示一份证据。"
+      }
+    ]
+  },
+  {
+    "term": "facilitate",
+    "meaningFocus": "v. 使更容易；促进",
+    "contextEnglish": "A shared calendar should facilitate planning, though someone still has to update it.",
+    "contextChinese": "共享日历应该能让安排事情更方便，不过仍得有人更新它。",
+    "collocation": "facilitate communication / learning / access",
+    "mnemonic": "助记：把原本要来回问好几遍的时间放到一处，事情更容易办了。它不表示替你完成一切。",
+    "confusable": [
+      {
+        "term": "accelerate",
+        "distinction": "facilitate 是使事情更容易进行；accelerate 是使速度加快。方便可能带来提速，但重点不同。"
+      }
+    ]
+  },
+  {
+    "term": "feasible",
+    "meaningFocus": "adj. 可行的；办得到的",
+    "contextEnglish": "Interviewing fifty people by tomorrow isn't feasible with just two of us.",
+    "contextChinese": "只有我们两个人，明天之前采访五十个人不太可行。",
+    "collocation": "a feasible plan / solution",
+    "mnemonic": "助记：把人数、时间、经费摆出来，再问“现实里能做成吗”。",
+    "confusable": [
+      {
+        "term": "plausible",
+        "distinction": "feasible 是实际可行；plausible 是听起来有道理、可信。一个解释可信，不代表某项计划可执行。"
+      }
+    ]
+  },
+  {
+    "term": "fluctuate",
+    "meaningFocus": "v. 波动；起伏不定",
+    "contextEnglish": "Attendance tends to fluctuate when the sessions aren't held at a fixed time.",
+    "contextChinese": "活动时间不固定时，参加人数往往忽多忽少。",
+    "collocation": "prices / demand fluctuate; fluctuate between A and B",
+    "mnemonic": "助记：画一条上下起伏的线，而不是一直往下的斜线。",
+    "confusable": [
+      {
+        "term": "decline",
+        "distinction": "fluctuate 是上下波动；decline 表示总体下降。波动不一定意味着长期下降。"
+      }
+    ]
+  },
+  {
+    "term": "hypothesis",
+    "meaningFocus": "n. 假设；待检验的解释",
+    "contextEnglish": "Our hypothesis is that students use the stairs more when the lift is crowded.",
+    "contextChinese": "我们的假设是：电梯拥挤时，学生更常走楼梯。",
+    "collocation": "form / test / support a hypothesis",
+    "mnemonic": "助记：先写下一个能用观察检验的解释，再去收数据。提出它不等于已经证实它。",
+    "confusable": [
+      {
+        "term": "theory",
+        "distinction": "hypothesis 通常是待检验的具体假设；科学语境中的 theory 可指解释一类现象的系统理论，不能简单等同于随便猜测。"
+      }
+    ],
+    "etymology": {
+      "text": "来自希腊语，与 hypotithenai 有关，含放在下面、假定之意，由 hypo- 与表示放置的 tithenai 构成。",
+      "sourceUrl": "https://www.merriam-webster.com/dictionary/hypothesis"
+    }
+  },
+  {
+    "term": "imply",
+    "meaningFocus": "v. 暗示；意味着",
+    "contextEnglish": "A high response rate doesn't necessarily imply that the sample is representative.",
+    "contextChinese": "回复率高，不一定意味着样本具有代表性。",
+    "collocation": "imply that…; imply a connection",
+    "mnemonic": "助记：一句话没有明说的意思，或一项事实可能带出的含义。先问“它意味着什么”。",
+    "confusable": [
+      {
+        "term": "infer",
+        "distinction": "imply 从说话者、信息或证据这一侧表示暗示；infer 从理解者这一侧表示推断。The message implies; the reader infers. 是用法对照。"
+      }
+    ]
+  },
+  {
+    "term": "inevitable",
+    "meaningFocus": "adj. 不可避免的；必然发生的",
+    "contextEnglish": "With only one printer and thirty people waiting, a delay was inevitable.",
+    "contextChinese": "只有一台打印机，却有三十个人在等，耽搁是不可避免的。",
+    "collocation": "an inevitable consequence / delay",
+    "mnemonic": "助记：把眼前条件排一排，就知道这个结果躲不过去。它比“很可能”更强。",
+    "confusable": [
+      {
+        "term": "likely",
+        "distinction": "likely 是很可能发生；inevitable 是不可避免。写作时别把概率较高夸大成必然。"
+      }
+    ]
+  },
+  {
+    "term": "justify",
+    "meaningFocus": "v. 证明……合理；为……提供正当理由",
+    "contextEnglish": "How would you justify spending half the club's budget on one event?",
+    "contextChinese": "把社团一半的预算用在一场活动上，你会怎样说明这样做的合理性？",
+    "collocation": "justify a decision / the cost; justify doing something",
+    "mnemonic": "助记：不只回答“发生了什么”，还要拿出理由回答“为什么这样做是合理的”。",
+    "confusable": [
+      {
+        "term": "explain",
+        "distinction": "explain 是解释；justify 是说明合理性或正当性。解释某人为何做了某事，不等于替那件事辩护。"
+      }
+    ]
+  },
+  {
+    "term": "maintain",
+    "meaningFocus": "v. 保持；维持",
+    "contextEnglish": "It's easier to maintain a study routine when I leave my phone in another room.",
+    "contextChinese": "把手机放在另一个房间时，我更容易保持学习习惯。",
+    "collocation": "maintain a routine / a balance / standards",
+    "mnemonic": "助记：已经开始的习惯，今天明天接着做，让它持续下去。",
+    "confusable": [
+      {
+        "term": "attain",
+        "distinction": "attain 是达到某个水平；maintain 是把这个水平维持住。maintain 还可指维修或坚持主张，要看宾语。"
+      }
+    ]
+  },
+  {
+    "term": "perceive",
+    "meaningFocus": "v. 察觉；看待；理解为",
+    "contextEnglish": "Students may perceive the new attendance rule as a sign that the department doesn't trust them.",
+    "contextChinese": "学生可能把新的考勤规定看作院系不信任他们的表现。",
+    "collocation": "perceive A as B; perceive a difference",
+    "mnemonic": "助记：同一条规定，管理者和学生可能“看成”不同的东西。重点是人怎样感知和理解。",
+    "confusable": [
+      {
+        "term": "receive",
+        "distinction": "perceive 是感知、察觉或理解；receive 是收到、接待。收到通知不等于对它有某种理解。"
+      }
+    ]
+  },
+  {
+    "term": "substantial",
+    "meaningFocus": "adj. 大量的；相当大的",
+    "contextEnglish": "Switching to digital forms saved us a substantial amount of printing.",
+    "contextChinese": "改用电子表单后，我们省下了相当多的打印量。",
+    "collocation": "a substantial amount / increase / saving",
+    "mnemonic": "助记：原来一大摞要打印的纸，现在不用了。这里强调数量可观，不是少一点点。",
+    "confusable": [
+      {
+        "term": "subtle",
+        "distinction": "substantial 在这里是数量或程度相当大的；subtle 是细微、不易察觉的。substantial 还有实质性的等义，依语境判断。"
+      }
+    ]
+  },
+  {
+    "term": "sustainable",
+    "meaningFocus": "adj. 可持续的；能够长期维持的",
+    "contextEnglish": "Studying until two every night isn't a sustainable plan for me.",
+    "contextChinese": "每天都学到凌晨两点，对我来说不是能长期坚持的计划。",
+    "collocation": "a sustainable pace / approach; sustainable development",
+    "mnemonic": "助记：不是只看今天能撑多久，还要问这样的节奏下周能不能继续。环境语境中也常表示可持续的。",
+    "confusable": [
+      {
+        "term": "sustained",
+        "distinction": "sustainable 是具备长期维持的可能；sustained 是已经持续了一段时间或保持着的，如 sustained effort。"
+      }
+    ]
+  }
+]

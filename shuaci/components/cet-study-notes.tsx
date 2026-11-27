@@ -1,0 +1,52 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {appFetch} from '@/lib/paths';
+import {enrichmentEntrySchema,type EnrichmentEntry,type CetWord,type LearningNote} from '@/lib/cet-model';
+import {normalize} from '@/lib/model';
+
+const cache=new Map<string,EnrichmentEntry|null>();
+export function CetStudyNotes({word,note,compact=false,askDisabled,onAsk}:{word:CetWord;note?:LearningNote;compact?:boolean;askDisabled:boolean;onAsk:()=>void}){
+ const key=normalize(word.term),[extra,setExtra]=useState(cache.get(key)),[failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0);
+ useEffect(()=>{
+  setFailed(false);
+  if(cache.has(key)){setExtra(cache.get(key)??null);return;}
+  let live=true;setExtra(undefined);
+  appFetch('/api/cet/note?term='+encodeURIComponent(key),{signal:AbortSignal.timeout(20000)})
+   .then(async r=>{if(!r.ok)throw Error('note');const d=await r.json();const value=d.enrichment?enrichmentEntrySchema.parse(d.enrichment):null;cache.set(key,value);if(live)setExtra(value);})
+   .catch(()=>{if(live)setFailed(true);});
+  return()=>{live=false;};
+ },[key,attempt]);
+ const reviewed=extra?.review;
+ const ex=reviewed?.examples==='reviewed'?extra?.ex??[]:[];
+ const main=note?{en:note.contextEnglish,zh:note.contextChinese}:ex[0];
+ const more=ex.filter(x=>x.en!==main?.en);
+ const fact=(field:'root'|'his'|'tip'|'forms')=>reviewed?.sources[field]?extra?.[field]:'';
+ const collocation=note?.collocation||(reviewed?extra?.col:'');
+ const mnemonic=note?.mnemonic||(reviewed?extra?.mne:'');
+ const details=<>
+  {(!compact||mnemonic)&&fact('tip')&&<p><b>用法提示</b> {fact('tip')}</p>}
+  {fact('root')&&<p><b>构词</b> {fact('root')}</p>}
+  {(note?.etymology||fact('his'))&&<p><b>词源</b> {note?.etymology?.text||fact('his')}</p>}
+  {(!compact||main)&&fact('forms')&&<p><b>常见词形</b> {fact('forms')}</p>}
+  {!!note?.confusable.length&&<div><h3>易混对照</h3>{note.confusable.map(c=><p key={c.term}><b>{c.term}</b>：{c.distinction}</p>)}</div>}
+  {more.map((x,i)=><blockquote key={i}>{x.en}<span>{x.zh}</span></blockquote>)}
+  <details className="cet-source"><summary>内容来源</summary>
+   <p>例句为编辑核对的学习例句；助记为情境联想。未经核实的补充词源和例句已暂时撤下。</p>
+   {!main&&<p>这个词的补充语境尚待核对；先按词条释义学习。</p>}
+   {note?.etymology&&<p><a href={note.etymology.sourceUrl} target="_blank" rel="noreferrer">词源：Merriam-Webster</a></p>}
+   {reviewed&&Object.entries(reviewed.sources).filter(([field])=>!(field==='his'&&note?.etymology)).map(([field,url])=><p key={field}><a href={url} target="_blank" rel="noreferrer">{({root:'构词',his:'词源',tip:'用法',forms:'词形'} as Record<string,string>)[field]||field}：{url.includes('ECDICT')?'ECDICT 词形数据':'Merriam-Webster'}</a></p>)}
+  </details>
+  <button className="text-button" disabled={askDisabled} onClick={onAsk}>请教练讲解 {word.term}</button>
+  <small>AI 讲解由 TokenHub 生成，按 API 用量计费。</small>
+ </>;
+ return <div className="cet-notes">
+  {main&&<blockquote>{main.en}<span>{main.zh}</span></blockquote>}
+  {collocation&&<p><b>一起记</b> {collocation}</p>}
+  {mnemonic&&<p>{mnemonic}</p>}
+  {compact&&!mnemonic&&fact('tip')&&<p><b>记住这一点</b> {fact('tip')}</p>}
+  {compact&&!main&&fact('forms')&&<p><b>常见词形</b> {fact('forms')}</p>}
+  {!main&&!failed&&extra===undefined&&<p className="muted" role="status">正在读取讲解…</p>}
+  {failed&&<p role="status">讲解暂未加载。<button className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试讲解</button></p>}
+  {compact?<details><summary>词形、辨析与来源</summary>{details}</details>:details}
+ </div>;
+}

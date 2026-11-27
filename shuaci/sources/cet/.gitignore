@@ -1,0 +1,9 @@
+# Local source archives are deliberately excluded from deployment / public GitHub.
+*.pdf
+cambridge-*.html
+targeted-dictionary-checks.json
+ECDICT-ecdict.csv
+ECDICT-ecdict.mini.csv
+syllabus-extracted.txt
+preview-*.png
+render*.log

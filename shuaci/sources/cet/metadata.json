@@ -1,0 +1,130 @@
+{
+  "id": "cet-2016-official-visible-plus-derivatives-v1",
+  "schemaVersion": 1,
+  "title": "四、六级官方大纲词表（含派生词）",
+  "createdAt": "2026-11-23T01:55:49.396874+00:00",
+  "scopeDescription": "2016年修订版官方词表的全部可见主词目及同表派生词；四级基础词也属于六级复习基础。★为官方六级增量标记。",
+  "counts": {
+    "officialDeclaredHeadwords": 5418,
+    "officialPrintedDerivedTotal": 2551,
+    "extractedHeadwordRows": 5377,
+    "extractedDerivativeCells": 2519,
+    "extractedStarredHeadwordRows": 1263,
+    "expandedUniqueForms": 8018,
+    "catalogEntries": 7863,
+    "practiceReadyEntries": 7861,
+    "missingDefinitions": 2,
+    "dictionaryCsvRows": 770611,
+    "reviewEntries": 4,
+    "targetedDefinitionCorrections": 22
+  },
+  "countDiscrepancy": {
+    "status": "unreconciled",
+    "declaredHeadwords": 5418,
+    "extractedPrintedHeadwordRows": 5377,
+    "headwordDifference": 41,
+    "printedDerivativeTotal": 2551,
+    "extractedDerivativeCells": 2519,
+    "derivativeDifference": 32,
+    "explanation": "官方说明与末页印有5418个主词目、2551个派生词；逐页可见表格为128页×42行＋末页1行，共5377行，派生列共2519格。斜杠并列、括号变体、同形词及去重会改变词形数量，但尚未找到官方统计口径说明或勘误，不能把数字差直接说成遗漏41词。全部129页的英文字母、变体符号及顺序已与独立pypdf提取结果逐页一致核对。"
+  },
+  "coverage": {
+    "pdfPages": [
+      21,
+      149
+    ],
+    "printedPages": [
+      16,
+      144
+    ],
+    "visiblePagesFullyExtracted": true,
+    "declaredOfficialCountReconciled": false,
+    "independentTextComparisonPages": 129,
+    "independentTextMatchingPages": 129,
+    "allPrintedCellsMappedToCatalog": true,
+    "learningNotesTermsMatched": 60
+  },
+  "readyDefinitionStatuses": [
+    "dictionary",
+    "verified"
+  ],
+  "missingTerms": [
+    "Celcius",
+    "sobre"
+  ],
+  "pendingReason": "两个待核词形来自原表 Celsius/-cius 与 sober/-re。主形式 Celsius、sober 可练；Celcius、sobre 没有可靠释义，不加入评分或作为有效拼写变体。",
+  "definitionStatusMeaning": {
+    "dictionary": "ECDICT开放词典释义，经格式与领域义筛选，未声称逐条人工核对",
+    "verified": "针对明显问题，单独查词典原页后选义整理；不是逐字原文",
+    "missing": "未取得可靠释义，排除评分队列"
+  },
+  "sources": [
+    {
+      "id": "official-cet-syllabus-2016",
+      "title": "全国大学英语四、六级考试大纲（2016年修订版）",
+      "url": "https://cet.neea.edu.cn/res/Home/1704/55b02330ac17274664f06d9d3db8249d.pdf",
+      "landingUrl": "https://cet.neea.edu.cn/xhtml1/folder/16113/1588-1.htm",
+      "role": "英文词目、派生关系、六级★标记；官方不提供中文释义、词性、读音",
+      "license": "官方网页未见独立开放数据许可声明。PDF仅作为本地学习来源档案，不声称获得商业再分发许可。"
+    },
+    {
+      "id": "ecdict",
+      "title": "ECDICT",
+      "url": "https://github.com/skywind3000/ECDICT",
+      "revision": "39cfb9672c0906b63569e0453c2e6abfb9ab182a",
+      "csvUrl": "https://raw.githubusercontent.com/skywind3000/ECDICT/39cfb9672c0906b63569e0453c2e6abfb9ab182a/ecdict.csv",
+      "licenseUrl": "https://github.com/skywind3000/ECDICT/blob/39cfb9672c0906b63569e0453c2e6abfb9ab182a/LICENSE",
+      "role": "绝大多数中文释义、音标、词频及原始英文定义",
+      "license": "上游仓库声明MIT；保留ECDICT-LICENSE及作者版权声明。此声明不意味着逐项独立审计了上游汇编数据的全部来源。"
+    },
+    {
+      "id": "cambridge-targeted-checks",
+      "title": "Cambridge Dictionary（个别词条核对）",
+      "url": "https://dictionary.cambridge.org/",
+      "role": "22个明显错误/偏狭词义的选义整理；microwavable与résumé拼写/读音核对",
+      "license": "出版社版权；仅引用个别短释义并逐条标注出处，不将整部词典或其网页作为开放词库再分发。"
+    }
+  ],
+  "files": {
+    "cet-syllabus-2016.pdf": {
+      "sha256": "9166d3c03b7bc43abd9d9df91bd2ef8085b4419286f1e5ca100dea68f3cfd1f1",
+      "bytes": 12070155
+    },
+    "ECDICT-ecdict.csv": {
+      "sha256": "d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc",
+      "bytes": 66009548
+    },
+    "ECDICT-LICENSE": {
+      "sha256": "f8552dd246f61a4e064569eae6194a01c6b3d63b03bf27c6ca863593c549ed0f",
+      "bytes": 1063
+    },
+    "ECDICT-README.md": {
+      "sha256": "0c3f95fc7e15f7eccf65feedb58ba3ebace1fe7b7cbdd1af60c9ace4cef9094b",
+      "bytes": 18414
+    },
+    "official-rows.raw.json": {
+      "sha256": "2a97d9752d04866497df1b8264f5f079d85ecdf9fb7eb8eef534a9f5d004368a",
+      "bytes": 6714077
+    },
+    "official-scope.json": {
+      "sha256": "159480fa114f1b3ad7e5e31919be53960edbc9ecd6798cef1b21f5d24c6ceff6",
+      "bytes": 2550825
+    },
+    "catalog.json": {
+      "sha256": "0d9d0e0f96c5ebe2d0a283654bd042470c52940c13c4c35dbea325d080ee1812",
+      "bytes": 8667842
+    },
+    "definition-corrections.json": {
+      "sha256": "b98c47561906529165c89b568f6d86dd817eadaa4537dd0396ef3139d5aeaa19",
+      "bytes": 3154
+    }
+  },
+  "limitations": [
+    "官方只规定词形范围；本目录的中文释义不是考试院给出的官方释义。",
+    "所有可见词形均留有溯源，但官方印刷总计与可见格数差尚未解释，不使用“精确导入5418条”宣传。",
+    "同形词按英语词形合并学习，保留全部官方行标识；词性和常用词义来自词典。学会一条释义不等于掌握所有语境。",
+    "一般派生/屈折形式并非全部由大纲单列，本目录仅纳入附表实际印出的形式及明确拼写变体，不把所有英语派生词都称为官方词目。",
+    "词频是ECDICT附带BNC/其他语料的排序号，数值越小通常越常见，不是考试命中率。",
+    "释义仅做机械规则筛选与22项定向人工核对，不能声称7861条均经过人工逐项审校。"
+  ]
+}

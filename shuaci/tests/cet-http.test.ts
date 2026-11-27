@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn,type ChildProcess} from 'node:child_process';
+import {join} from 'node:path';
+import {homedir} from 'node:os';
+import {randomUUID} from 'node:crypto';
+const origin='http://127.0.0.1:3214';
+test('CET HTTP round trip: full diagnostic batches beyond sixty, restart, lost response retry, conflict and backup',async()=>{
+ const dir=join(homedir(),'Library/Application Support/shuaci-verification','cet-http-'+randomUUID());let child:ChildProcess;
+ async function start(){child=spawn(process.execPath,process.env.CET_TEST_RUNTIME?['--max-old-space-size=64','deploy/runtime.cjs']:['scripts/start.mjs'],{env:{...process.env,PORT:'3214',SHUACI_ORIGIN:origin,SHUACI_DATA_DIR:dir},stdio:['ignore','pipe','pipe']});let logs='';child.stdout?.on('data',d=>logs+=d);child.stderr?.on('data',d=>logs+=d);for(let i=0;i<120;i++){if(child.exitCode!==null)throw Error(logs);try{if((await fetch(origin+'/api/cet')).ok)return;}catch{}await new Promise(r=>setTimeout(r,100));}throw Error(logs);}
+ async function stop(){if(child&&child.exitCode===null){const end=new Promise(r=>child.once('exit',r));child.kill();await end;}}
+ const get=async()=>(await fetch(origin+'/api/cet')).json();
+ const post=(body:unknown,path='/api/cet',source=origin)=>fetch(origin+path,{method:'POST',headers:{Origin:source,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ try{
+  await start();let s=await get();const catalog=await(await fetch(origin+'/api/cet/catalog')).json();assert.equal(catalog.words.length,7863);
+  const note=await fetch(origin+'/api/cet/note?term=deceive');assert.equal(note.status,200);assert((await note.json()).enrichment.his.includes('decipere'));
+  const startAction={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'start',kind:'diagnostic'};
+  assert.equal((await post(startAction,'/api/cet','https://other.example')).status,403);
+  s=await(await post(startAction)).json();const session=s.state.sessions[0];assert.equal(session.tasks.length,10);assert(session.tasks.every((t:{skill:string})=>t.skill==='reading'));
+  const firstTask=session.tasks[0];const a={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'review',sessionId:session.id,taskId:firstTask.id,grade:3,hintLevel:0,answer:catalog.words.find((w:{id:string})=>w.id===firstTask.wordId).term,seconds:25};
+  await post(a); // Simulate an acknowledgement lost to the client, then retry exact operation.
+  s=await(await post(a)).json();assert.equal(s.state.events.length,1);assert.equal((await post({...a,id:randomUUID()})).status,409);
+  await stop();await start();s=await get();assert.equal(s.state.events.length,1);
+  for(const [i,task]of session.tasks.slice(1).entries()){
+   const term=catalog.words.find((w:{id:string})=>w.id===task.wordId).term;
+   const r=await post({id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'review',sessionId:session.id,taskId:task.id,grade:i%3+1,hintLevel:i%11===0?1:0,answer:i%3===0?'incorrect':term,seconds:20});assert.equal(r.status,200);s=await r.json();
+  }
+  assert.equal(s.state.events.length,10);
+  for(let group=0;group<6;group++){
+   s=await(await post({id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'start',kind:'diagnostic'})).json();const batch=s.state.sessions.at(-1);assert.equal(batch.tasks.length,10);
+   for(const task of batch.tasks){assert.equal(task.skill,'reading');assert.equal(task.kind,'diagnostic');assert(!s.state.events.some((e:{wordId:string})=>e.wordId===task.wordId));const response=await post({id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'review',sessionId:batch.id,taskId:task.id,grade:1,hintLevel:0,answer:'',seconds:10});assert.equal(response.status,200);s=await response.json();}
+  }
+  assert.equal(s.state.events.length,70);assert.equal(Object.keys(s.state.cards).length,70);
+  const backup=await(await fetch(origin+'/api/cet/backup')).json();assert.equal(backup.state.events.length,s.state.events.length);assert(!JSON.stringify(backup).includes('apiKey'));
+  const before=s;const restored=await post({id:randomUUID(),revision:s.revision,epoch:s.state.epoch,backup},'/api/cet/backup');assert.equal(restored.status,200);s=await restored.json();assert.deepEqual(s.state.events,before.state.events);assert.notEqual(s.state.epoch,before.state.epoch);
+  const next=await post({id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'start',kind:'practice'});assert.equal(next.status,200);s=await next.json();assert.equal(s.state.sessions.at(-1).tasks.length,10);assert.equal(new Set(s.state.sessions.at(-1).tasks.map((t:{wordId:string})=>t.wordId)).size,10);
+  for(const task of s.state.sessions.at(-1).tasks){assert.equal(task.kind,'review');assert(s.state.events.some((e:{wordId:string;skill:string})=>e.wordId===task.wordId&&e.skill===task.skill));}for(const task of s.state.sessions.at(-1).tasks)if(task.skill!=='reading')assert(s.state.events.findLast((e:{wordId:string;skill:string})=>e.wordId===task.wordId&&e.skill==='reading')?.independent);
+  assert.equal(s.state.events.filter((e:{skill:string})=>e.skill!=='reading').length,0);
+  const practice=s.state.sessions.at(-1),review={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'review',sessionId:practice.id,taskId:practice.tasks[0].id,grade:2,hintLevel:0,answer:'partly',seconds:10};
+  s=await(await post(review)).json();assert.equal(s.state.sessions.at(-1).lessonEventId,review.id);
+  await stop();await start();const phone=await get();assert.equal(phone.state.sessions.at(-1).lessonEventId,review.id);assert.deepEqual(phone.state.events,s.state.events);
+  const ack={id:randomUUID(),revision:phone.revision,epoch:phone.state.epoch,type:'lesson',sessionId:practice.id,eventId:review.id};
+  await post(ack);s=await(await post(ack)).json();assert.equal(s.state.sessions.at(-1).lessonEventId,null);assert.deepEqual(s.state.events,phone.state.events);assert.deepEqual(s.state.cards,phone.state.cards);
+  assert.equal((await post({...ack,id:randomUUID()})).status,409);
+  const status=await(await fetch(origin+'/api/cet/ai')).json();assert.equal(status.configured,false);
+ }finally{await stop();}
+});

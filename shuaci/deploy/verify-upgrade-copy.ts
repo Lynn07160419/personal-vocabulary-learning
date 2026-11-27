@@ -1,0 +1,20 @@
+// Validate a private copy of the latest production DB, never the live database.
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {readCet,cetCatalog} from '../server/cet-store';
+import {currentTask} from '../lib/cet-engine';
+const dir=process.env.SHUACI_DATA_DIR;
+assert(dir);
+assert(dir.includes('shuaci-verification/production-migration-20261127'));
+const db=new DatabaseSync(join(dir,'notebook.sqlite'),{readOnly:true});
+const row=db.prepare('SELECT revision,payload FROM cet_state WHERE id=1').get() as {revision:number;payload:string};
+const before=JSON.parse(row.payload),after=readCet();
+assert.deepEqual(after.state.events,before.events);assert.deepEqual(after.state.cards,before.cards);
+assert.deepEqual(after.state.settings,before.settings);assert.equal(after.state.epoch,before.epoch);
+assert.deepEqual(after.state.sessions,before.sessions);
+const ids=new Set(cetCatalog().words.map(w=>w.id));assert(after.state.events.every(e=>ids.has(e.wordId)));
+const active=after.state.sessions.filter(s=>currentTask(after.state,s));
+console.log(JSON.stringify({passed:true,revision:after.revision,answersPreserved:after.state.events.length,cardsPreserved:Object.keys(after.state.cards).length,unfinishedQueues:active.map(s=>({kind:s.kind,answered:s.tasks.filter(t=>after.state.events.some(e=>e.taskId===t.id)).length,total:s.tasks.length})),sourcePayloadSha256:createHash('sha256').update(row.payload).digest('hex')},null,2));
+db.close();

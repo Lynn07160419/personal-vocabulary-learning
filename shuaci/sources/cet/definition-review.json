@@ -1,0 +1,32 @@
+[
+  {
+    "term": "Celsius",
+    "flags": [
+      "unverified_printed_variant"
+    ],
+    "meaning": "摄氏的"
+  },
+  {
+    "term": "Celcius",
+    "flags": [
+      "missing_dictionary_definition",
+      "unverified_printed_variant"
+    ],
+    "meaning": ""
+  },
+  {
+    "term": "sober",
+    "flags": [
+      "unverified_printed_variant"
+    ],
+    "meaning": "未醉的, 稳重的, 节制的, 严肃的, 不夸大的, 合理的, 朴素的\n使醒酒, 使严肃\n从醉里醒来, 变严肃"
+  },
+  {
+    "term": "sobre",
+    "flags": [
+      "missing_dictionary_definition",
+      "unverified_printed_variant"
+    ],
+    "meaning": ""
+  }
+]

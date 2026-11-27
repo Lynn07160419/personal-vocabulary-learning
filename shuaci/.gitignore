@@ -1,0 +1,14 @@
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+*.sqlite*
+artifacts/
+.DS_Store
+
+# Private runtime state is stored outside the project; never add copied credentials.
+*private*.json
+.env*
+*.sqlite
+*.sqlite-*

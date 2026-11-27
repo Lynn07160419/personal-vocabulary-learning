@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": [
+    "129 vocabulary PDF pages compared exactly against independent pypdf text",
+    "5377 printed headword rows and2519 derived cells mapped",
+    "every official cell and row linked to at least one catalog record",
+    "7863 unique canonical terms;7861 practice-ready;2 explicit pending variants",
+    "22 targeted dictionary corrections source-attributed",
+    "all learning-note terms included"
+  ],
+  "counts": {
+    "officialDeclaredHeadwords": 5418,
+    "officialPrintedDerivedTotal": 2551,
+    "extractedHeadwordRows": 5377,
+    "extractedDerivativeCells": 2519,
+    "extractedStarredHeadwordRows": 1263,
+    "expandedUniqueForms": 8018,
+    "catalogEntries": 7863,
+    "practiceReadyEntries": 7861,
+    "missingDefinitions": 2,
+    "dictionaryCsvRows": 770611,
+    "reviewEntries": 4,
+    "targetedDefinitionCorrections": 22
+  }
+}

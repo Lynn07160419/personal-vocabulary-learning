@@ -5,7 +5,7 @@ import {enrichmentEntrySchema,type EnrichmentEntry,type CetWord,type LearningNot
 import {normalize} from '@/lib/model';
 
 const cache=new Map<string,EnrichmentEntry|null>();
-export function CetStudyNotes({word,note,compact=false,askDisabled,onAsk}:{word:CetWord;note?:LearningNote;compact?:boolean;askDisabled:boolean;onAsk:()=>void}){
+export function CetStudyNotes({word,note,compact=false,englishOnly=false,askDisabled,onAsk}:{word:CetWord;note?:LearningNote;compact?:boolean;englishOnly?:boolean;askDisabled:boolean;onAsk:()=>void}){
  const key=normalize(word.term),[extra,setExtra]=useState(cache.get(key)),[failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0);
  useEffect(()=>{
   setFailed(false);
@@ -20,6 +20,14 @@ export function CetStudyNotes({word,note,compact=false,askDisabled,onAsk}:{word:
  const ex=reviewed&&reviewed.examples!=='withheld'?extra?.ex??[]:[];
  const main=note?{en:note.contextEnglish,zh:note.contextChinese}:ex[0];
  const more=ex.filter(x=>x.en!==main?.en);
+ if(englishOnly){
+  const sentences=[...new Set([main?.en,...more.map(x=>x.en)].filter((en):en is string=>!!en?.trim()).map(en=>en.trim()))].slice(0,2);
+  return <section className="cet-reading-context" aria-label="英文例句">
+   {sentences.map(en=><p key={en} lang="en">{en}</p>)}
+   {!sentences.length&&!failed&&extra===undefined&&<span className="muted" role="status">正在读取例句…</span>}
+   {failed&&<span className="muted" role="status">例句暂未加载。<button className="text-button" onClick={()=>setAttempt(n=>n+1)}>重试例句</button></span>}
+  </section>;
+ }
  const fact=(field:'root'|'his'|'tip'|'forms')=>reviewed?.sources[field]?extra?.[field]:'';
  const collocation=note?.collocation||(reviewed?extra?.col:'');
  const mnemonic=note?.mnemonic||(reviewed?extra?.mne:'');

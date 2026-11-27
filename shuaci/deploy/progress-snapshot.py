@@ -42,7 +42,7 @@ def save_json(path, value):
 
 mode, location = sys.argv[1:3]
 path = Path(location)
-assert any(str(path).startswith('/var/backups/'+name+'/') for name in ['shuaci-stage-lessons-20261127','shuaci-personal-notes-20261127','shuaci-notes-context-20261127'])
+assert any(str(path).startswith('/var/backups/'+name+'/') for name in ['shuaci-stage-lessons-20261127','shuaci-personal-notes-20261127','shuaci-notes-context-20261127','shuaci-reading-context-20261127'])
 if mode == 'snapshot':
     assert not path.exists()
     db = connect(DB)

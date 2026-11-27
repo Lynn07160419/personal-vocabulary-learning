@@ -42,7 +42,7 @@ def save_json(path, value):
 
 mode, location = sys.argv[1:3]
 path = Path(location)
-assert any(str(path).startswith('/var/backups/'+name+'/') for name in ['shuaci-stage-lessons-20261127','shuaci-personal-notes-20261127','shuaci-notes-context-20261127','shuaci-reading-context-20261127','shuaci-word-families-20261127'])
+assert any(str(path).startswith('/var/backups/'+name+'/') for name in ['shuaci-stage-lessons-20261127','shuaci-personal-notes-20261127','shuaci-notes-context-20261127','shuaci-reading-context-20261127','shuaci-word-families-20261127','shuaci-coach-format-20261127'])
 if mode == 'snapshot':
     assert not path.exists()
     db = connect(DB)
@@ -72,6 +72,9 @@ elif mode == 'verify':
     assert all(key in new.get('personalNotes', {}) and new['personalNotes'][key]['version'] >= note['version'] for key, note in old.get('personalNotes', {}).items()), 'A personal note disappeared or moved backwards'
     assert state(before, 'notebook')[1] == state(after, 'notebook')[1], 'General notebook changed during release'
     assert before.execute('SELECT * FROM auth_owner').fetchall() == after.execute('SELECT * FROM auth_owner').fetchall(), 'Account credentials changed'
+    old_coach = before.execute("SELECT id,payload FROM cet_ai_requests WHERE status='complete'").fetchall()
+    new_coach = dict(after.execute("SELECT id,payload FROM cet_ai_requests WHERE status='complete'").fetchall())
+    assert all(new_coach.get(key) == value for key, value in old_coach), 'An existing coach reply changed or disappeared'
     old_answered = {e['taskId'] for e in old['events']}
     sessions = {s['id']: s for s in new['sessions']}
     for session in old['sessions']:
@@ -80,7 +83,7 @@ elif mode == 'verify':
             assert sessions[session['id']]['tasks'] == session['tasks'], 'An unfinished queue was replaced'
     result = summary(after)
     result.update(passed=True, previousAnswersPreserved=len(old['events']), previousCardsPreserved=len(old['cards']),
-                  payloadUnchanged=payload == old_payload, accountUnchanged=True, unfinishedQueuesPreserved=True)
+                  payloadUnchanged=payload == old_payload, accountUnchanged=True, unfinishedQueuesPreserved=True, previousCoachRepliesPreserved=len(old_coach))
     after.close()
     before.close()
     save_json(path.parent / 'verification-after.json', result)

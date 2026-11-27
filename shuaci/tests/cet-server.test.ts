@@ -15,13 +15,16 @@ test('CET records survive restore and conflicting changes; AI key stays out of l
  const backup=structuredClone(s.state),oldEpoch=s.state.epoch;s=restoreCet(backup,s.revision,oldEpoch,randomUUID());assert.notEqual(s.state.epoch,oldEpoch);assert.deepEqual(s.state.events,backup.events);
  const key='sk-TEST-DO-NOT-USE-'+randomUUID();saveTokenhubKey(key);assert(configured());assert.equal(statSync(join(process.env.SHUACI_DATA_DIR!,'tokenhub-private.json')).mode&0o777,0o600);assert(!JSON.stringify(readCet()).includes(key));
  const originalFetch=globalThis.fetch;let calls=0;const focus=catalog.words[0].id;
- globalThis.fetch=async(_url,opts)=>{calls++;const sent=JSON.parse(String(opts?.body));assert.equal(sent.model,'hy4-flash');assert.equal(sent.thinking.type,'disabled');assert.equal((opts?.headers as Record<string,string>).Authorization,'Bearer '+key);return Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify({reply:'这是测试建议。',focusWordIds:[focus],confusionGroups:[],suggestedNewWordCap:15,suggestedDailyMinutes:null,reason:'根据反馈减量'})}}],usage:{total_tokens:100}});};
+ globalThis.fetch=async(_url,opts)=>{calls++;const sent=JSON.parse(String(opts?.body));assert.equal(sent.model,'hy4-flash');assert.equal(sent.thinking.type,'disabled');assert.equal(sent.response_format.type,'json_schema');assert.equal(sent.response_format.json_schema.strict,true);assert.equal((opts?.headers as Record<string,string>).Authorization,'Bearer '+key);return Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify({reply:'这是测试建议。',focusWordIds:[focus],confusionGroups:[],suggestedNewWordCap:15,suggestedDailyMinutes:null,reason:'根据反馈减量'})}}],usage:{total_tokens:100}});};
  try{
   const id=randomUUID(),result=await askCoach({id,message:'测试',wordId:focus});assert.equal(calls,1);assert.deepEqual(await askCoach({id,message:'重复请求',wordId:focus}),result);assert.equal(calls,1);
   const before=readCet(),applied=applyProposal(id,before.state.epoch);assert.equal(applied.state.settings.newWordCap,15);assert.deepEqual(applied.state.events,before.state.events);assert.deepEqual(applied.state.cards,before.state.cards);assert.equal(applyProposal(id,before.state.epoch).revision,applied.revision);
   const stale=await askCoach({id:randomUUID(),message:'测试',wordId:focus});const cur=readCet();saveCet({id:randomUUID(),revision:cur.revision,epoch:cur.state.epoch,type:'settings',settings:{...cur.state.settings,dailyMinutes:40}});assert.throws(()=>applyProposal(stale.id,cur.state.epoch),/计划已改变/);
   globalThis.fetch=async()=>Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify({reply:'坏ID',focusWordIds:['invented'],confusionGroups:[],suggestedNewWordCap:null,suggestedDailyMinutes:null,reason:''})}}]});
-  await assert.rejects(askCoach({id:randomUUID(),message:'测试',wordId:focus}),/不在本次上下文/);
+  const invalidId=randomUUID(),beforeInvalid=readCet(),invalid=await askCoach({id:invalidId,message:'测试',wordId:focus});
+  assert.equal(invalid.proposal.reply,'坏ID');assert.equal(invalid.proposalIssue,'unknown-words');assert.deepEqual(invalid.proposal.focusWordIds,[]);
+  assert.deepEqual(await askCoach({id:invalidId,message:'测试',wordId:focus}),invalid);
+  assert.throws(()=>applyProposal(invalidId,beforeInvalid.state.epoch),/没有可应用/);assert.deepEqual(readCet(),beforeInvalid);
  }finally{globalThis.fetch=originalFetch;}
  assert(!JSON.stringify(readCet()).includes(key));assert(!JSON.stringify(aiDB().prepare('SELECT * FROM cet_ai_requests').all()).includes(key));
 });

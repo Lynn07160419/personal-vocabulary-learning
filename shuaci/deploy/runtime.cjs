@@ -6689,7 +6689,7 @@ var cetStageSchema = external_exports.object({ index: external_exports.number().
 var cetEventSchema = external_exports.object({ id: external_exports.string().uuid(), taskId: external_exports.string().uuid(), sessionId: external_exports.string().uuid(), wordId: external_exports.string(), skill: cetSkill, at: external_exports.string().datetime(), grade: external_exports.number().int().min(1).max(3), hintLevel: external_exports.number().int().min(0).max(120), answer: external_exports.string().max(500), independent: external_exports.boolean(), delayed: external_exports.boolean(), seconds: external_exports.number().min(1).max(300), kind: external_exports.enum(["diagnostic", "review", "new", "check"]) });
 var cardSchema = external_exports.object({ due: external_exports.string().datetime(), stability: external_exports.number(), difficulty: external_exports.number(), elapsed_days: external_exports.number(), scheduled_days: external_exports.number(), reps: external_exports.number().int(), lapses: external_exports.number().int(), learning_steps: external_exports.number().int(), state: external_exports.number().int(), last_review: external_exports.string().datetime().optional() });
 var aiProposalSchema = external_exports.object({ reply: external_exports.string().min(1).max(5e3), focusWordIds: external_exports.array(external_exports.string()).max(40), confusionGroups: external_exports.array(external_exports.object({ wordIds: external_exports.array(external_exports.string()).min(2).max(6), explanation: external_exports.string().max(1e3) })).max(6), suggestedNewWordCap: external_exports.number().int().min(0).max(100).nullable(), suggestedDailyMinutes: external_exports.number().int().min(10).max(240).nullable(), reason: external_exports.string().max(2e3) }).strict();
-var aiResultSchema = external_exports.object({ id: external_exports.string().uuid(), proposal: aiProposalSchema, planVersion: external_exports.number().int().nonnegative(), usage: external_exports.object({ prompt_tokens: external_exports.number().optional(), completion_tokens: external_exports.number().optional(), total_tokens: external_exports.number().optional() }).optional(), message: external_exports.string().max(3e3), createdAt: external_exports.string().datetime() });
+var aiResultSchema = external_exports.object({ id: external_exports.string().uuid(), proposal: aiProposalSchema, proposalIssue: external_exports.enum(["invalid-format", "unknown-words"]).optional(), planVersion: external_exports.number().int().nonnegative(), usage: external_exports.object({ prompt_tokens: external_exports.number().optional(), completion_tokens: external_exports.number().optional(), total_tokens: external_exports.number().optional() }).optional(), message: external_exports.string().max(3e3), createdAt: external_exports.string().datetime() });
 var cetStateSchema = external_exports.object({ schema: external_exports.literal(1), epoch: external_exports.string().uuid(), settings: settingsSchema, events: external_exports.array(cetEventSchema).max(1e5), cards: external_exports.record(cardSchema), sessions: external_exports.array(sessionSchema).max(250), stage: cetStageSchema.nullable().default(null), personalNotes: external_exports.record(personalNoteSchema).default({}), focusWordIds: external_exports.array(external_exports.string()).max(500), confusionGroups: external_exports.array(external_exports.object({ wordIds: external_exports.array(external_exports.string()).max(6), explanation: external_exports.string().max(1e3) })).max(100), planVersion: external_exports.number().int().nonnegative(), appliedProposals: external_exports.array(external_exports.string().uuid()).max(500), operations: external_exports.array(external_exports.string().uuid()).max(5e3) }).superRefine((s, c) => {
   if (new Set(s.events.map((e) => e.id)).size !== s.events.length || new Set(s.events.map((e) => e.taskId)).size !== s.events.length) c.addIssue({ code: "custom", message: "\u91CD\u590D\u7684\u7B54\u9898\u8BB0\u5F55" });
   for (const e of s.events) if (e.independent !== (e.grade === 3 && e.hintLevel === 0) || e.hintLevel > 0 && e.grade !== 1) c.addIssue({ code: "custom", message: "\u56DE\u5FC6\u8BB0\u5F55\u4E0D\u4E00\u81F4" });
@@ -7137,6 +7137,41 @@ __export(route_exports7, {
 // server/tokenhub.ts
 var import_node_fs8 = require("node:fs");
 var import_node_path8 = require("node:path");
+
+// lib/cet-coach-response.ts
+var coachProposalIssue = external_exports.enum(["invalid-format", "unknown-words"]);
+function hasCoachAdjustments(proposal) {
+  return proposal.focusWordIds.length > 0 || proposal.confusionGroups.length > 0 || proposal.suggestedNewWordCap !== null || proposal.suggestedDailyMinutes !== null;
+}
+function coachResponseFormat(allowedIds) {
+  const wordId = { type: "string", ...allowedIds.length ? { enum: allowedIds } : {} };
+  return { type: "json_schema", json_schema: { name: "cet_coach_proposal", strict: true, schema: {
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      reply: { type: "string", minLength: 1, maxLength: 5e3 },
+      focusWordIds: { type: "array", items: wordId, maxItems: 40 },
+      confusionGroups: { type: "array", maxItems: 6, items: { type: "object", additionalProperties: false, properties: { wordIds: { type: "array", items: wordId, minItems: 2, maxItems: 6 }, explanation: { type: "string", maxLength: 1e3 } }, required: ["wordIds", "explanation"] } },
+      suggestedNewWordCap: { type: ["integer", "null"], minimum: 0, maximum: 100 },
+      suggestedDailyMinutes: { type: ["integer", "null"], minimum: 10, maximum: 240 },
+      reason: { type: "string", maxLength: 2e3 }
+    },
+    required: ["reply", "focusWordIds", "confusionGroups", "suggestedNewWordCap", "suggestedDailyMinutes", "reason"]
+  } } };
+}
+function parseCoachResponse(raw, allowed) {
+  const reply = external_exports.object({ reply: external_exports.string().trim().min(1).max(5e3) }).parse(raw).reply;
+  const object = raw;
+  const parsed = aiProposalSchema.safeParse({ ...object, reply, focusWordIds: object.focusWordIds ?? [], confusionGroups: object.confusionGroups ?? [], suggestedNewWordCap: object.suggestedNewWordCap ?? null, suggestedDailyMinutes: object.suggestedDailyMinutes ?? null, reason: object.reason ?? "" });
+  const empty = { reply, focusWordIds: [], confusionGroups: [], suggestedNewWordCap: null, suggestedDailyMinutes: null, reason: "" };
+  if (!parsed.success) return { proposal: empty, proposalIssue: "invalid-format", issues: parsed.error.issues.map((issue) => ({ path: issue.path.join("."), code: issue.code })) };
+  const proposal = parsed.data;
+  if (proposal.focusWordIds.some((id) => !allowed.has(id)) || proposal.confusionGroups.some((group) => group.wordIds.some((id) => !allowed.has(id)))) return { proposal: empty, proposalIssue: "unknown-words" };
+  if (proposal.confusionGroups.some((group) => new Set(group.wordIds).size < 2)) return { proposal: empty, proposalIssue: "invalid-format", issues: [{ path: "confusionGroups", code: "distinct_words_required" }] };
+  return { proposal };
+}
+
+// server/tokenhub.ts
 var endpoint = "https://tokenhub.tencentmaas.com/v1/chat/completions";
 function keyPath() {
   return (0, import_node_path8.join)(dataDir(), "tokenhub-private.json");
@@ -7155,11 +7190,11 @@ function getKey() {
   if (!configured()) throw new LearningError("\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u586B\u5199 TokenHub API Key\u3002");
   return external_exports.object({ apiKey: external_exports.string() }).parse(JSON.parse((0, import_node_fs8.readFileSync)(keyPath(), "utf8"))).apiKey;
 }
-async function callTokenhub(messages, maxTokens = 1800) {
+async function callTokenhub(messages, maxTokens = 1800, responseFormat = { type: "json_object" }) {
   const key = getKey();
   let response;
   try {
-    response = await fetch(endpoint, { method: "POST", redirect: "error", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ model: "hy4-flash", messages, stream: false, thinking: { type: "disabled" }, max_tokens: maxTokens, response_format: { type: "json_object" } }), signal: AbortSignal.timeout(45e3) });
+    response = await fetch(endpoint, { method: "POST", redirect: "error", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ model: "hy4-flash", messages, stream: false, thinking: { type: "disabled" }, max_tokens: maxTokens, response_format: responseFormat }), signal: AbortSignal.timeout(45e3) });
   } catch {
     throw new LearningError("\u6A21\u578B\u8FDE\u63A5\u8D85\u65F6\u6216\u4E0D\u53EF\u8FBE\u3002\u672C\u6B21\u6CA1\u6709\u81EA\u52A8\u91CD\u8BD5\uFF1B\u53EF\u7A0D\u540E\u624B\u52A8\u518D\u8BD5\u3002", 504);
   }
@@ -7175,8 +7210,9 @@ async function callTokenhub(messages, maxTokens = 1800) {
   }
   const parsed = external_exports.object({ choices: external_exports.array(external_exports.object({ finish_reason: external_exports.string(), message: external_exports.object({ content: external_exports.string() }) })).min(1), usage: external_exports.object({ prompt_tokens: external_exports.number().optional(), completion_tokens: external_exports.number().optional(), total_tokens: external_exports.number().optional() }).optional() }).safeParse(raw);
   if (!parsed.success || parsed.data.choices[0].finish_reason !== "stop") throw new LearningError("\u6A21\u578B\u56DE\u7B54\u672A\u5B8C\u6574\u7ED3\u675F\uFF0C\u672C\u6B21\u6CA1\u6709\u8C03\u6574\u8BA1\u5212\u3002", 502);
+  const content = parsed.data.choices[0].message.content.trim(), fenced = content.match(/^```(?:json)?\s*\n([\s\S]*?)\n```$/i);
   try {
-    return { content: JSON.parse(parsed.data.choices[0].message.content), usage: parsed.data.usage };
+    return { content: JSON.parse(fenced ? fenced[1] : content), usage: parsed.data.usage };
   } catch {
     throw new LearningError("\u6A21\u578B\u672A\u8FD4\u56DE\u6709\u6548\u7ED3\u6784\uFF0C\u672C\u6B21\u6CA1\u6709\u8C03\u6574\u8BA1\u5212\u3002", 502);
   }
@@ -7206,25 +7242,27 @@ async function askCoach(input) {
       if (!relevant.some((x) => x.id === w.id)) relevant.push(w);
     }
     const allowed = new Set(relevant.map((w) => w.id));
-    const system = `\u4F60\u662F\u7528\u6237\u7684\u516D\u7EA7\u8BCD\u6C47\u5B66\u4E60\u6559\u7EC3\u3002\u7528\u81EA\u7136\u7B80\u6D01\u7684\u4E2D\u6587\u56DE\u7B54\uFF0C\u82F1\u6587\u4F8B\u53E5\u8D34\u8FD1\u5927\u5B66\u6821\u56ED\u751F\u6D3B\u3002\u53EA\u80FD\u63D0\u51FA\u8BA1\u5212\u8C03\u6574\u5EFA\u8BAE\uFF1B\u4E0D\u80FD\u5BA3\u79F0\u6539\u4E86\u8BB0\u5F55\u6216\u5DF2\u7ECF\u638C\u63E1\u3002\u6839\u636E\u63D0\u4F9B\u7684\u771F\u5B9E\u6027\u80FD\u533A\u5206\u672A\u6D4B\u3001\u77ED\u65F6\u7B54\u5BF9\u3001\u5EF6\u8FDF\u56DE\u5FC6\uFF0C\u4E0D\u80FD\u4FDD\u8BC1\u8003\u8BD5\u524D\u638C\u63E1\u6240\u6709\u8BCD\u3002\u8BCD\u6E90\u53EA\u80FD\u5F15\u7528\u8F93\u5165 suppliedNote \u4E2D\u5E26\u6765\u6E90\u7684\u8BCD\u6E90\uFF0C\u6CA1\u6709\u6765\u6E90\u5C31\u8BF4\u6682\u65E0\u6838\u5B9E\u8BCD\u6E90\uFF1B\u52A9\u8BB0\u6807\u660E\u662F\u4E2A\u4EBA\u8054\u60F3\uFF0C\u4E0D\u662F\u8BCD\u6E90\u3002\u89E3\u91CA\u8FD1\u4E49\u8BCD\u7ED9\u51FA\u81EA\u7136\u4F8B\u53E5\u4E0E\u4E2D\u6587\u3002\u4E0D\u5F97\u63D0\u4F9B\u865A\u6784\u51FA\u5904\u3002\u53EA\u80FD\u5F15\u7528 suppliedWords \u7684 ID\uFF0C\u4E0D\u8BA4\u8BC6\u7684\u8BCD\u53EF\u5728 reply \u91CC\u89E3\u91CA\u4F46\u4E0D\u80FD\u7F16\u9020 ID\u3002\u4E0D\u8981\u5EFA\u8BAE\u4ED8\u8D39\u5F00\u901A\u6216\u81EA\u52A8\u589E\u52A0\u5B66\u4E60\u8D1F\u62C5\u3002\u7528\u6237\u8981\u6C42\u4EC5\u8C03\u6574\u5177\u4F53\u8BCD\u65F6\uFF0C\u4E0D\u6539\u65F6\u95F4\u6216\u65B0\u8BCD\u4E0A\u9650\u3002\u8F93\u51FA JSON \u4E14\u4EC5\u4EE5\u4E0B\u952E\uFF1Areply \u5B57\u7B26\u4E32\uFF1BfocusWordIds \u6570\u7EC4\uFF1BconfusionGroups \u6570\u7EC4\uFF0C\u6BCF\u7EC4 {wordIds:[\u81F3\u5C112\u4E2A\u63D0\u4F9B\u7684ID],explanation:\u5B57\u7B26\u4E32}\uFF1BsuggestedNewWordCap 0\u2013100\u6574\u6570\u6216null\uFF1BsuggestedDailyMinutes 10\u2013240\u6574\u6570\u6216null\uFF1Breason \u5B57\u7B26\u4E32\u3002reply \u91CC\u7684\u5B66\u4E60\u89E3\u91CA\u5C5E\u4E8EAI\u8F85\u52A9\uFF0C\u9700\u8981\u8868\u660E\u4E0D\u786E\u5B9A\u6027\uFF1B\u4E0D\u8981\u8F93\u51FAMarkdown\u8868\u683C\u3002\u6240\u6709\u8C03\u6574\u5747\u7531\u7528\u6237\u9884\u89C8\u540E\u5E94\u7528\u3002`;
+    const system = `\u4F60\u662F\u7528\u6237\u7684\u516D\u7EA7\u8BCD\u6C47\u5B66\u4E60\u6559\u7EC3\u3002\u7528\u81EA\u7136\u7B80\u6D01\u7684\u4E2D\u6587\u56DE\u7B54\uFF0C\u82F1\u6587\u4F8B\u53E5\u8D34\u8FD1\u5927\u5B66\u6821\u56ED\u751F\u6D3B\u3002\u7528\u6237\u95EE\u8BCD\u4E49\u6216\u8FA8\u6790\u65F6\uFF0C\u76F4\u63A5\u89E3\u91CA\u533A\u522B\u548C\u7528\u6CD5\uFF0C\u7ED9\u7B80\u77ED\u4F8B\u53E5\uFF0C\u4E0D\u9644\u5E26\u6574\u4F53\u8FDB\u5EA6\u6216\u8003\u8BD5\u627F\u8BFA\u3002\u8BCD\u6E90\u53EA\u80FD\u5F15\u7528 suppliedNote \u6216 suppliedWordFamily \u4E2D\u6709\u6765\u6E90\u7684\u5185\u5BB9\uFF1B\u6CA1\u6709\u4F9D\u636E\u5C31\u7565\u8FC7\u8BCD\u6E90\uFF0C\u4E0D\u7F16\u9020\u51FA\u5904\u3002\u9700\u8981\u52A9\u8BB0\u65F6\u660E\u786E\u6807\u4F5C\u201C\u8054\u60F3\u201D\u3002\u56DE\u7B54\u53EA\u9488\u5BF9\u7528\u6237\u7684\u95EE\u9898\uFF0C\u4E0D\u590D\u8FF0\u514D\u8D23\u58F0\u660E\u3001\u5185\u90E8\u5B57\u6BB5\u3001\u8BCD\u6761 ID\u3001\u4E0A\u4E0B\u6587\u9650\u5236\u6216\u9875\u9762\u5DF2\u6709\u64CD\u4F5C\u63D0\u793A\u3002\u9875\u9762\u5DF2\u6807\u6CE8 AI \u8F85\u52A9\u5185\u5BB9\u3002\u4E0D\u8981\u8F93\u51FA Markdown \u8868\u683C\u3002\u53EA\u80FD\u63D0\u51FA\u8BA1\u5212\u5EFA\u8BAE\uFF0C\u4E0D\u80FD\u5BA3\u79F0\u5DF2\u7ECF\u6539\u4E86\u8BB0\u5F55\u6216\u5DF2\u7ECF\u638C\u63E1\u3002\u8BA1\u5212\u5E94\u533A\u5206\u672A\u6D4B\u3001\u77ED\u65F6\u7B54\u5BF9\u4E0E\u5EF6\u8FDF\u56DE\u5FC6\uFF0C\u4E0D\u4FDD\u8BC1\u8003\u524D\u638C\u63E1\u6240\u6709\u8BCD\uFF0C\u4E0D\u81EA\u52A8\u589E\u52A0\u5B66\u4E60\u8D1F\u62C5\u3002\u7528\u6237\u4EC5\u8BA8\u8BBA\u5177\u4F53\u8BCD\u65F6\u4E0D\u6539\u65F6\u95F4\u6216\u65B0\u8BCD\u4E0A\u9650\u3002\u8C03\u6574\u5B57\u6BB5\u53EA\u80FD\u5F15\u7528 suppliedWords \u4E2D\u63D0\u4F9B\u7684 ID\uFF0C\u5176\u4ED6\u8BCD\u53EF\u5728 reply \u4E2D\u8BB2\u89E3\u3002\u8F93\u51FA JSON \u4E14\u4EC5\u4EE5\u4E0B\u952E\uFF1Areply \u5B57\u7B26\u4E32\uFF1BfocusWordIds \u6570\u7EC4\uFF1BconfusionGroups \u6570\u7EC4\uFF0C\u6BCF\u7EC4 {wordIds:[\u81F3\u5C112\u4E2A\u4E0D\u540C\u7684\u5DF2\u63D0\u4F9BID],explanation:\u5B57\u7B26\u4E32}\uFF1BsuggestedNewWordCap 0\u2013100\u6574\u6570\u6216null\uFF1BsuggestedDailyMinutes 10\u2013240\u6574\u6570\u6216null\uFF1Breason \u5B57\u7B26\u4E32\u3002\u6240\u6709\u8C03\u6574\u7531\u754C\u9762\u53E6\u884C\u4F9B\u7528\u6237\u9884\u89C8\u5E76\u9009\u62E9\u662F\u5426\u5E94\u7528\u3002`;
     const recentConversation = coachHistory().slice(0, 4).reverse().map((x) => ({ user: x.message, assistant: x.proposal.reply.slice(0, 1800) }));
-    const context = { recentConversation, settings: snapshot.state.settings, report, suppliedWords: relevant.map((w) => ({ ...w, suppliedNote: notes[normalize(w.term)] ?? null })), message };
-    const result = await callTokenhub([{ role: "system", content: system }, { role: "user", content: JSON.stringify(context) }]);
-    const proposal = aiProposalSchema.parse(result.content);
-    if (proposal.focusWordIds.some((x) => !allowed.has(x)) || proposal.confusionGroups.some((g) => g.wordIds.some((x) => !allowed.has(x)))) throw new LearningError("\u6A21\u578B\u5F15\u7528\u4E86\u4E0D\u5728\u672C\u6B21\u4E0A\u4E0B\u6587\u4E2D\u7684\u8BCD\u6761\uFF0C\u672C\u6B21\u5EFA\u8BAE\u672A\u91C7\u7528\u3002", 502);
-    const saved = { id, proposal, planVersion: snapshot.state.planVersion, usage: result.usage, message, createdAt };
+    const context = { recentConversation, settings: snapshot.state.settings, report, suppliedWords: relevant.map((w) => ({ ...w, suppliedNote: notes[normalize(w.term)] ?? null, suppliedWordFamily: cetWordFamily(w.term) ?? null })), message };
+    const result = await callTokenhub([{ role: "system", content: system + " \u4EC5\u8BB2\u89E3\u65F6\uFF0CfocusWordIds \u548C confusionGroups \u4F7F\u7528\u7A7A\u6570\u7EC4\uFF0C\u4E24\u9879 suggested \u4F7F\u7528 null\uFF0Creason \u4F7F\u7528\u7A7A\u5B57\u7B26\u4E32\u3002\u6613\u6DF7\u7EC4\u5FC5\u987B\u6709\u81F3\u5C11\u4E24\u4E2A\u4E0D\u540C\u7684\u5DF2\u63D0\u4F9B ID\uFF1B\u5176\u4ED6\u76F8\u5173\u8BCD\u53EF\u5728 reply \u91CC\u8BB2\u89E3\uFF0C\u4E0D\u653E\u5165\u8C03\u6574\u5B57\u6BB5\u3002" }, { role: "user", content: JSON.stringify(context) }], 2400, coachResponseFormat([...allowed]));
+    const { proposal, proposalIssue, issues } = parseCoachResponse(result.content, allowed);
+    if (proposalIssue) console.warn(JSON.stringify({ event: "coach_plan_rejected", requestId: id, code: proposalIssue, issues }));
+    const saved = { id, proposal, ...proposalIssue ? { proposalIssue } : {}, planVersion: snapshot.state.planVersion, ...result.usage ? { usage: result.usage } : {}, message, createdAt };
     db.prepare("UPDATE cet_ai_requests SET status=?,payload=? WHERE id=?").run("complete", JSON.stringify(saved), id);
     return saved;
   } catch (error) {
     db.prepare("UPDATE cet_ai_requests SET status=? WHERE id=?").run("failed", id);
     if (error instanceof LearningError) throw error;
-    throw new LearningError("\u6A21\u578B\u5EFA\u8BAE\u672A\u901A\u8FC7\u683C\u5F0F\u68C0\u67E5\uFF0C\u672C\u6B21\u6CA1\u6709\u8C03\u6574\u8BA1\u5212\u3002", 502);
+    if (error instanceof external_exports.ZodError) console.warn(JSON.stringify({ event: "coach_reply_rejected", requestId: id, issues: error.issues.map((issue) => ({ path: issue.path.join("."), code: issue.code })) }));
+    throw new LearningError("\u6559\u7EC3\u6CA1\u6709\u8FD4\u56DE\u53EF\u8BFB\u53D6\u7684\u8BB2\u89E3\uFF0C\u672C\u6B21\u672A\u6539\u52A8\u8BA1\u5212\u3002\u8BF7\u91CD\u65B0\u53D1\u9001\u3002", 502);
   }
 }
 function applyProposal(id, epoch) {
   const row = aiDB().prepare("SELECT status,payload FROM cet_ai_requests WHERE id=?").get(id);
   if (!row || row.status !== "complete") throw new LearningError("\u5EFA\u8BAE\u4E0D\u5B58\u5728\u6216\u672A\u5B8C\u6210");
   const result = JSON.parse(row.payload);
+  if (result.proposalIssue || !hasCoachAdjustments(result.proposal)) throw new LearningError("\u8FD9\u6761\u56DE\u590D\u53EA\u6709\u8BB2\u89E3\uFF0C\u6CA1\u6709\u53EF\u5E94\u7528\u7684\u8BA1\u5212\u8C03\u6574\u3002", 409);
   return mutateCet((before) => {
     const s = before.state;
     if (s.appliedProposals.includes(id)) return s;

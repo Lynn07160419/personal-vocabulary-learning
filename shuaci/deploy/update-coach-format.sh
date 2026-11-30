@@ -5,7 +5,7 @@ set -euo pipefail
 umask 077
 release=/var/www/shuaci/releases/20261127-v14-coach-format
 archive=/var/backups/shuaci-release-20261127-v14-coach-format.tar.gz
-backup=/var/backups/shuaci-coach-format-20261127
+backup=/var/backups/shuaci-coach-format-20261130
 expected=${1:?Archive SHA256 required}
 [[ "$expected" =~ ^[a-f0-9]{64}$ ]]
 [ "$(sha256sum "$archive" | cut -d' ' -f1)" = "$expected" ]

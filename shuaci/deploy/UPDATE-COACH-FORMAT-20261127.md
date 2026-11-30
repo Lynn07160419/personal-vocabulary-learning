@@ -1,6 +1,6 @@
-# 学习教练返回格式修复（2026-11-27，待正式站发布）
+# 学习教练返回格式修复（2026-11-27 开发，2026-11-30 发布）
 
-正式站当前仍为 `20261127-v13-word-families`。`20261127-v14-coach-format` 已完成实现和本地验收，尚未发布。
+`20261127-v14-coach-format` 于 2026-11-30 13:55（上海时区）发布。随后正式站实测发现旧话题混入易混组，14:00 更新至 `20261130-v15-coach-context`，详见 [后续修复](UPDATE-COACH-CONTEXT-20261130.md)。
 
 ## 发现与修复
 
@@ -25,10 +25,12 @@
 
 浏览器验证正常回复、格式异常时仍显示讲解且无应用按钮，以及 390 px 布局无横向溢出。验证数据位于 `/Users/lynn/Library/Application Support/shuaci-verification/cet-coach-format-20261127-v2/`，不写正式库。截图位于工作区 `artifacts/coach-format-preview.jpg`，不上传 Git。
 
-## 发布阻塞与后续步骤
+## 发布与进度保留
 
-检查期间，正式服务器 39.96.206.228 的 HTTPS 和 SSH 连续连接超时；同期 GitHub 和 TokenHub 可正常连接。阿里云控制台要求用户重新登录，Chrome 已打开登录页等待本人完成。尚未改正式代码、数据库或服务状态，也未重启服务器。
+11 月 27 日曾因正式服务器 HTTPS 和 SSH 超时暂缓发布，随后用户要求暂停。11 月 30 日恢复任务时，服务器连接已恢复，仍运行 v13。本次未重启整机。
 
 服务器已建立一份只读来源的隔离诊断数据库：`/var/backups/shuaci-coach-format-20261127/repro/notebook.sqlite`，建立后 SSH 连接超时，未能确认远端诊断调用是否启动。恢复后先查看该目录，不盲目重复调用。
 
-连接恢复后：先读取并在线备份最新学习记录到 `/var/backups/shuaci-coach-format-20261127/cet-initial.sqlite`；上传经过哈希核对的发布包；运行 `update-coach-format.sh`。脚本停止 shuaci 后再取一致快照，仅替换代码，保留 `/var/lib/shuaci`；验证回答、能力卡、笔记、未完成队列、账号以及既有教练回复全部保留。仅重启 shuaci。
+发布前在线快照读到 353 条回答；切换代码前重新取得最新一致快照，已增加到 revision 521、355 条回答、250 张能力卡、18 条笔记和复习 2/10。全部记录、账号、两个历史教练回复及未完成队列保留，学习 payload 切换前后相同。服务器备份 `/var/backups/shuaci-coach-format-20261130/`；本机备份 `/Users/lynn/Documents/网页备份/刷词/20261130-coach-format/`，完整性检查通过。
+
+仅重启 shuaci，医学英语与 Nginx 的 PID 不变。正式站 7 个匿名个人 API 均为 401，10 个静态资源与发布包一致。发布包 SHA256：`0f2617a3d26129de0a0c60bfcc122d4c1cd1af35c4e7c6ab7eb4d7cf41ba456a`。

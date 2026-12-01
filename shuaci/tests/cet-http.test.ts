@@ -4,6 +4,7 @@ import {spawn,type ChildProcess} from 'node:child_process';
 import {join} from 'node:path';
 import {homedir} from 'node:os';
 import {randomUUID} from 'node:crypto';
+import {applyCetDelta} from '../lib/cet-sync';
 const origin='http://127.0.0.1:3214';
 test('CET HTTP round trip: full diagnostic batches beyond sixty, restart, lost response retry, conflict and backup',async()=>{
  const dir=join(homedir(),'Library/Application Support/shuaci-verification','cet-http-'+randomUUID());let child:ChildProcess;
@@ -18,7 +19,8 @@ test('CET HTTP round trip: full diagnostic batches beyond sixty, restart, lost r
   assert.equal((await post(startAction,'/api/cet','https://other.example')).status,403);
   s=await(await post(startAction)).json();const session=s.state.sessions[0];assert.equal(session.tasks.length,10);assert(session.tasks.every((t:{skill:string})=>t.skill==='reading'));
   const firstTask=session.tasks[0];const a={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'review',sessionId:session.id,taskId:firstTask.id,grade:3,hintLevel:0,answer:catalog.words.find((w:{id:string})=>w.id===firstTask.wordId).term,seconds:25};
-  await post(a); // Simulate an acknowledgement lost to the client, then retry exact operation.
+  const firstReceipt=await(await post(a,'/api/cet?compact=1')).json();assert(firstReceipt.delta);assert.deepEqual(applyCetDelta(s,firstReceipt),await get());
+  // Simulate an acknowledgement lost to the client, then retry exact operation.
   s=await(await post(a)).json();assert.equal(s.state.events.length,1);assert.equal((await post({...a,id:randomUUID()})).status,409);
   await stop();await start();s=await get();assert.equal(s.state.events.length,1);
   for(const [i,task]of session.tasks.slice(1).entries()){
@@ -40,8 +42,12 @@ test('CET HTTP round trip: full diagnostic batches beyond sixty, restart, lost r
   s=await(await post(review)).json();assert.equal(s.state.sessions.at(-1).lessonEventId,review.id);
   await stop();await start();const phone=await get();assert.equal(phone.state.sessions.at(-1).lessonEventId,review.id);assert.deepEqual(phone.state.events,s.state.events);
   const ack={id:randomUUID(),revision:phone.revision,epoch:phone.state.epoch,type:'lesson',sessionId:practice.id,eventId:review.id};
-  await post(ack);s=await(await post(ack)).json();assert.equal(s.state.sessions.at(-1).lessonEventId,null);assert.deepEqual(s.state.events,phone.state.events);assert.deepEqual(s.state.cards,phone.state.cards);
+  const lessonReceipt=await(await post(ack,'/api/cet?compact=1')).json();assert(lessonReceipt.delta);assert.deepEqual(applyCetDelta(phone,lessonReceipt),await get());
+  s=await(await post(ack)).json();assert.equal(s.state.sessions.at(-1).lessonEventId,null);assert.deepEqual(s.state.events,phone.state.events);assert.deepEqual(s.state.cards,phone.state.cards);
   assert.equal((await post({...ack,id:randomUUID()})).status,409);
+  const noteAction={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'personal-note',wordId:practice.tasks[0].wordId,text:'笔记和评分独立保存',baseVersion:0};
+  const noteReceipt=await(await post(noteAction,'/api/cet?compact=1')).json();assert(noteReceipt.delta);assert.deepEqual(applyCetDelta(s,noteReceipt),await get());
+  const savedNote=await(await post(noteAction,'/api/cet?compact=1')).json();assert(savedNote.state);assert.equal(savedNote.state.personalNotes[noteAction.wordId].version,1);
   const status=await(await fetch(origin+'/api/cet/ai')).json();assert.equal(status.configured,false);
  }finally{await stop();}
 });

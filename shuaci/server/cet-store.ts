@@ -45,10 +45,11 @@ export function mutateCet(reduce:(before:CetSnapshot)=>CetState){const db=cetDB(
  if(!existsSync(file)){writeFileSync(file+'.partial',JSON.stringify(before),{mode:0o600});renameSync(file+'.partial',file);}
  db.prepare('UPDATE cet_state SET revision=revision+1,payload=? WHERE id=1').run(payload);db.exec('COMMIT');return {revision:before.revision+1,state:checked};
  }catch(e){db.exec('ROLLBACK');throw e;}}
-export function saveCet(action:CetAction){return mutateCet(before=>{if(before.state.operations.includes(action.id))return before.state;
+export function saveCetUpdate(action:CetAction){let previous:CetSnapshot|undefined;const next=mutateCet(before=>{previous=before;if(before.state.operations.includes(action.id))return before.state;
  if(action.revision>before.revision||(['settings','focus'].includes(action.type)&&action.revision!==before.revision))throw new LearningError('计划已更新，请重新读取后再保存。',409);
  return applyCetAction(before.state,action,cetCatalog().words);
- });}
+ });return {before:previous!,next};}
+export function saveCet(action:CetAction){return saveCetUpdate(action).next;}
 export function restoreCet(state:CetState,revision:number,epoch:string,id:string,history:AiResult[]=[] ){return mutateCet(before=>{
  if(before.state.operations.includes(id))return before.state;
  if(before.revision!==revision||before.state.epoch!==epoch)throw new LearningError('备份确认后有新的进度，请重新载入再恢复。',409);

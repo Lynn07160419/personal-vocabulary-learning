@@ -3,7 +3,8 @@ import {LearningError,normalize} from './model';
 import {shuffled,spellingCorrect} from './engine';
 import {cetKey,cetSkills,type CetState,type CetWord,type CetTask,type CetSession,type CetAction,type CetSkill} from './cet-model';
 const scheduler=fsrs({request_retention:0.9});
-export const shanghaiDay=(date:Date|string)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(date));
+const shanghaiDateFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
+export const shanghaiDay=(date:Date|string)=>shanghaiDateFormatter.format(new Date(date));
 export function histories(s:CetState){const map=new Map<string,CetState['events']>();for(const e of s.events){const key=cetKey(e.wordId,e.skill);if(!map.has(key))map.set(key,[]);map.get(key)!.push(e);}return map;}
 // Re-plan only unanswered tasks. Scores, cards, session IDs and the sampled words stay intact.
 export function readingFirstQueues(s:CetState,uuid=()=>crypto.randomUUID()):CetState{

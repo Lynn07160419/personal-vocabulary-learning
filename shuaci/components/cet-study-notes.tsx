@@ -5,14 +5,23 @@ import {enrichmentEntrySchema,type EnrichmentEntry,type CetWord,type LearningNot
 import {normalize} from '@/lib/model';
 
 const cache=new Map<string,EnrichmentEntry|null>();
+const loading=new Map<string,Promise<EnrichmentEntry|null>>();
+export function prefetchCetStudyNotes(term:string):Promise<EnrichmentEntry|null>{
+ const key=normalize(term);if(cache.has(key))return Promise.resolve(cache.get(key)??null);
+ const pending=loading.get(key);if(pending)return pending;
+ const request=appFetch('/api/cet/note?term='+encodeURIComponent(key),{signal:AbortSignal.timeout(20000)})
+  .then(async response=>{if(!response.ok)throw Error('note');const data=await response.json(),value=data.enrichment?enrichmentEntrySchema.parse(data.enrichment):null;cache.set(key,value);return value;})
+  .finally(()=>loading.delete(key));
+ loading.set(key,request);return request;
+}
 export function CetStudyNotes({word,note,compact=false,englishOnly=false,askDisabled,onAsk}:{word:CetWord;note?:LearningNote;compact?:boolean;englishOnly?:boolean;askDisabled:boolean;onAsk:()=>void}){
  const key=normalize(word.term),[extra,setExtra]=useState(cache.get(key)),[failed,setFailed]=useState(false),[attempt,setAttempt]=useState(0);
  useEffect(()=>{
   setFailed(false);
   if(cache.has(key)){setExtra(cache.get(key)??null);return;}
   let live=true;setExtra(undefined);
-  appFetch('/api/cet/note?term='+encodeURIComponent(key),{signal:AbortSignal.timeout(20000)})
-   .then(async r=>{if(!r.ok)throw Error('note');const d=await r.json();const value=d.enrichment?enrichmentEntrySchema.parse(d.enrichment):null;cache.set(key,value);if(live)setExtra(value);})
+  prefetchCetStudyNotes(key)
+   .then(value=>{if(live)setExtra(value);})
    .catch(()=>{if(live)setFailed(true);});
   return()=>{live=false;};
  },[key,attempt]);

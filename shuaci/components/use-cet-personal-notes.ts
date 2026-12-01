@@ -2,6 +2,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {appFetch} from '@/lib/paths';
 import {cetActionSchema,type CetAction,type CetSnapshot} from '@/lib/cet-model';
+import {resolveCetUpdate} from '@/lib/cet-client-sync';
 
 type NoteAction=Extract<CetAction,{type:'personal-note'}>;
 export type NoteDraft={text:string;baseVersion:number;pending?:NoteAction;error?:string;conflict?:boolean};
@@ -56,7 +57,7 @@ export function useCetPersonalNotes(snapshot:CetSnapshot|undefined,onSnapshot:(s
   const action:NoteAction=d.pending??{id:crypto.randomUUID(),revision:current.revision,epoch:operationEpoch,type:'personal-note',wordId:id,text:d.text,baseVersion:d.baseVersion};
   inFlight.current=true;setSaving(id);persist({...ref.current,[id]:{...d,pending:action,error:undefined}});
   try{
-   const response=await appFetch('/api/cet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(action),signal:AbortSignal.timeout(20000)}),data=await response.json();
+   const response=await appFetch('/api/cet?compact=1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(action),signal:AbortSignal.timeout(20000)}),data=await response.json();
    if(!response.ok){
     if(response.status===409){
      const latest=await appFetch('/api/cet',{cache:'no-store',signal:AbortSignal.timeout(20000)});
@@ -69,7 +70,7 @@ export function useCetPersonalNotes(snapshot:CetSnapshot|undefined,onSnapshot:(s
     }
     throw Error(data.error||'笔记暂未同步');
    }
-   const next=data as CetSnapshot;acceptRef.current(next);
+   const next=await resolveCetUpdate(data,stateRef.current);acceptRef.current(next);
    if(epochRef.current!==operationEpoch)return;
    const live=ref.current[id];if(!live)return;
    const remaining={...ref.current};

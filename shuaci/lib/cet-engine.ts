@@ -2,6 +2,7 @@ import {createEmptyCard,fsrs,type Card,type Grade} from 'ts-fsrs';
 import {LearningError,normalize} from './model';
 import {shuffled,spellingCorrect} from './engine';
 import {cetKey,cetSkills,type CetState,type CetWord,type CetTask,type CetSession,type CetAction,type CetSkill} from './cet-model';
+import xhsDay4 from '../sources/cet/xhs-day4-20261207.json';
 const scheduler=fsrs({request_retention:0.9});
 const shanghaiDateFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
 export const shanghaiDay=(date:Date|string)=>shanghaiDateFormatter.format(new Date(date));
@@ -17,7 +18,7 @@ export function readingFirstQueues(s:CetState,uuid=()=>crypto.randomUUID()):CetS
   changed=true;return {...task,id:uuid(),skill:'reading' as const,kind:session.kind==='diagnostic'?'diagnostic' as const:reading?'review' as const:'new' as const};
  }).filter(task=>{
   // Old practice queues may contain untested abilities. Leave these for assessment instead.
-  if(session.kind==='practice'&&!answered.has(task.id)&&!map.has(cetKey(task.wordId,task.skill))){changed=true;return false;}
+  if(session.kind==='practice'&&!session.scope&&!answered.has(task.id)&&!map.has(cetKey(task.wordId,task.skill))){changed=true;return false;}
   return true;
  })}));
  return changed?{...s,sessions}:s;
@@ -103,16 +104,31 @@ export function cetReport(s:CetState,words:CetWord[],now=new Date()){
 }
 function taskIndex(s:CetState){const answered=new Set<string>(),tested=new Set<string>(),reading=new Map<string,boolean>();for(const e of s.events){answered.add(e.taskId);tested.add(cetKey(e.wordId,e.skill));if(e.skill==='reading')reading.set(e.wordId,e.independent);}return {answered,tested,reading};}
 function needsAnswer(task:CetTask,session:CetSession,index:ReturnType<typeof taskIndex>){return !index.answered.has(task.id)&&(session.assessment!=='full'||(!index.tested.has(cetKey(task.wordId,task.skill))&&(task.skill==='reading'||index.reading.get(task.wordId))));}
-export function activeSession(s:CetState,kind?:CetSession['kind']){const index=taskIndex(s);return s.sessions.findLast(x=>(!kind||x.kind===kind)&&(!!x.lessonEventId||x.tasks.some(t=>needsAnswer(t,x,index))));}
+export type CetSessionKind=CetSession['kind']|'spotlight';
+export function activeSession(s:CetState,kind?:CetSessionKind){const index=taskIndex(s);return s.sessions.findLast(x=>(!kind||(kind==='spotlight'?x.scope===xhsDay4.id:kind==='practice'?x.kind==='practice'&&!x.scope:x.kind===kind))&&(!!x.lessonEventId||x.tasks.some(t=>needsAnswer(t,x,index))));}
 export function currentTask(s:CetState,session:CetSession){const index=taskIndex(s);return session.tasks.find(t=>needsAnswer(t,session,index));}
+export function spotlightProgress(s:CetState,words:CetWord[]){
+ const byTerm=new Map(words.map(w=>[normalize(w.term),w]));
+ const selected=xhsDay4.terms.map(term=>byTerm.get(normalize(term))).filter((word):word is CetWord=>!!word&&!!word.meaning);
+ const ids=new Set(selected.map(w=>w.id));
+ const answered=new Set(s.events.filter(e=>e.scope===xhsDay4.id&&e.skill==='reading'&&ids.has(e.wordId)).map(e=>e.wordId));
+ return {total:xhsDay4.terms.length,answered:answered.size,remaining:selected.filter(w=>!answered.has(w.id)),complete:selected.length===xhsDay4.terms.length&&answered.size===xhsDay4.terms.length,available:selected.length===xhsDay4.terms.length};
+}
 function spacingChecker(s:CetState,now:Date){
  const last=new Map<string,string>(),recent=new Set<string>();for(const e of s.events)last.set(e.wordId,e.at);
  for(let i=s.events.length-1;i>=0&&recent.size<5;i--)recent.add(s.events[i].wordId);
  return (wordId:string)=>!last.has(wordId)||+now-Date.parse(last.get(wordId)!)>=120000||!recent.has(wordId);
 }
-export function makeSession(s:CetState,words:CetWord[],kind:CetSession['kind'],now=new Date(),uuid=()=>crypto.randomUUID(),random=Math.random):CetSession{
+export function makeSession(s:CetState,words:CetWord[],kind:CetSessionKind,now=new Date(),uuid=()=>crypto.randomUUID(),random=Math.random):CetSession{
  const ready=words.filter(w=>w.meaning),tasks:CetTask[]=[];
- if(kind==='diagnostic'){
+ if(kind==='spotlight'){
+  const progress=spotlightProgress(s,ready);if(!progress.available)throw new LearningError('专项词表尚未准备完整，请稍后重试。');
+  if(progress.complete)throw new LearningError('这 50 个词已测完。');
+  const spaced=spacingChecker(s,now),candidates=shuffled(progress.remaining.filter(w=>spaced(w.id)),random);
+  candidates.slice(0,10).forEach(w=>tasks.push({id:uuid(),wordId:w.id,skill:'reading',kind:'check'}));
+  if(!tasks.length)throw new LearningError('剩余词刚练过，先休息两分钟再继续。');
+  return {id:uuid(),kind:'practice',scope:'xhs-day4-20261207',tasks,startedAt:now.toISOString()};
+ }else if(kind==='diagnostic'){
   const map=histories(s),coverage=diagnosticCoverage(s,ready,map),skill=coverage.stage;
   if(!skill)throw new LearningError('全库已逐词完成摸底；词义薄弱的词先进入学习，再补测暂缓的能力。');
   const isSpaced=spacingChecker(s,now),candidates=shuffled(ready.filter(w=>!map.has(cetKey(w.id,skill))&&(skill==='reading'||map.get(cetKey(w.id,'reading'))?.at(-1)?.independent)&&isSpaced(w.id)),random);
@@ -186,7 +202,7 @@ export function applyCetAction(old:CetState,action:CetAction,words:CetWord[],now
   const card:Card=previous?{...previous,due:new Date(previous.due),last_review:previous.last_review?new Date(previous.last_review):undefined}:createEmptyCard(now);
   s.cards[key]=JSON.parse(JSON.stringify(scheduler.next(card,now,grade as Grade).card));
   const last=s.events.findLast(e=>e.wordId===word.id&&e.skill===task.skill);
-  s.events.push({id:action.id,sessionId:session.id,taskId:task.id,wordId:word.id,skill:task.skill,at:now.toISOString(),grade,hintLevel:action.hintLevel,answer:action.answer,seconds:Math.max(1,Math.min(300,action.seconds)),independent:grade===3,delayed:!!last&&+now-Date.parse(last.at)>=86400000,kind:task.kind});
+  s.events.push({id:action.id,sessionId:session.id,taskId:task.id,wordId:word.id,skill:task.skill,at:now.toISOString(),grade,hintLevel:action.hintLevel,answer:action.answer,seconds:Math.max(1,Math.min(300,action.seconds)),independent:grade===3,delayed:!!last&&+now-Date.parse(last.at)>=86400000,kind:task.kind,...(session.scope?{scope:session.scope}:{})});
   if(session.kind==='practice'&&grade!==3)s.sessions=s.sessions.map(x=>x.id===session.id?{...x,lessonEventId:action.id}:x);
   if(s.stage&&task.kind==='review'&&grade===3&&s.stage.words.some(w=>w.wordId===word.id&&w.skill===task.skill)&&!s.stage.passed.includes(key)){
    s.stage={...s.stage,passed:[...s.stage.passed,key]};

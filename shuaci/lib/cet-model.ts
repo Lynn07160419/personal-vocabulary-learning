@@ -2,7 +2,7 @@ import {z} from 'zod';
 export const cetSkill=z.enum(['reading','production','spelling']);
 export type CetSkill=z.infer<typeof cetSkill>;
 export const cetSkillNames:Record<CetSkill,string>={reading:'英译中',production:'中译英回忆',spelling:'英文拼写'};
-export const cetWordSchema=z.object({id:z.string(),term:z.string(),meaning:z.string(),pos:z.string().default(''),variants:z.array(z.string()).default([]),pages:z.array(z.number()).default([]),starred:z.boolean().default(false),derivative:z.boolean().default(false),phonetic:z.string().optional(),frequency:z.number().optional(),definitionSource:z.string().optional(),definitionStatus:z.string().optional(),definitionSourceUrl:z.string().optional(),definitionTreatment:z.string().optional()});
+export const cetWordSchema=z.object({id:z.string(),term:z.string(),meaning:z.string(),pos:z.string().default(''),variants:z.array(z.string()).default([]),pages:z.array(z.number()).default([]),starred:z.boolean().default(false),derivative:z.boolean().default(false),phonetic:z.string().optional(),frequency:z.number().optional(),definitionSource:z.string().optional(),definitionStatus:z.string().optional(),definitionSourceUrl:z.string().optional(),definitionTreatment:z.string().optional(),spotlightMeaning:z.string().optional()});
 export type CetWord=z.infer<typeof cetWordSchema>;
 export const learningNoteSchema=z.object({term:z.string(),meaningFocus:z.string(),contextEnglish:z.string(),contextChinese:z.string(),collocation:z.string(),mnemonic:z.string(),confusable:z.array(z.object({term:z.string(),distinction:z.string()})),etymology:z.object({text:z.string(),sourceUrl:z.string().url()}).optional()});
 export type LearningNote=z.infer<typeof learningNoteSchema>;
@@ -37,13 +37,13 @@ export const settingsSchema=z.object({examDate:z.string().regex(/^\d{4}-\d{2}-\d
 export type CetSettings=z.infer<typeof settingsSchema>;
 const taskSchema=z.object({id:z.string().uuid(),wordId:z.string(),skill:cetSkill,kind:z.enum(['diagnostic','review','new','check'])});
 export type CetTask=z.infer<typeof taskSchema>;
-export const sessionSchema=z.object({id:z.string().uuid(),kind:z.enum(['diagnostic','practice']),assessment:z.literal('full').optional(),tasks:z.array(taskSchema).max(60),startedAt:z.string().datetime(),lessonEventId:z.string().uuid().nullable().optional()});
+export const sessionSchema=z.object({id:z.string().uuid(),kind:z.enum(['diagnostic','practice']),scope:z.literal('xhs-day4-20261207').optional(),assessment:z.literal('full').optional(),tasks:z.array(taskSchema).max(60),startedAt:z.string().datetime(),lessonEventId:z.string().uuid().nullable().optional()});
 export type CetSession=z.infer<typeof sessionSchema>;
 // One stage locks at most 30 word+ability goals. passed stores cetKey(wordId, skill).
 // Legacy word-only passes are reconciled against answer evidence before use.
 export const cetStageSchema=z.object({index:z.number().int().nonnegative(),words:z.array(z.object({wordId:z.string(),skill:cetSkill})).max(60),passed:z.array(z.string()).max(60),createdAt:z.string().datetime()});
 export type CetStage=z.infer<typeof cetStageSchema>;
-export const cetEventSchema=z.object({id:z.string().uuid(),taskId:z.string().uuid(),sessionId:z.string().uuid(),wordId:z.string(),skill:cetSkill,at:z.string().datetime(),grade:z.number().int().min(1).max(3),hintLevel:z.number().int().min(0).max(120),answer:z.string().max(500),independent:z.boolean(),delayed:z.boolean(),seconds:z.number().min(1).max(300),kind:z.enum(['diagnostic','review','new','check'])});
+export const cetEventSchema=z.object({id:z.string().uuid(),taskId:z.string().uuid(),sessionId:z.string().uuid(),wordId:z.string(),skill:cetSkill,at:z.string().datetime(),grade:z.number().int().min(1).max(3),hintLevel:z.number().int().min(0).max(120),answer:z.string().max(500),independent:z.boolean(),delayed:z.boolean(),seconds:z.number().min(1).max(300),kind:z.enum(['diagnostic','review','new','check']),scope:z.literal('xhs-day4-20261207').optional()});
 export type CetEvent=z.infer<typeof cetEventSchema>;
 export const cardSchema=z.object({due:z.string().datetime(),stability:z.number(),difficulty:z.number(),elapsed_days:z.number(),scheduled_days:z.number(),reps:z.number().int(),lapses:z.number().int(),learning_steps:z.number().int(),state:z.number().int(),last_review:z.string().datetime().optional()});
 export const aiProposalSchema=z.object({reply:z.string().min(1).max(5000),focusWordIds:z.array(z.string()).max(40),confusionGroups:z.array(z.object({wordIds:z.array(z.string()).min(2).max(6),explanation:z.string().max(1000)})).max(6),suggestedNewWordCap:z.number().int().min(0).max(100).nullable(),suggestedDailyMinutes:z.number().int().min(10).max(240).nullable(),reason:z.string().max(2000)}).strict();
@@ -54,12 +54,14 @@ export const cetStateSchema=z.object({schema:z.literal(1),epoch:z.string().uuid(
  if(new Set(s.events.map(e=>e.id)).size!==s.events.length||new Set(s.events.map(e=>e.taskId)).size!==s.events.length)c.addIssue({code:'custom',message:'重复的答题记录'});
  for(const e of s.events)if(e.independent!==(e.grade===3&&e.hintLevel===0)||(e.hintLevel>0&&e.grade!==1))c.addIssue({code:'custom',message:'回忆记录不一致'});
  for(const session of s.sessions)if(session.lessonEventId&&(session.kind!=='practice'||!s.events.some(e=>e.id===session.lessonEventId&&e.sessionId===session.id&&!e.independent)))c.addIssue({code:'custom',message:'讲解对应的答题记录不存在'});
+ for(const session of s.sessions)if(session.scope&&(session.kind!=='practice'||session.tasks.some(t=>t.skill!=='reading'||t.kind!=='check')))c.addIssue({code:'custom',message:'专项练习队列无效'});
+ for(const event of s.events)if(event.scope&&(event.kind!=='check'||event.skill!=='reading'))c.addIssue({code:'custom',message:'专项练习记录无效'});
 });
 export type CetState=z.infer<typeof cetStateSchema>;
 export type CetSnapshot={revision:number;state:CetState};
 const base={id:z.string().uuid(),revision:z.number().int().nonnegative(),epoch:z.string().uuid()};
 export const cetActionSchema=z.discriminatedUnion('type',[
- z.object({...base,type:z.literal('start'),kind:z.enum(['diagnostic','practice'])}),
+ z.object({...base,type:z.literal('start'),kind:z.enum(['diagnostic','practice','spotlight'])}),
  z.object({...base,type:z.literal('review'),sessionId:z.string().uuid(),taskId:z.string().uuid(),grade:z.number().int().min(1).max(3),hintLevel:z.number().int().min(0).max(120),answer:z.string().max(500),seconds:z.number().min(1).max(300)}),
  z.object({...base,type:z.literal('lesson'),sessionId:z.string().uuid(),eventId:z.string().uuid()}),
  z.object({...base,type:z.literal('personal-note'),wordId:z.string(),text:z.string().max(5000),baseVersion:z.number().int().nonnegative()}),

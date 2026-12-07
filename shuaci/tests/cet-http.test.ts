@@ -13,7 +13,7 @@ test('CET HTTP round trip: full diagnostic batches beyond sixty, restart, lost r
  const get=async()=>(await fetch(origin+'/api/cet')).json();
  const post=(body:unknown,path='/api/cet',source=origin)=>fetch(origin+path,{method:'POST',headers:{Origin:source,'Content-Type':'application/json'},body:JSON.stringify(body)});
  try{
-  await start();let s=await get();const catalog=await(await fetch(origin+'/api/cet/catalog')).json();assert.equal(catalog.words.length,7863);
+  await start();let s=await get();const catalog=await(await fetch(origin+'/api/cet/catalog')).json();assert.equal(catalog.words.length,7864);assert.equal(catalog.words.find((w:{term:string})=>w.term==='telemedicine')?.meaning,'远程医疗');assert.equal(catalog.words.find((w:{term:string})=>w.term==='sustainable')?.spotlightMeaning,'可持续的');assert.equal(catalog.words.find((w:{term:string})=>w.term==='judgment')?.spotlightMeaning,'判断力；识别力');
   const note=await fetch(origin+'/api/cet/note?term=deceive');assert.equal(note.status,200);assert((await note.json()).enrichment.his.includes('decipere'));
   const startAction={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'start',kind:'diagnostic'};
   assert.equal((await post(startAction,'/api/cet','https://other.example')).status,403);
@@ -48,6 +48,15 @@ test('CET HTTP round trip: full diagnostic batches beyond sixty, restart, lost r
   const noteAction={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'personal-note',wordId:practice.tasks[0].wordId,text:'笔记和评分独立保存',baseVersion:0};
   const noteReceipt=await(await post(noteAction,'/api/cet?compact=1')).json();assert(noteReceipt.delta);assert.deepEqual(applyCetDelta(s,noteReceipt),await get());
   const savedNote=await(await post(noteAction,'/api/cet?compact=1')).json();assert(savedNote.state);assert.equal(savedNote.state.personalNotes[noteAction.wordId].version,1);
+  s=await get();const oldPractice=structuredClone(s.state.sessions.find((x:{id:string})=>x.id===practice.id));const oldStage=structuredClone(s.state.stage);
+  const spotlightStart={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'start',kind:'spotlight'};
+  const spotlightReceipt=await(await post(spotlightStart,'/api/cet?compact=1')).json();assert(spotlightReceipt.delta);s=applyCetDelta(s,spotlightReceipt);assert(s);
+  const spotlight=s.state.sessions.at(-1);assert.equal(spotlight.scope,'xhs-day4-20261207');assert.equal(spotlight.tasks.length,10);assert(spotlight.tasks.every((t:{skill:string})=>t.skill==='reading'));
+  const check={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'review',sessionId:spotlight.id,taskId:spotlight.tasks[0].id,grade:1,hintLevel:0,answer:'',seconds:10};
+  const checkReceipt=await(await post(check,'/api/cet?compact=1')).json();assert(checkReceipt.delta);s=applyCetDelta(s,checkReceipt);assert(s);assert.equal(s.state.events.at(-1).scope,'xhs-day4-20261207');
+  assert.deepEqual(s.state.stage,oldStage);assert.deepEqual(s.state.sessions.find((x:{id:string})=>x.id===practice.id),oldPractice);
+  await stop();await start();const resumed=await get();assert.equal(resumed.state.sessions.find((x:{id:string})=>x.id===spotlight.id).lessonEventId,check.id);assert.equal(resumed.state.events.filter((e:{id:string})=>e.id===check.id).length,1);
+  assert.equal((await post({...check,id:randomUUID()})).status,409);
   const status=await(await fetch(origin+'/api/cet/ai')).json();assert.equal(status.configured,false);
  }finally{await stop();}
 });

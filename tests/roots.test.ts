@@ -9,7 +9,7 @@ import {recordingFor,hasRecording} from '../lib/roots-audio';
 const review=(overrides:Partial<Extract<RootsAction,{type:'review'}>>={}):Extract<RootsAction,{type:'review'}>=>({type:'review',id:randomUUID(),revision:0,itemId:'word-neurology',skill:'reading',grade:3,assisted:false,heard:false,cardVersion:0,...overrides});
 const now=new Date('2026-11-15T08:00:00Z');
 test('30 source families and all 115 example rows retain original terms, meanings and page references',()=>{
- assert.equal(originalRootGroups.length,30);assert.equal(rootGroups.length,42);assert.equal(rootItems.filter(i=>i.kind==='word').length,126);
+ assert.equal(originalRootGroups.length,30);assert.equal(rootGroups.filter(g=>g.unit!==5&&g.unit!==6).length,42);assert(rootItems.filter(i=>i.kind==='word').length>=126);
  assert.equal(originalRootGroups.filter(g=>g.unit===3).length,17);assert.equal(originalRootGroups.filter(g=>g.unit===4).length,13);
  assert.equal(rootItems.length,new Set(rootItems.map(i=>i.id)).size);
  assert.equal(originalRootGroups.reduce((n,g)=>n+g.words.length,0),115);
@@ -128,7 +128,7 @@ test('standalone root practice and its counts exclude example words and other un
  assert(queue.slice(0,4).every(i=>focusRootIds.includes(i.id)));assert.equal(queue[4].id,'root-neuro');
  const stats=rootStats(s,'reading',later,filter);
  assert.equal(stats.total,21);assert.equal(stats.reviewed,1);assert.equal(stats.due,5);
- assert.equal(rootStats(s,'reading',later,{unit:0,kind:'root'}).total,42);
+ assert.equal(rootStats(s,'reading',later,{unit:0,kind:'root'}).total,rootItems.filter(i=>i.kind==='root').length);
 });
 test('client listening prompt does not render hidden English in recall and exposes no spelling input',()=>{
  const code=readFileSync(new URL('../app/roots/roots-notebook.tsx',import.meta.url),'utf8');

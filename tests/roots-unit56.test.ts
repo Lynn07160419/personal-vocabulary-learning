@@ -60,8 +60,23 @@ test('unfamiliar new words link their actual components to root meaning practice
  assert(distractorsFor(rootItemMap.get('word-angioplasty')!,56).every(i=>i.sources.some(s=>s.unit===5||s.unit===6)));
 });
 test('affix audio, when present, is the correct prefix or suffix',()=>{
- for(const g of source56.groups){const audio=recordingFor(g.id);if(!audio)continue;const suffix=g.form.startsWith('-');assert(suffix?audio.headword.startsWith('-'):audio.headword.endsWith('-'),`${g.id}: ${audio.headword}`);}
+ for(const g of source56.groups){const audio=recordingFor(g.id);if(!audio)continue;const suffix=g.form.startsWith('-');const documentedWords:Record<string,string>={'root-blast':'blast','root-genesis':'genesis','root-cyte':'site','root-syn':'sin'};if(documentedWords[g.id]){assert.equal(audio.headword,documentedWords[g.id]);assert(audio.note?.includes('录音词头'));continue;}assert(suffix?audio.headword.startsWith('-'):audio.headword.endsWith('-'),`${g.id}: ${audio.headword}`);}
  for(const term of ['pluriglandular','panhysterectomy','heteroplasty'])assert.equal(recordingFor('word-'+term)?.sourceName,'课程课件内嵌录音');
  assert(filteredRoots({unit:56,kind:'word',skill:'reading'}).every(i=>recordingFor(i.id)));
  assert.equal(rootGroups.length,new Set(rootGroups.map(g=>g.id)).size);
+});
+test('newly sourced recordings enter listening without changing an existing pass',()=>{
+ const ids=['root-cardio','root-hemo','root-con','root-pan','root-blast','root-genesis','root-cyte','root-syn'];
+ const filter={unit:56 as const,kind:'root' as const,skill:'listening' as const};
+ const pool=filteredRoots(filter).map(i=>i.id);
+ for(const id of ids){assert(pool.includes(id),id);assert(recordingFor(id)?.src.endsWith(`${id}.mp3`));}
+ assert(recordingFor('root-hemo')?.note?.includes('haemo-'));
+ for(const id of ['root-blast','root-genesis','root-cyte','root-syn'])assert(recordingFor(id)?.note?.includes('录音词头'));
+ const allRoots=filteredRoots({unit:0,kind:'root',skill:'listening'}).map(i=>i.id);
+ for(const id of ['root-peri','root-nephro','root-chemo','root-therapy','root-tic'])assert(allRoots.includes(id),id);
+ for(const id of ['root-chemo','root-therapy','root-tic'])assert(recordingFor(id)?.note?.includes('录音词头'));
+ const legacyIds=pool.filter(id=>!ids.includes(id));
+ const state={...emptyRoots(),shufflePasses:{'56:root:listening':{id:randomUUID(),filter,ids:legacyIds,afterEvent:0,startedAt:now.toISOString()}}};
+ assert.deepEqual(rootsStateSchema.parse(JSON.parse(JSON.stringify(state))),state);
+ assert.deepEqual(shuffleProgress(state,filter).remaining,legacyIds);
 });

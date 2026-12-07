@@ -1,0 +1,122 @@
+{
+  "root-cardio": {
+    "sourceUrl": "https://en.wiktionary.org/wiki/cardio-",
+    "sourceName": "Lingua Libre / Wikimedia Commons",
+    "accent": "English",
+    "headword": "cardio-",
+    "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/97/LL-Q1860_%28eng%29-Vealhurl-cardio.wav/LL-Q1860_%28eng%29-Vealhurl-cardio.wav.mp3",
+    "attribution": "Speaker: Vealhurl Recorder: Vealhurl; CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-cardio.wav",
+    "src": "/pronunciation/roots/root-cardio.mp3"
+  },
+  "root-hemo": {
+    "sourceUrl": "https://en.wiktionary.org/wiki/haemo-",
+    "sourceName": "Lingua Libre / Wikimedia Commons",
+    "accent": "English",
+    "headword": "haemo-",
+    "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/LL-Q1860_%28eng%29-Vealhurl-haemo-.wav/LL-Q1860_%28eng%29-Vealhurl-haemo-.wav.mp3",
+    "attribution": "Speaker: Vealhurl Recorder: Vealhurl; CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-haemo-.wav",
+    "note": "录音为英式拼写 haemo-；课件中的 hem/o 与 hemo- 对应。",
+    "src": "/pronunciation/roots/root-hemo.mp3"
+  },
+  "root-con": {
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/con",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "con-",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus70/eus70932.mp3",
+    "src": "/pronunciation/roots/root-con.mp3"
+  },
+  "root-pan": {
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/pan",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "pan-",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/p/pan/pan__/pan.mp3",
+    "src": "/pronunciation/roots/root-pan.mp3"
+  },
+  "root-blast": {
+    "sourceUrl": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/blast",
+    "sourceName": "美国国家癌症研究所医学词典",
+    "accent": "US",
+    "headword": "blast",
+    "audioUrl": "https://nci-media.cancer.gov/pdq/media/audio/731644.mp3",
+    "note": "录音词头为医学名词 blast（幼稚血细胞），与词缀 -blast 同音、同源。",
+    "src": "/pronunciation/roots/root-blast.mp3"
+  },
+  "root-genesis": {
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/genesis",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "genesis",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/g/gen/genes/genesis.mp3",
+    "note": "录音词头为同源单词 genesis；词缀 -genesis 在完整单词中的重音可能发生变化。",
+    "src": "/pronunciation/roots/root-genesis.mp3"
+  },
+  "root-peri": {
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/peri",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "peri-",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus73/eus73502.mp3",
+    "src": "/pronunciation/roots/root-peri.mp3"
+  },
+  "root-nephro": {
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/nephro",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "nephro-",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo11/cdo1121usneph3051.mp3",
+    "src": "/pronunciation/roots/root-nephro.mp3"
+  },
+  "root-chemo": {
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/chemo",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "chemo",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824uschem0441.mp3",
+    "note": "录音词头为同源单词 chemo；chem/o 在不同完整单词中也可能有其他读音。",
+    "src": "/pronunciation/roots/root-chemo.mp3"
+  },
+  "root-therapy": {
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/therapy",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "therapy",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/t/the/thera/therapy.mp3",
+    "note": "录音词头为同源单词 therapy，与词缀 -therapy 同音。",
+    "src": "/pronunciation/roots/root-therapy.mp3"
+  },
+  "root-tic": {
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/tic",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "tic",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/t/tic/tic__/tic.mp3",
+    "note": "录音词头为同音词 tic，对应词缀 -tic 的 /tɪk/ 读音。",
+    "src": "/pronunciation/roots/root-tic.mp3"
+  },
+  "root-cyte": {
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/site",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "site",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cit/cite_/cite.mp3",
+    "note": "录音词头为同音词 site，对应词缀 -cyte 的 /saɪt/ 读音。",
+    "src": "/pronunciation/roots/root-cyte.mp3"
+  },
+  "root-syn": {
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/sin",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "sin",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/s/sin/sin__/sin.mp3",
+    "note": "录音词头为同音词 sin，对应词缀 syn- 的 /sɪn/ 读音。",
+    "src": "/pronunciation/roots/root-syn.mp3"
+  }
+}

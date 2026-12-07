@@ -1,0 +1,1065 @@
+{
+  "word-hemorrhage": {
+    "src": "/pronunciation/words/word-hemorrhage.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/hemorrhage",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "hemorrhage",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/h/hem/hemor/hemorrhage.mp3"
+  },
+  "word-hemoglobin": {
+    "src": "/pronunciation/words/word-hemoglobin.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/hemoglobin",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "hemoglobin",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/h/hem/hemog/hemoglobin.mp3"
+  },
+  "word-hemophilia": {
+    "src": "/pronunciation/words/word-hemophilia.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/hemophilia",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "hemophilia",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/h/hem/hemop/hemophilia.mp3"
+  },
+  "word-hematology": {
+    "src": "/pronunciation/words/word-hematology.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/hematology",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "hematology",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/usg/usgyr/usgyro_017.mp3"
+  },
+  "word-vasodilation": {
+    "src": "/pronunciation/words/word-vasodilation.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/vasodilation",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "vasodilation",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus28/eus28981.mp3"
+  },
+  "word-vasoconstriction": {
+    "src": "/pronunciation/words/word-vasoconstriction.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/vasoconstriction",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "vasoconstriction",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus28/eus28979.mp3"
+  },
+  "word-vascular": {
+    "src": "/pronunciation/words/word-vascular.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/vascular",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "vascular",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/usv/usvas/usvascu001.mp3"
+  },
+  "word-vasectomy": {
+    "src": "/pronunciation/words/word-vasectomy.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/vasectomy",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "vasectomy",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus74/eus74812.mp3"
+  },
+  "word-vasospasm": {
+    "src": "/pronunciation/words/word-vasospasm.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/vasospasm",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "vasospasm",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo02/cdo0225usvaso2530.mp3"
+  },
+  "word-vasculitis": {
+    "src": "/pronunciation/words/word-vasculitis.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/vasculitis",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "vasculitis",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo02/cdo0225usvasc2528.mp3"
+  },
+  "word-vasculopathy": {
+    "src": "/pronunciation/words/word-vasculopathy.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-vasculopathy",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "vasculopathy",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/vasculopathy.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-vasculogenesis": {
+    "src": "/pronunciation/words/word-vasculogenesis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-vasculogenesis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "vasculogenesis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/vasculogenesis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-osteopathy": {
+    "src": "/pronunciation/words/word-osteopathy.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/osteopathy",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "osteopathy",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/uso/usost/usosteo001.mp3"
+  },
+  "word-osteoporosis": {
+    "src": "/pronunciation/words/word-osteoporosis.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/osteoporosis",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "osteoporosis",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus75/eus75318.mp3"
+  },
+  "word-osteotomy": {
+    "src": "/pronunciation/words/word-osteotomy.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/osteotomy",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "osteotomy",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/ces/cespu/cespus000818.mp3"
+  },
+  "word-osteoblast": {
+    "src": "/pronunciation/words/word-osteoblast.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/osteoblast",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "osteoblast",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824usoste1726.mp3"
+  },
+  "word-histology": {
+    "src": "/pronunciation/words/word-histology.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/histology",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "histology",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/ush/uship/ushippo009.mp3"
+  },
+  "word-histopathology": {
+    "src": "/pronunciation/words/word-histopathology.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/histopathology",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "histopathology",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo02/cdo0225ushist0903.mp3"
+  },
+  "word-chondrocyte": {
+    "src": "/pronunciation/words/word-chondrocyte.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/chondrocyte",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "chondrocyte",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824uschon0462.mp3"
+  },
+  "word-histogenesis": {
+    "src": "/pronunciation/words/word-histogenesis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-histogenesis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "histogenesis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/histogenesis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-chondritis": {
+    "src": "/pronunciation/words/word-chondritis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-chondritis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "chondritis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/chondritis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-chondroma": {
+    "src": "/pronunciation/words/word-chondroma.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-chondroma",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "chondroma",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/chondroma.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-angioplasty": {
+    "src": "/pronunciation/words/word-angioplasty.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/angioplasty",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "angioplasty",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus70/eus70201.mp3"
+  },
+  "word-angiogram": {
+    "src": "/pronunciation/words/word-angiogram.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/angiogram",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "angiogram",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824usangi0124.mp3"
+  },
+  "word-chondrogenesis": {
+    "src": "/pronunciation/words/word-chondrogenesis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-chondrogenesis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "chondrogenesis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/chondrogenesis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-angiosarcoma": {
+    "src": "/pronunciation/words/word-angiosarcoma.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/angiosarcoma",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "angiosarcoma",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/ces/cespu/cespus000045.mp3"
+  },
+  "word-hydrotherapy": {
+    "src": "/pronunciation/words/word-hydrotherapy.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/hydrotherapy",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "hydrotherapy",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus72/eus72281.mp3"
+  },
+  "word-angiogenesis": {
+    "src": "/pronunciation/words/word-angiogenesis.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/angiogenesis",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "angiogenesis",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824usangi0123.mp3"
+  },
+  "word-hydrocephalus": {
+    "src": "/pronunciation/words/word-hydrocephalus.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/hydrocephalus",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "hydrocephalus",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/ces/cespu/cespus000496.mp3"
+  },
+  "word-dehydration": {
+    "src": "/pronunciation/words/word-dehydration.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/dehydration",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "dehydration",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo03/cdo0318usdehy1313.mp3"
+  },
+  "word-hydrophobia": {
+    "src": "/pronunciation/words/word-hydrophobia.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/hydrophobia",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "hydrophobia",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/ush/ushun/ushunga027.mp3"
+  },
+  "word-congenital": {
+    "src": "/pronunciation/words/word-congenital.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/congenital",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "congenital",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus70/eus70955.mp3"
+  },
+  "word-consolidation": {
+    "src": "/pronunciation/words/word-consolidation.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/consolidation",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "consolidation",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/con/conso/consolidation.mp3"
+  },
+  "word-conjugate": {
+    "src": "/pronunciation/words/word-conjugate.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/conjugate",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "conjugate",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/con/conju/conjugate.mp3"
+  },
+  "word-pluripotent": {
+    "src": "/pronunciation/words/word-pluripotent.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/pluripotent",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "pluripotent",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo03/cdo0319usplur1334.mp3"
+  },
+  "word-transplant": {
+    "src": "/pronunciation/words/word-transplant.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/transplant",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "transplant",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/t/tra/trans/transplant_01_00.mp3"
+  },
+  "word-pluricellular": {
+    "src": "/pronunciation/words/word-pluricellular.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-pluricellular",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "pluricellular",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/pluricellular.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-transdermal": {
+    "src": "/pronunciation/words/word-transdermal.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/transdermal",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "transdermal",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824ustran2521.mp3"
+  },
+  "word-pluriform": {
+    "src": "/pronunciation/words/word-pluriform.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-pluriform",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "pluriform",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/pluriform.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-transurethral": {
+    "src": "/pronunciation/words/word-transurethral.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-transurethral",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "transurethral",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/transurethral.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-neoplasm": {
+    "src": "/pronunciation/words/word-neoplasm.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/neoplasm",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "neoplasm",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/ces/cespu/cespus000759.mp3"
+  },
+  "word-neonatal": {
+    "src": "/pronunciation/words/word-neonatal.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/neonatal",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "neonatal",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/n/neo/neona/neonatal.mp3"
+  },
+  "word-transcranial": {
+    "src": "/pronunciation/words/word-transcranial.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-transcranial",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "transcranial",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/transcranial.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-neophyte": {
+    "src": "/pronunciation/words/word-neophyte.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/neophyte",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "neophyte",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/n/neo/neoph/neophyte.mp3"
+  },
+  "word-alveolar": {
+    "src": "/pronunciation/words/word-alveolar.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/alveolar",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "alveolar",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus40/eus40119.mp3"
+  },
+  "word-neogenesis": {
+    "src": "/pronunciation/words/word-neogenesis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-neogenesis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "neogenesis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/neogenesis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-muscular": {
+    "src": "/pronunciation/words/word-muscular.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/muscular",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "muscular",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/m/mus/muscu/muscular.mp3"
+  },
+  "word-cellular": {
+    "src": "/pronunciation/words/word-cellular.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/cellular",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "cellular",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/usc/uscau/uscaust026.mp3"
+  },
+  "word-fibroblast": {
+    "src": "/pronunciation/words/word-fibroblast.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/fibroblast",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "fibroblast",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/ces/cespu/cespus000415.mp3"
+  },
+  "word-leukocyte": {
+    "src": "/pronunciation/words/word-leukocyte.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/leukocyte",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "leukocyte",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/usb/usb02/usb02652.mp3"
+  },
+  "word-myeloblast": {
+    "src": "/pronunciation/words/word-myeloblast.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/myeloblast",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "myeloblast",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824usmyel1587.mp3"
+  },
+  "word-erythrocyte": {
+    "src": "/pronunciation/words/word-erythrocyte.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/erythrocyte",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "erythrocyte",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus40/eus40768.mp3"
+  },
+  "word-thrombocyte": {
+    "src": "/pronunciation/words/word-thrombocyte.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/thrombocyte",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "thrombocyte",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824usthro2487.mp3"
+  },
+  "word-blastoma": {
+    "src": "/pronunciation/words/word-blastoma.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-blastoma",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "blastoma",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/blastoma.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-cytology": {
+    "src": "/pronunciation/words/word-cytology.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/cytology",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "cytology",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/usc/uscwt/uscwt__025.mp3"
+  },
+  "word-neurogenesis": {
+    "src": "/pronunciation/words/word-neurogenesis.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/neurogenesis",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "neurogenesis",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo11/cdo1121usneur3057.mp3"
+  },
+  "word-rhinoplasty": {
+    "src": "/pronunciation/words/word-rhinoplasty.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/rhinoplasty",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "rhinoplasty",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/ces/cespu/cespus001002.mp3"
+  },
+  "word-gametogenesis": {
+    "src": "/pronunciation/words/word-gametogenesis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-gametogenesis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "gametogenesis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/gametogenesis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-osteogenesis": {
+    "src": "/pronunciation/words/word-osteogenesis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-osteogenesis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "osteogenesis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/osteogenesis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-incision": {
+    "src": "/pronunciation/words/word-incision.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/incision",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "incision",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/i/inc/incis/incision.mp3"
+  },
+  "word-excision": {
+    "src": "/pronunciation/words/word-excision.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/excision",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "excision",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo03/cdo0318usexci1723.mp3"
+  },
+  "word-keratoplasty": {
+    "src": "/pronunciation/words/word-keratoplasty.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-keratoplasty",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "keratoplasty",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/keratoplasty.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-mammoplasty": {
+    "src": "/pronunciation/words/word-mammoplasty.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-mammoplasty",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "mammoplasty",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/mammoplasty.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-circumcision": {
+    "src": "/pronunciation/words/word-circumcision.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/circumcision",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "circumcision",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus70/eus70815.mp3"
+  },
+  "word-hydrogen": {
+    "src": "/pronunciation/words/word-hydrogen.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/hydrogen",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "hydrogen",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/h/hyd/hydro/hydrogen.mp3"
+  },
+  "word-lymphocyte": {
+    "src": "/pronunciation/words/word-lymphocyte.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/lymphocyte",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "lymphocyte",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus17/eus17498.mp3"
+  },
+  "word-adenoidectomy": {
+    "src": "/pronunciation/words/word-adenoidectomy.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/adenoidectomy",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "adenoidectomy",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824usaden0045.mp3"
+  },
+  "word-adenocarcinoma": {
+    "src": "/pronunciation/words/word-adenocarcinoma.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/adenocarcinoma",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "adenocarcinoma",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824usaden0043.mp3"
+  },
+  "word-thrombosis": {
+    "src": "/pronunciation/words/word-thrombosis.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/thrombosis",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "thrombosis",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/ust/usthi/usthist020.mp3"
+  },
+  "word-lymphadenitis": {
+    "src": "/pronunciation/words/word-lymphadenitis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-lymphadenitis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "lymphadenitis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/lymphadenitis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-lymphangiogram": {
+    "src": "/pronunciation/words/word-lymphangiogram.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-lymphangiogram",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "lymphangiogram",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/lymphangiogram.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-adenopathy": {
+    "src": "/pronunciation/words/word-adenopathy.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-adenopathy",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "adenopathy",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/adenopathy.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-myelopathy": {
+    "src": "/pronunciation/words/word-myelopathy.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/myelopathy",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "myelopathy",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo02/cdo0225usmyel1415.mp3"
+  },
+  "word-myelitis": {
+    "src": "/pronunciation/words/word-myelitis.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/myelitis",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "myelitis",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo02/cdo0225usmyel1414.mp3"
+  },
+  "word-pandemic": {
+    "src": "/pronunciation/words/word-pandemic.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/pandemic",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "pandemic",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/usp/uspal/uspalav030.mp3"
+  },
+  "word-thrombolysis": {
+    "src": "/pronunciation/words/word-thrombolysis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-thrombolysis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "thrombolysis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/thrombolysis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-thrombectomy": {
+    "src": "/pronunciation/words/word-thrombectomy.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-thrombectomy",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "thrombectomy",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/thrombectomy.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-myelogram": {
+    "src": "/pronunciation/words/word-myelogram.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-myelogram",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "myelogram",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/myelogram.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-synthesis": {
+    "src": "/pronunciation/words/word-synthesis.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/synthesis",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "synthesis",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/s/syn/synth/synthesis.mp3"
+  },
+  "word-synapse": {
+    "src": "/pronunciation/words/word-synapse.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/synapse",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "synapse",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/uss/ussym/ussymph006.mp3"
+  },
+  "word-syndrome": {
+    "src": "/pronunciation/words/word-syndrome.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/syndrome",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "syndrome",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/s/syn/syndr/syndrome.mp3"
+  },
+  "word-panarthritis": {
+    "src": "/pronunciation/words/word-panarthritis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-panarthritis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "panarthritis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/panarthritis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-pancytopenia": {
+    "src": "/pronunciation/words/word-pancytopenia.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-pancytopenia",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "pancytopenia",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/pancytopenia.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-synchronous": {
+    "src": "/pronunciation/words/word-synchronous.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/synchronous",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "synchronous",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/usb/usb01/usb01668.mp3"
+  },
+  "word-monoclonal": {
+    "src": "/pronunciation/words/word-monoclonal.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/monoclonal",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "monoclonal",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/ces/cespu/cespus000720.mp3"
+  },
+  "word-mononuclear": {
+    "src": "/pronunciation/words/word-mononuclear.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/mononuclear",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "mononuclear",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus19/eus19116.mp3"
+  },
+  "word-heterosexual": {
+    "src": "/pronunciation/words/word-heterosexual.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/heterosexual",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "heterosexual",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/h/het/heter/heterosexual.mp3"
+  },
+  "word-monocyte": {
+    "src": "/pronunciation/words/word-monocyte.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/monocyte",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "monocyte",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824usmono1552.mp3"
+  },
+  "word-heterogeneous": {
+    "src": "/pronunciation/words/word-heterogeneous.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/heterogeneous",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "heterogeneous",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/h/het/heter/heterogeneous.mp3"
+  },
+  "word-monoplegia": {
+    "src": "/pronunciation/words/word-monoplegia.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-monoplegia",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "monoplegia",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/monoplegia.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-heterochromia": {
+    "src": "/pronunciation/words/word-heterochromia.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/heterochromia",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "heterochromia",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo06/cdo0623ushete1811.mp3"
+  },
+  "word-epiglottis": {
+    "src": "/pronunciation/words/word-epiglottis.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/epiglottis",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "epiglottis",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/use/usent/usentre018.mp3"
+  },
+  "word-epidermis": {
+    "src": "/pronunciation/words/word-epidermis.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/epidermis",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "epidermis",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/use/usent/usentre016.mp3"
+  },
+  "word-epicardium": {
+    "src": "/pronunciation/words/word-epicardium.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/epicardium",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "epicardium",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824usepic0982.mp3"
+  },
+  "word-epinephrine": {
+    "src": "/pronunciation/words/word-epinephrine.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/epinephrine",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "epinephrine",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo01/cdo0123usepin0807.mp3"
+  },
+  "word-leukemia": {
+    "src": "/pronunciation/words/word-leukemia.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/leukemia",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "leukemia",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/l/leu/leuke/leukemia.mp3"
+  },
+  "word-leucoderma": {
+    "src": "/pronunciation/words/word-leucoderma.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-leucoderma",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "leucoderma",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/leucoderma.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-leukoplakia": {
+    "src": "/pronunciation/words/word-leukoplakia.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-leukoplakia",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "leukoplakia",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/leukoplakia.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-erythropoiesis": {
+    "src": "/pronunciation/words/word-erythropoiesis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-erythropoiesis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "erythropoiesis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/erythropoiesis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-erythroblast": {
+    "src": "/pronunciation/words/word-erythroblast.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/erythroblast",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "erythroblast",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824useryt0996.mp3"
+  },
+  "word-erythroderma": {
+    "src": "/pronunciation/words/word-erythroderma.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-erythroderma",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "erythroderma",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/erythroderma.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-polycythemia": {
+    "src": "/pronunciation/words/word-polycythemia.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-polycythemia",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "polycythemia",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/polycythemia.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-allopathy": {
+    "src": "/pronunciation/words/word-allopathy.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/allopathy",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "allopathy",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus00/eus00952.mp3"
+  },
+  "word-polyarthritis": {
+    "src": "/pronunciation/words/word-polyarthritis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-polyarthritis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "polyarthritis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/polyarthritis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-polymyositis": {
+    "src": "/pronunciation/words/word-polymyositis.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-polymyositis",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "polymyositis",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/polymyositis.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-allograft": {
+    "src": "/pronunciation/words/word-allograft.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/allograft",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "allograft",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo08/cdo0824usallo0092.mp3"
+  },
+  "word-polyuria": {
+    "src": "/pronunciation/words/word-polyuria.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-polyuria",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "polyuria",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/polyuria.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-genetics": {
+    "src": "/pronunciation/words/word-genetics.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/genetics",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "genetics",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/g/gen/genet/genetics.mp3"
+  },
+  "word-allogeneic": {
+    "src": "/pronunciation/words/word-allogeneic.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-allogeneic",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "allogeneic",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/allogeneic.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-orthopedics": {
+    "src": "/pronunciation/words/word-orthopedics.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/orthopedics",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "orthopedics",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/uso/usorg/usorgan020.mp3"
+  },
+  "word-acoustics": {
+    "src": "/pronunciation/words/word-acoustics.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/acoustics",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "acoustics",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/a/aco/acous/acoustics.mp3"
+  },
+  "word-alloplasty": {
+    "src": "/pronunciation/words/word-alloplasty.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-alloplasty",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "alloplasty",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/alloplasty.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-pediatrics": {
+    "src": "/pronunciation/words/word-pediatrics.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/pediatrics",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "pediatrics",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo03/cdo0318uspedi3600.mp3"
+  },
+  "word-transfusion": {
+    "src": "/pronunciation/words/word-transfusion.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/transfusion",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "transfusion",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/t/tra/trans/transfusion.mp3"
+  },
+  "word-osteoplasty": {
+    "src": "/pronunciation/words/word-osteoplasty.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-osteoplasty",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "osteoplasty",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/osteoplasty.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-neuroblast": {
+    "src": "/pronunciation/words/word-neuroblast.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-neuroblast",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "neuroblast",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/neuroblast.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-cardiovascular": {
+    "src": "/pronunciation/words/word-cardiovascular.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/cardiovascular",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "cardiovascular",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/usc/uscar/uscarbi011.mp3"
+  },
+  "word-hemostasis": {
+    "src": "/pronunciation/words/word-hemostasis.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/hemostasis",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "hemostasis",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus13/eus13562.mp3"
+  },
+  "word-heterogeneity": {
+    "src": "/pronunciation/words/word-heterogeneity.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/heterogeneity",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "heterogeneity",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/ush/usher/usheroi013.mp3"
+  },
+  "word-monogenic": {
+    "src": "/pronunciation/words/word-monogenic.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/monogenic",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "monogenic",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo06/cdo0623usmono2595.mp3"
+  },
+  "word-panophobia": {
+    "src": "/pronunciation/words/word-panophobia.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-panophobia",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "panophobia",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/panophobia.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-genomics": {
+    "src": "/pronunciation/words/word-genomics.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/genomics",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "genomics",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cal/cald4/cald4us0984.mp3"
+  },
+  "word-epigenetic": {
+    "src": "/pronunciation/words/word-epigenetic.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/epigenetic",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "epigenetic",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/c/cdo/cdo03/cdo0318ushygg2390.mp3"
+  },
+  "word-thrombin": {
+    "src": "/pronunciation/words/word-thrombin.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/thrombin",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "thrombin",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus27/eus27305.mp3"
+  },
+  "word-proteomics": {
+    "src": "/pronunciation/words/word-proteomics.mp3",
+    "sourceUrl": "https://howjsay.com/how-to-pronounce-proteomics",
+    "sourceName": "Howjsay",
+    "accent": "UK",
+    "headword": "proteomics",
+    "audioUrl": "https://d1qx7pbj0dvboc.cloudfront.net/proteomics.mp3",
+    "recordingInfoUrl": "https://howjsay.com/notes"
+  },
+  "word-pluriglandular": {
+    "src": "/pronunciation/words/word-pluriglandular.m4a",
+    "sourceUrl": "https://my.feishu.cn/wiki/KDTgwSHtkiyvnZkDnxecpTsLnuc",
+    "sourceName": "课程课件内嵌录音",
+    "accent": "课件原声",
+    "headword": "pluriglandular",
+    "note": "Unit 5 PPT 第 233 页（飞书预览第 97 页）对应词条旁的原始音频。"
+  },
+  "word-panhysterectomy": {
+    "src": "/pronunciation/words/word-panhysterectomy.m4a",
+    "sourceUrl": "https://my.feishu.cn/wiki/KDTgwSHtkiyvnZkDnxecpTsLnuc",
+    "sourceName": "课程课件内嵌录音",
+    "accent": "课件原声",
+    "headword": "panhysterectomy",
+    "note": "Unit 6 PPT 第 197 页（飞书预览第 88 页）对应词条旁的原始音频。"
+  },
+  "word-heteroplasty": {
+    "src": "/pronunciation/words/word-heteroplasty.m4a",
+    "sourceUrl": "https://my.feishu.cn/wiki/KDTgwSHtkiyvnZkDnxecpTsLnuc",
+    "sourceName": "课程课件内嵌录音",
+    "accent": "课件原声",
+    "headword": "heteroplasty",
+    "note": "Unit 6 PPT 第 200 页（飞书预览第 91 页）对应词条旁的原始音频。"
+  }
+}

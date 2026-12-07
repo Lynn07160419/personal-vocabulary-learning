@@ -1,0 +1,118 @@
+{
+  "root-osteo": {
+    "src": "/pronunciation/roots/root-osteo.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/osteo",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "osteo-",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus20/eus20733.mp3"
+  },
+  "root-neo": {
+    "src": "/pronunciation/roots/root-neo.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/neo",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "neo-",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus73/eus73190.mp3"
+  },
+  "root-epi": {
+    "src": "/pronunciation/roots/root-epi.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/epi",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "epi-",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/e/eus/eus71/eus71597.mp3"
+  },
+  "root-ics": {
+    "src": "/pronunciation/roots/root-ics.mp3",
+    "sourceUrl": "https://dictionary.cambridge.org/us/pronunciation/english/ics",
+    "sourceName": "Cambridge Dictionary",
+    "accent": "US",
+    "headword": "-ics",
+    "audioUrl": "https://dictionary.cambridge.org/us/media/english/us_pron/u/usa/usa31/usa31245.mp3"
+  },
+  "root-hydro": {
+    "src": "/pronunciation/roots/root-hydro.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/hydro-",
+    "sourceName": "Lingua Libre / Wikimedia Commons",
+    "accent": "English",
+    "headword": "hydro-",
+    "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bb/LL-Q1860_%28eng%29-Flame%2C_not_lame-hydro-.wav/LL-Q1860_%28eng%29-Flame%2C_not_lame-hydro-.wav.mp3",
+    "attribution": "Speaker: Flame, not lame Recorder: Flame; CC0",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-hydro-.wav"
+  },
+  "root-angio": {
+    "src": "/pronunciation/roots/root-angio.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/angio-",
+    "sourceName": "Lingua Libre / Wikimedia Commons",
+    "accent": "English",
+    "headword": "angio-",
+    "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/56/LL-Q1860_%28eng%29-Vealhurl-angio-.wav/LL-Q1860_%28eng%29-Vealhurl-angio-.wav.mp3",
+    "attribution": "Speaker: Vealhurl Recorder: Vealhurl; CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-angio-.wav"
+  },
+  "root-trans": {
+    "src": "/pronunciation/roots/root-trans.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/trans-",
+    "sourceName": "Lingua Libre / Wikimedia Commons",
+    "accent": "English",
+    "headword": "trans-",
+    "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/LL-Q1860_%28eng%29-Vealhurl-trans-.wav/LL-Q1860_%28eng%29-Vealhurl-trans-.wav.mp3",
+    "attribution": "Speaker: Vealhurl Recorder: Vealhurl; CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-trans-.wav"
+  },
+  "root-hetero": {
+    "src": "/pronunciation/roots/root-hetero.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/hetero-",
+    "sourceName": "Lingua Libre / Wikimedia Commons",
+    "accent": "English",
+    "headword": "hetero-",
+    "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/21/LL-Q1860_%28eng%29-Flame%2C_not_lame-hetero-.wav/LL-Q1860_%28eng%29-Flame%2C_not_lame-hetero-.wav.mp3",
+    "attribution": "Speaker: Flame, not lame Recorder: Flame; CC0",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-hetero-.wav"
+  },
+  "root-mono": {
+    "src": "/pronunciation/roots/root-mono.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/mono-",
+    "sourceName": "Lingua Libre / Wikimedia Commons",
+    "accent": "English",
+    "headword": "mono-",
+    "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/57/LL-Q1860_%28eng%29-Vealhurl-mono-.wav/LL-Q1860_%28eng%29-Vealhurl-mono-.wav.mp3",
+    "attribution": "Speaker: Vealhurl Recorder: Vealhurl; CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-mono-.wav"
+  },
+  "root-poly": {
+    "src": "/pronunciation/roots/root-poly.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/poly-",
+    "sourceName": "Lingua Libre / Wikimedia Commons",
+    "accent": "English",
+    "headword": "poly-",
+    "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5e/LL-Q1860_%28eng%29-Vealhurl-poly-.wav/LL-Q1860_%28eng%29-Vealhurl-poly-.wav.mp3",
+    "attribution": "Speaker: Vealhurl Recorder: Vealhurl; CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-poly-.wav"
+  },
+  "root-allo": {
+    "src": "/pronunciation/roots/root-allo.mp3",
+    "sourceUrl": "https://en.wiktionary.org/wiki/allo-",
+    "sourceName": "Lingua Libre / Wikimedia Commons",
+    "accent": "English",
+    "headword": "allo-",
+    "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/LL-Q1860_%28eng%29-Flame%2C_not_lame-allo-.wav/LL-Q1860_%28eng%29-Flame%2C_not_lame-allo-.wav.mp3",
+    "attribution": "Speaker: Flame, not lame Recorder: Flame; CC0",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "assetSourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-allo-.wav"
+  }
+}

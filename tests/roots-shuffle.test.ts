@@ -13,7 +13,7 @@ const review=(state:RootsState,itemId:string,skill:'reading'|'listening'='readin
 test('full shuffle includes every mastered word without changing existing cards or events',()=>{
  let old=emptyRoots();for(const item of filteredRoots(filter))old=applyRootsAction(old,review(old,item.id),now);
  const before=JSON.stringify(old),action=start(),state=applyRootsAction(old,action,now,seeded(42)),p=shuffleProgress(state,filter);
- assert.equal(p.total,124);assert.equal(p.completed,0);assert.equal(new Set(p.remaining).size,124);
+ assert.equal(p.total,filteredRoots(filter).length);assert.equal(p.completed,0);assert.equal(new Set(p.remaining).size,p.total);
  assert.deepEqual([...p.remaining].sort(),filteredRoots(filter).map(i=>i.id).sort());
  assert.notDeepEqual(p.remaining,filteredRoots(filter).map(i=>i.id));
  assert.notDeepEqual(p.remaining,shuffleProgress(applyRootsAction(old,start(),now,seeded(99)),filter).remaining);
@@ -29,9 +29,9 @@ test('ten-item rounds cover a whole pass without repeats, and the next pass keep
   assert.deepEqual(continueShuffleRound(batch,state,shuffleKey(filter),pass.id),batch);
   for(const id of batch){assert(!seen.includes(id));seen.push(id);state=applyRootsAction(state,review(state,id),now);}
  }
- assert.equal(seen.length,124);assert.equal(shuffleProgress(state,filter).completed,124);
+ assert.equal(seen.length,filteredRoots(filter).length);assert.equal(shuffleProgress(state,filter).completed,seen.length);
  const next=applyRootsAction(state,start(),new Date(+now+1000),seeded(99));
- assert.equal(shuffleProgress(next,filter).completed,0);assert.equal(shuffleProgress(next,filter).total,124);
+ assert.equal(shuffleProgress(next,filter).completed,0);assert.equal(shuffleProgress(next,filter).total,seen.length);
  assert.deepEqual(next.events,state.events);assert.deepEqual(next.cards,state.cards);
  assert.deepEqual(continueShuffleRound(seen.slice(0,10),next,shuffleKey(filter),pass.id),[]);
 });
@@ -106,7 +106,7 @@ test('only cooling retries cannot start a new pass or repeat until two minutes a
  let state=applyRootsAction(emptyRoots(),start(),now,seeded(42));const p=shuffleProgress(state,filter),id='word-neurology';
  for(const word of p.remaining.filter(x=>x!==id))state=applyRootsAction(state,review(state,word),now);
  state=applyRootsAction(state,review(state,id,'reading',1),now);
- assert.equal(shuffleProgress(state,filter).completed,123);assert.deepEqual(shuffleQueue(state,filter,10,new Date(+now+119999)),[]);
+ assert.equal(shuffleProgress(state,filter).completed,p.total-1);assert.deepEqual(shuffleQueue(state,filter,10,new Date(+now+119999)),[]);
  assert.equal(applyRootsAction(state,start(),new Date(+now+1000)),state);
  state=applyRootsAction(state,review(state,id,'listening'),new Date(+now+60000));
  assert.deepEqual(shuffleQueue(state,filter,10,new Date(+now+179999)),[]);

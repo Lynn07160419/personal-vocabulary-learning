@@ -11,6 +11,7 @@ test('root API: saves survive restart, duplicate/conflict/invalid audio/restore 
  const start=async(shared)=>{child=spawn(process.execPath,['scripts/start-server.mjs'],{env:{...process.env,APP_DATA_DIR:dir,APP_ORIGIN:origin,ALLOW_EPHEMERAL_TEST_DATA:'1',PUBLIC_SHARED_MODE:shared?'1':'0',ALLOW_LOCAL_HTTP:'1',PORT:'3192'},stdio:['ignore','pipe','pipe']});let logs='';child.stdout.on('data',d=>logs+=d);child.stderr.on('data',d=>logs+=d);for(let i=0;i<100;i++){if(child.exitCode!==null)throw Error(logs);try{if((await fetch(origin+'/api/health')).ok)return;}catch{}await new Promise(r=>setTimeout(r,100));}throw Error(logs);};
  const stop=async()=>{if(!child||child.exitCode!==null)return;const end=new Promise(r=>child.once('exit',r));child.kill();await end;};
  const post=(body,headers={Origin:origin,'Content-Type':'application/json'})=>fetch(origin+'/api/roots',{method:'POST',headers,body:JSON.stringify(body)});
+ const getSnapshot=async()=>await(await fetch(origin+'/api/roots')).json();
  try{
   await start(true);const initial=await(await fetch(origin+'/api/roots')).json();assert.equal(initial.revision,0);
   const unchanged=await fetch(origin+'/api/roots?revision=0');assert.equal(unchanged.status,200);assert.match(unchanged.headers.get('cache-control'),/no-store/);
@@ -45,7 +46,7 @@ test('root API: saves survive restart, duplicate/conflict/invalid audio/restore 
   const startShuffle={type:'shuffle-start',id:randomUUID(),revision:latest.revision,filter:{unit:0,kind:'word',skill:'reading'}};
   assert.equal((await post(startShuffle)).status,200);
   let shuffled=await(await fetch(origin+'/api/roots')).json();
-  assert.equal(shuffled.state.shufflePasses['0:word:reading'].ids.length,124);
+  assert.equal(shuffled.state.shufflePasses['0:word:reading'].ids.length,252);
   assert.deepEqual(shuffled.state.cards,latest.state.cards);assert.deepEqual(shuffled.state.events,latest.state.events);
   assert.equal((await post(startShuffle)).status,200);assert.equal((await post({...startShuffle,id:randomUUID()})).status,200);
   assert.equal((await(await fetch(origin+'/api/roots')).json()).revision,shuffled.revision);
@@ -61,6 +62,13 @@ test('root API: saves survive restart, duplicate/conflict/invalid audio/restore 
   assert.deepEqual(afterDelta.state,{...shuffled.state,cards:{...shuffled.state.cards,...delta.delta.cards},events:[...shuffled.state.events,...delta.delta.events],operations:[...shuffled.state.operations.slice(-4999),fresh.id]});
   assert.deepEqual(await(await post(fresh,compactHeaders)).json(),afterDelta,'Duplicate compact saves must not add another answer');
   const stale=await(await post({...fresh,id:randomUUID()},compactHeaders)).json();assert(stale.state,'Concurrent device changes return the complete history');assert.equal(stale.delta,undefined);
+  const newUnitPass={type:'shuffle-start',id:randomUUID(),revision:stale.revision,filter:{unit:56,kind:'root',skill:'reading'}};
+  const newUnit=await(await post(newUnitPass)).json();assert.equal(newUnit.state.shufflePasses['56:root:reading'].ids.length,34);
+  assert.deepEqual(newUnit.state.events,stale.state.events);assert.deepEqual(newUnit.state.cards,stale.state.cards);
+  const newAudio={type:'review',id:randomUUID(),revision:newUnit.revision,itemId:'root-osteo',skill:'listening',grade:3,assisted:false,heard:true,cardVersion:0};
+  assert.equal((await post(newAudio)).status,200);assert.equal((await post(newAudio)).status,200);
+  const audioSaved=await getSnapshot();assert.equal(audioSaved.state.events.filter(e=>e.id===newAudio.id).length,1);
+  await stop();await start(true);assert.deepEqual((await getSnapshot()).state,audioSaved.state);
   await stop();await start(false);assert.equal((await fetch(origin+'/api/roots')).status,401);assert.equal((await fetch(origin+'/api/roots?revision=0')).status,401);assert.equal((await post(a)).status,401);
  }finally{await stop();}
 });

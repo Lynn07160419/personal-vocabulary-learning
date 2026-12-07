@@ -8,13 +8,13 @@ const iso=z.string().datetime();
 const savedCard=z.object({due:iso,stability:z.number().finite().nonnegative(),difficulty:z.number().finite().nonnegative(),elapsed_days:z.number().nonnegative(),scheduled_days:z.number().nonnegative(),reps:z.number().int().nonnegative(),lapses:z.number().int().nonnegative(),learning_steps:z.number().int().nonnegative(),state:z.number().int().min(0).max(3),last_review:iso.optional()});
 const progress=z.object({card:savedCard,version:z.number().int().positive(),misses:z.number().int().nonnegative()});
 const event=z.object({id:z.string().uuid(),itemId:z.string(),skill:z.enum(['reading','listening']),at:iso,grade:z.number().int().min(1).max(4),assisted:z.boolean(),delayed:z.boolean()});
-const shuffleFilterSchema=z.object({unit:z.union([z.literal(-1),z.literal(0),z.literal(2),z.literal(3),z.literal(4)]),kind:z.enum(['root','word']),skill:z.enum(['reading','listening'])});
+const shuffleFilterSchema=z.object({unit:z.union([z.literal(-1),z.literal(0),z.literal(2),z.literal(3),z.literal(4),z.literal(5),z.literal(6),z.literal(56)]),kind:z.enum(['root','word']),skill:z.enum(['reading','listening'])});
 const shufflePassSchema=z.object({id:z.string().uuid(),filter:shuffleFilterSchema,ids:z.array(z.string()).min(1).max(300),afterEvent:z.number().int().nonnegative(),startedAt:iso});
 export const rootsStateSchema=z.object({schema:z.literal(1),cards:z.record(progress),events:z.array(event).max(50000),operations:z.array(z.string().uuid()).max(5000),shufflePasses:z.record(shufflePassSchema).optional(),shuffleOperations:z.array(z.string().uuid()).max(5000).optional()}).superRefine((s,ctx)=>{
  for(const k of Object.keys(s.cards)){const parts=k.split('::'),[id,skill]=parts,item=rootItemMap.get(id);if(parts.length!==2||!item||!['reading','listening'].includes(skill))ctx.addIssue({code:'custom',message:'无效能力记录'});}
  if(new Set(s.events.map(e=>e.id)).size!==s.events.length)ctx.addIssue({code:'custom',message:'重复学习记录'});
  for(const e of s.events)if(!rootItemMap.has(e.itemId)||(e.assisted&&e.grade!==1))ctx.addIssue({code:'custom',message:'无效学习记录'});
- if(Object.keys(s.shufflePasses??{}).length>20)ctx.addIssue({code:'custom',message:'乱序范围过多'});
+ if(Object.keys(s.shufflePasses??{}).length>40)ctx.addIssue({code:'custom',message:'乱序范围过多'});
  for(const [key,pass]of Object.entries(s.shufflePasses??{})){
   const allowed=new Set(filteredRoots(pass.filter).map(i=>i.id));
   if(key!==shuffleKey(pass.filter)||pass.afterEvent>s.events.length||new Set(pass.ids).size!==pass.ids.length||pass.ids.some(id=>!allowed.has(id)))ctx.addIssue({code:'custom',message:'无效乱序练习记录'});

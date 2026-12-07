@@ -1,0 +1,273 @@
+{
+  "checkedAt": "2026-12-07",
+  "items": [
+    {
+      "term": "osteoplasty",
+      "meaning": null,
+      "translation": {
+        "text": "骨成形术",
+        "basis": "课件英文释义译文",
+        "reference": null
+      },
+      "families": [
+        "root-osteo",
+        "root-plasty"
+      ],
+      "sources": [
+        {
+          "unit": 5,
+          "page": 241,
+          "preview": 105,
+          "term": "osteoplasty",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "the branch of surgery concerned with bone repair or bone grafting"
+        }
+      ]
+    },
+    {
+      "term": "neuroblast",
+      "meaning": null,
+      "translation": {
+        "text": "神经母细胞",
+        "basis": "课件英文释义译文",
+        "reference": null
+      },
+      "families": [
+        "root-neuro",
+        "root-blast"
+      ],
+      "sources": [
+        {
+          "unit": 5,
+          "page": 242,
+          "preview": 106,
+          "term": "neuroblast",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "an embryonic cell from which a nerve cell develops"
+        }
+      ]
+    },
+    {
+      "term": "transfusion",
+      "meaning": null,
+      "translation": {
+        "text": "输血",
+        "basis": "课件英文释义译文",
+        "reference": null
+      },
+      "families": [
+        "root-trans"
+      ],
+      "sources": [
+        {
+          "unit": 5,
+          "page": 242,
+          "preview": 106,
+          "term": "transfusion",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "the process of transferring whole blood or blood components from the donor to the recipient"
+        }
+      ]
+    },
+    {
+      "term": "cardiovascular",
+      "meaning": null,
+      "translation": {
+        "text": "心血管的",
+        "basis": "结合课件语境与参考资料的译文",
+        "reference": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/cardiovascular"
+      },
+      "families": [
+        "root-cardio",
+        "root-vasculo"
+      ],
+      "sources": [
+        {
+          "unit": 5,
+          "page": 244,
+          "preview": 108,
+          "term": "cardiovascular",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "Advances in _____________ imaging have significantly improved the accuracy of diagnosing heart-related conditions."
+        }
+      ]
+    },
+    {
+      "term": "hemostasis",
+      "meaning": null,
+      "translation": {
+        "text": "止血",
+        "basis": "课件英文释义译文",
+        "reference": null
+      },
+      "families": [
+        "root-hemo"
+      ],
+      "sources": [
+        {
+          "unit": 5,
+          "page": 246,
+          "preview": 110,
+          "term": "hemostasis",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "the body’s process of stopping bleeding, involving clot formation to prevent excessive blood loss"
+        }
+      ]
+    },
+    {
+      "term": "panophobia",
+      "meaning": null,
+      "translation": {
+        "text": "泛恐惧症；对一切事物的恐惧",
+        "basis": "课件英文释义译文",
+        "reference": null
+      },
+      "families": [
+        "root-pan"
+      ],
+      "sources": [
+        {
+          "unit": 6,
+          "page": 207,
+          "preview": 98,
+          "term": "panophobia",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "a fear of everything"
+        }
+      ]
+    },
+    {
+      "term": "heterogeneity",
+      "meaning": "异质性",
+      "translation": null,
+      "families": [
+        "root-hetero"
+      ],
+      "sources": [
+        {
+          "unit": 6,
+          "page": 147,
+          "preview": null,
+          "term": "heterogeneity",
+          "meaning": "异质性",
+          "breakdown": "构词练习中的词",
+          "quote": "heterogeneity n. [U] (fml.) the fact of consisting of parts or things that are very different from each other 异质性"
+        }
+      ]
+    },
+    {
+      "term": "proteomics",
+      "meaning": null,
+      "translation": {
+        "text": "蛋白质组学",
+        "basis": "课件英文释义译文",
+        "reference": null
+      },
+      "families": [
+        "root-ics"
+      ],
+      "sources": [
+        {
+          "unit": 6,
+          "page": 207,
+          "preview": 98,
+          "term": "proteomics",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "the branch of biochemistry concerned with the structure and analysis of the proteins occurring in living organisms"
+        }
+      ]
+    },
+    {
+      "term": "monogenic",
+      "meaning": "单基因的",
+      "translation": null,
+      "families": [
+        "root-mono"
+      ],
+      "sources": [
+        {
+          "unit": 6,
+          "page": 146,
+          "preview": null,
+          "term": "monogenic",
+          "meaning": "单基因的",
+          "breakdown": "构词练习中的词",
+          "quote": "monogenic a. of or relating to an inherited character difference that is controlled by a single gene 单基因的"
+        }
+      ]
+    },
+    {
+      "term": "genomics",
+      "meaning": "基因组学",
+      "translation": null,
+      "families": [
+        "root-geno",
+        "root-ics"
+      ],
+      "sources": [
+        {
+          "unit": 6,
+          "page": 11,
+          "preview": 9,
+          "term": "genomics",
+          "meaning": "基因组学",
+          "breakdown": "构词练习中的词",
+          "quote": "genomics n. 基因组学"
+        }
+      ]
+    },
+    {
+      "term": "epigenetic",
+      "meaning": null,
+      "translation": {
+        "text": "表观遗传的",
+        "basis": "结合课件语境与参考资料的译文",
+        "reference": "https://medlineplus.gov/genetics/understanding/howgeneswork/epigenome/"
+      },
+      "families": [
+        "root-epi"
+      ],
+      "sources": [
+        {
+          "unit": 6,
+          "page": 56,
+          "preview": null,
+          "term": "epigenetic",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "epigenetic alteration n. a change in the chemical structure of DNA that does not change the DNA coding sequence 表观遗传改变"
+        }
+      ]
+    },
+    {
+      "term": "thrombin",
+      "meaning": null,
+      "translation": {
+        "text": "凝血酶",
+        "basis": "结合课件语境与参考资料的译文",
+        "reference": "https://www.merriam-webster.com/medical/thrombin"
+      },
+      "families": [
+        "root-thrombo"
+      ],
+      "sources": [
+        {
+          "unit": 6,
+          "page": 208,
+          "preview": 99,
+          "term": "thrombin",
+          "meaning": "",
+          "breakdown": "构词练习中的词",
+          "quote": "Targeting the receptor for _________ is being explored as a potential future therapy for certain types of cancers."
+        }
+      ]
+    }
+  ]
+}

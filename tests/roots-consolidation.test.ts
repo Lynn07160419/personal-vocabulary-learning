@@ -43,16 +43,16 @@ test('switching devices or listening cannot bypass the longer consolidation gap;
  assert.equal(cramRootStats(full,filter,now).remaining,0);assert(cramRootStats(full,filter,now).consolidation>0);
  assert.equal(cramRootQueue(full,filter,10,{now}).length,2);
 });
-test('only Unit 3/4 examples are exposed, while out-of-scope history and requested extra roots remain intact',()=>{
- assert.equal(rootItems.filter(i=>i.kind==='word').length,126);assert.equal(studyRootItems.filter(i=>i.kind==='word').length,124);
+test('only Unit 3–6 examples are exposed, while out-of-scope history and requested extra roots remain intact',()=>{
+ assert.equal(rootItems.filter(i=>i.kind==='word').length,254);assert.equal(studyRootItems.filter(i=>i.kind==='word').length,252);
  let s=emptyRoots();for(const id of ['word-abdominal','word-hepatitis'])s=grade(s,id,1,now);
  const before=JSON.stringify(s);assert.deepEqual(rootsStateSchema.parse(JSON.parse(before)),s);
  for(const skill of ['reading','listening'] as const){
-  assert(filteredRoots({...filter,skill}).every(i=>i.sources.some(s=>s.unit===3||s.unit===4)));
-  assert(cramRootQueue(s,{...filter,skill},1000,{now}).every(i=>i.sources.some(s=>s.unit===3||s.unit===4)));
+  assert(filteredRoots({...filter,skill}).every(i=>i.sources.some(s=>s.unit>=3&&s.unit<=6)));
+  assert(cramRootQueue(s,{...filter,skill},1000,{now}).every(i=>i.sources.some(s=>s.unit>=3&&s.unit<=6)));
  }
- for(const group of rootGroups)assert(familyWords(group.id).every(i=>i.sources.some(s=>s.unit===3||s.unit===4)));
- for(const item of studyRootItems.filter(i=>i.kind==='word'))assert(distractorsFor(item).every(i=>i.sources.some(s=>s.unit===3||s.unit===4)));
+ for(const group of rootGroups)assert(familyWords(group.id).every(i=>i.sources.some(s=>s.unit>=3&&s.unit<=6)));
+ for(const item of studyRootItems.filter(i=>i.kind==='word'))assert(distractorsFor(item).every(i=>i.sources.some(s=>s.unit>=3&&s.unit<=6)));
  assert(!continueCramRound(['word-abdominal','word-hepatitis'],'reading',s,new Date(+now+600000)).length);
  assert.deepEqual(linkedRootReviews(s,'reading'),{});assert.equal(JSON.stringify(s),before);
  for(const id of ['root-thoraco','root-hepato','root-abdomino','root-laparo'])assert(filteredRoots({...filter,kind:'root'}).some(i=>i.id===id));

@@ -5,6 +5,7 @@ import {originalRootGroups,rootItems,rootItemMap,studyRootItems,pendingMeaningIt
 import {applyRootsAction,emptyRoots,rootsStateSchema,filteredRoots,cramRootQueue,continueCramRound,linkedRootReviews} from '../lib/roots-learning';
 import {hasRecording} from '../lib/roots-audio';
 import exercise from '../lib/roots-exercise-source.json';
+import exercise56 from '../lib/roots-exercise-56.json';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {MeaningOrigin} from '../app/roots/meaning-origin';
@@ -37,15 +38,15 @@ test('course variants keep their own meanings while sharing unchanged historical
 });
 
 test('supplementary translations stay separate from course Chinese and are visibly labeled',()=>{
- assert.equal(rootItems.filter(i=>i.kind==='word').length,126);assert.equal(pendingMeaningItems.length,0);assert.equal(translatedMeaningItems.length,10);
+ assert.equal(rootItems.filter(i=>i.kind==='word').length,254);assert.equal(pendingMeaningItems.length,0);assert.equal(translatedMeaningItems.length,19);
  for(const item of translatedMeaningItems){
-  const original=exercise.items.find(i=>i.term===item.term)!;
+  const original=[...exercise.items,...exercise56.items].find(i=>i.term===item.term)!
   assert.equal(original.meaning,null);assert(item.sources.every(s=>s.meaning===''));
   assert.equal(item.meaning,item.translation!.text);assert.equal(item.meaningStatus,'translated');
   assert(item.translation!.basis==='课件英文释义译文'||item.translation!.reference?.startsWith('https://'));
   assert(renderToStaticMarkup(createElement(MeaningOrigin,{item})).includes('非课件原文'));
  }
- assert.equal(translatedMeaningItems.filter(i=>i.translation!.basis==='课件英文释义译文').length,5);
+ assert.equal(translatedMeaningItems.filter(i=>i.translation!.basis==='课件英文释义译文').length,11);
  for(const item of studyRootItems.filter(i=>!i.translation))assert.equal(renderToStaticMarkup(createElement(MeaningOrigin,{item})), '');
 });
 

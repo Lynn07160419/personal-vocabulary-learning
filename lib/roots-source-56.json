@@ -1,0 +1,1047 @@
+{
+  "source": "https://my.feishu.cn/wiki/KDTgwSHtkiyvnZkDnxecpTsLnuc",
+  "extractedAt": "2026-12-07",
+  "groups": [
+    {
+      "id": "root-hemo",
+      "form": "hem/o",
+      "meaning": "血液",
+      "kind": "词根",
+      "unit": 5,
+      "page": 224,
+      "preview": 88,
+      "originalHeading": "🩸 hem/o (blood) – relating to blood",
+      "words": [
+        {
+          "term": "hemoglobin",
+          "breakdown": "hem/o + globin",
+          "meaning": "血红蛋白"
+        },
+        {
+          "term": "hemorrhage",
+          "breakdown": "hem/o + -rrhage(rush out)",
+          "meaning": "出血"
+        },
+        {
+          "term": "hematology",
+          "breakdown": "hem/o + -logy",
+          "meaning": "血液学"
+        },
+        {
+          "term": "hemophilia",
+          "breakdown": "hem/o + -philia (tendendy)",
+          "meaning": "血友病"
+        }
+      ]
+    },
+    {
+      "id": "root-vaso",
+      "form": "vas/o",
+      "meaning": "管；血管",
+      "kind": "词根",
+      "unit": 5,
+      "page": 225,
+      "preview": 89,
+      "originalHeading": "🫀 vas/o (vessel) – relating to a vessel",
+      "words": [
+        {
+          "term": "vasoconstriction",
+          "breakdown": "vas/o + constriction",
+          "meaning": "血管收缩"
+        },
+        {
+          "term": "vasodilation",
+          "breakdown": "vas/o + dilation",
+          "meaning": "血管扩张"
+        },
+        {
+          "term": "vasectomy",
+          "breakdown": "vas/o + -ectomy",
+          "meaning": "输精管切除术"
+        },
+        {
+          "term": "vasospasm",
+          "breakdown": "vas/o + spasm",
+          "meaning": "血管痉挛"
+        }
+      ]
+    },
+    {
+      "id": "root-vasculo",
+      "form": "vascul/o",
+      "meaning": "血管",
+      "kind": "词根",
+      "unit": 5,
+      "page": 226,
+      "preview": 90,
+      "originalHeading": "🩸 vascul/o (vessel) – relating to blood vessels",
+      "words": [
+        {
+          "term": "vascular",
+          "breakdown": "vascul/o + -ar",
+          "meaning": "血管的"
+        },
+        {
+          "term": "vasculitis",
+          "breakdown": "vascul/o + -itis",
+          "meaning": "血管炎"
+        },
+        {
+          "term": "vasculopathy",
+          "breakdown": "vascul/o + -pathy",
+          "meaning": "血管病"
+        },
+        {
+          "term": "vasculogenesis",
+          "breakdown": "vascul/o + -genesis",
+          "meaning": "血管生成"
+        }
+      ]
+    },
+    {
+      "id": "root-osteo",
+      "form": "oste/o",
+      "meaning": "骨",
+      "kind": "词根",
+      "unit": 5,
+      "page": 227,
+      "preview": 91,
+      "originalHeading": "🦴 oste/o (bone) – relating to bone",
+      "words": [
+        {
+          "term": "osteopathy",
+          "breakdown": "oste/o + -pathy",
+          "meaning": "骨病"
+        },
+        {
+          "term": "osteoporosis",
+          "breakdown": "oste/o + porosis (full of holes)",
+          "meaning": "骨质疏松症"
+        },
+        {
+          "term": "osteotomy",
+          "breakdown": "oste/o + -tomy",
+          "meaning": "截骨术"
+        },
+        {
+          "term": "osteoblast",
+          "breakdown": "oste/o + -blast (builder cell)",
+          "meaning": "成骨细胞"
+        }
+      ]
+    },
+    {
+      "id": "root-histo",
+      "form": "hist/o",
+      "meaning": "组织",
+      "kind": "词根",
+      "unit": 5,
+      "page": 228,
+      "preview": 92,
+      "originalHeading": "🧵 hist/o (tissue) – relating to tissue",
+      "words": [
+        {
+          "term": "histology",
+          "breakdown": "hist/o + -logy",
+          "meaning": "组织学"
+        },
+        {
+          "term": "histopathology",
+          "breakdown": "hist/o + path/o + -logy",
+          "meaning": "组织病理学"
+        },
+        {
+          "term": "histogenesis",
+          "breakdown": "hist/o + -genesis",
+          "meaning": "组织形成"
+        }
+      ]
+    },
+    {
+      "id": "root-chondro",
+      "form": "chondr/o",
+      "meaning": "软骨",
+      "kind": "词根",
+      "unit": 5,
+      "page": 229,
+      "preview": 93,
+      "originalHeading": "🦴 chondr/o (cartilage) – relating to cartilage",
+      "words": [
+        {
+          "term": "chondritis",
+          "breakdown": "chondr/o + -itis",
+          "meaning": "软骨炎"
+        },
+        {
+          "term": "chondrocyte",
+          "breakdown": "chondr/o + -cyte",
+          "meaning": "软骨细胞"
+        },
+        {
+          "term": "chondroma",
+          "breakdown": "chondr/o + -oma",
+          "meaning": "软骨瘤"
+        },
+        {
+          "term": "chondrogenesis",
+          "breakdown": "chondr/o + -genesis",
+          "meaning": "软骨生成"
+        }
+      ]
+    },
+    {
+      "id": "root-angio",
+      "form": "angi/o",
+      "meaning": "血管",
+      "kind": "词根",
+      "unit": 5,
+      "page": 230,
+      "preview": 94,
+      "originalHeading": "🫀 angi/o (blood vessel) – relating to blood vessels",
+      "words": [
+        {
+          "term": "angioplasty",
+          "breakdown": "angi/o + -plasty",
+          "meaning": "血管成形术"
+        },
+        {
+          "term": "angiogram",
+          "breakdown": "angi/o + -gram",
+          "meaning": "血管造影图"
+        },
+        {
+          "term": "angiogenesis",
+          "breakdown": "angi/o + -genesis",
+          "meaning": "血管生成"
+        },
+        {
+          "term": "angiosarcoma",
+          "breakdown": "angi/o + sarc + oma",
+          "meaning": "血管肉瘤"
+        }
+      ]
+    },
+    {
+      "id": "root-hydro",
+      "form": "hydr/o",
+      "meaning": "水；液体",
+      "kind": "词根",
+      "unit": 5,
+      "page": 231,
+      "preview": 95,
+      "originalHeading": "💧 hydr/o (water) – relating to water or fluid",
+      "words": [
+        {
+          "term": "hydrotherapy",
+          "breakdown": "hydr/o + -therapy",
+          "meaning": "水疗"
+        },
+        {
+          "term": "hydrocephalus",
+          "breakdown": "hydr/o + cephal/o + -us",
+          "meaning": "脑积水"
+        },
+        {
+          "term": "dehydration",
+          "breakdown": "de- + hydr/o + -ation",
+          "meaning": "脱水"
+        },
+        {
+          "term": "hydrophobia",
+          "breakdown": "hydr/o + phobia (fear)",
+          "meaning": "恐水症"
+        }
+      ]
+    },
+    {
+      "id": "root-con",
+      "form": "con-",
+      "meaning": "一起；共同",
+      "kind": "前缀",
+      "unit": 5,
+      "page": 232,
+      "preview": 96,
+      "originalHeading": "🤝 con- (together; with) – together or jointly",
+      "words": [
+        {
+          "term": "congenital",
+          "breakdown": "con- + genit + -al",
+          "meaning": "先天的"
+        },
+        {
+          "term": "consolidation",
+          "breakdown": "con- + solid + -ation",
+          "meaning": "巩固；实变"
+        },
+        {
+          "term": "conjugate",
+          "breakdown": "con- + jugate (join)",
+          "meaning": "结合的"
+        }
+      ]
+    },
+    {
+      "id": "root-pluri",
+      "form": "pluri-",
+      "meaning": "几个；多个",
+      "kind": "前缀",
+      "unit": 5,
+      "page": 233,
+      "preview": 97,
+      "originalHeading": "🔢 pluri- (several; many) – more than one or many",
+      "words": [
+        {
+          "term": "pluripotent",
+          "breakdown": "pluri- + potent",
+          "meaning": "多能的"
+        },
+        {
+          "term": "pluricellular",
+          "breakdown": "pluri- + cellular",
+          "meaning": "多细胞的"
+        },
+        {
+          "term": "pluriglandular",
+          "breakdown": "pluri- + glandular",
+          "meaning": "多腺的"
+        },
+        {
+          "term": "pluriform",
+          "breakdown": "pluri- + form",
+          "meaning": "多形的"
+        }
+      ]
+    },
+    {
+      "id": "root-trans",
+      "form": "trans-",
+      "meaning": "穿过；横跨",
+      "kind": "前缀",
+      "unit": 5,
+      "page": 234,
+      "preview": 98,
+      "originalHeading": "trans- (across; through) – across or beyond",
+      "words": [
+        {
+          "term": "transplant",
+          "breakdown": "trans- + plant",
+          "meaning": "移植"
+        },
+        {
+          "term": "transdermal",
+          "breakdown": "trans- + dermal",
+          "meaning": "经皮的"
+        },
+        {
+          "term": "transurethral",
+          "breakdown": "trans- + urethral",
+          "meaning": "经尿道的"
+        },
+        {
+          "term": "transcranial",
+          "breakdown": "trans- + cranial",
+          "meaning": "经颅的"
+        }
+      ]
+    },
+    {
+      "id": "root-neo",
+      "form": "neo-",
+      "meaning": "新的",
+      "kind": "前缀",
+      "unit": 5,
+      "page": 235,
+      "preview": 99,
+      "originalHeading": "🆕 neo- (new) – new or recent",
+      "words": [
+        {
+          "term": "neonatal",
+          "breakdown": "neo- + natal (birth)",
+          "meaning": "新生的"
+        },
+        {
+          "term": "neoplasm",
+          "breakdown": "neo- + plasm (形成物)",
+          "meaning": "新生物（赘生物）"
+        },
+        {
+          "term": "neogenesis",
+          "breakdown": "neo- + -genesis",
+          "meaning": "新生成"
+        },
+        {
+          "term": "neophyte",
+          "breakdown": "neo- + phyte",
+          "meaning": "新手"
+        }
+      ]
+    },
+    {
+      "id": "root-ar",
+      "form": "-ar",
+      "meaning": "属于……的；与……有关的",
+      "kind": "后缀",
+      "unit": 5,
+      "page": 236,
+      "preview": 100,
+      "originalHeading": "📍 -ar (of; belonging to; like) – pertaining to",
+      "words": [
+        {
+          "term": "vascular",
+          "breakdown": "vascul/o + -ar",
+          "meaning": "血管的"
+        },
+        {
+          "term": "alveolar",
+          "breakdown": "alveol/o + -ar",
+          "meaning": "肺泡的"
+        },
+        {
+          "term": "muscular",
+          "breakdown": "muscul/o + -ar",
+          "meaning": "肌肉的"
+        },
+        {
+          "term": "cellular",
+          "breakdown": "cell + -ar",
+          "meaning": "细胞的"
+        }
+      ]
+    },
+    {
+      "id": "root-blast",
+      "form": "-blast / -blasto / -blastic",
+      "meaning": "胚胎或未成熟细胞；芽",
+      "kind": "后缀",
+      "unit": 5,
+      "page": 237,
+      "preview": 101,
+      "originalHeading": "-blast / -blasto / -blastic (embryonic or immature cell; bud; germ)",
+      "words": [
+        {
+          "term": "osteoblast",
+          "breakdown": "oste/o + -blast",
+          "meaning": "成骨细胞"
+        },
+        {
+          "term": "fibroblast",
+          "breakdown": "fibr/o + -blast",
+          "meaning": "成纤维细胞"
+        },
+        {
+          "term": "myeloblast",
+          "breakdown": "myel/o(bone marrow) + -blast",
+          "meaning": "成髓细胞"
+        },
+        {
+          "term": "blastoma",
+          "breakdown": "blast/o + -oma",
+          "meaning": "母细胞瘤"
+        }
+      ]
+    },
+    {
+      "id": "root-cyte",
+      "form": "-cyte / -cytic",
+      "meaning": "细胞；与细胞有关的",
+      "kind": "后缀",
+      "unit": 5,
+      "page": 238,
+      "preview": 102,
+      "originalHeading": "🧫 -cyte / -cytic (cell) – relating to cells",
+      "words": [
+        {
+          "term": "leukocyte",
+          "breakdown": "leuk/o + -cyte",
+          "meaning": "白细胞"
+        },
+        {
+          "term": "erythrocyte",
+          "breakdown": "erythr/o + -cyte",
+          "meaning": "红细胞"
+        },
+        {
+          "term": "thrombocyte",
+          "breakdown": "thromb/o + -cyte",
+          "meaning": "血小板"
+        },
+        {
+          "term": "cytology",
+          "breakdown": "cyt/o + -logy",
+          "meaning": "细胞学"
+        }
+      ]
+    },
+    {
+      "id": "root-genesis",
+      "form": "-genesis",
+      "meaning": "形成；发育；生成",
+      "kind": "后缀",
+      "unit": 5,
+      "page": 239,
+      "preview": 103,
+      "originalHeading": "🌟 -genesis (formation; development; creation)",
+      "words": [
+        {
+          "term": "angiogenesis",
+          "breakdown": "angi/o + -genesis",
+          "meaning": "血管生成"
+        },
+        {
+          "term": "neurogenesis",
+          "breakdown": "neur/o + -genesis",
+          "meaning": "神经发生"
+        },
+        {
+          "term": "gametogenesis",
+          "breakdown": "gamet/o + -genesis",
+          "meaning": "配子形成"
+        },
+        {
+          "term": "osteogenesis",
+          "breakdown": "oste/o + -genesis",
+          "meaning": "成骨"
+        }
+      ]
+    },
+    {
+      "id": "root-plasty",
+      "form": "-plasty",
+      "meaning": "手术修复；重建",
+      "kind": "后缀",
+      "unit": 5,
+      "page": 240,
+      "preview": 104,
+      "originalHeading": "🛠 -plasty (surgical repair; reconstruction)",
+      "words": [
+        {
+          "term": "rhinoplasty",
+          "breakdown": "rhin/o + -plasty",
+          "meaning": "鼻整形术"
+        },
+        {
+          "term": "angioplasty",
+          "breakdown": "angi/o + -plasty",
+          "meaning": "血管成形术"
+        },
+        {
+          "term": "keratoplasty",
+          "breakdown": "kerat/o + -plasty",
+          "meaning": "角膜移植术"
+        },
+        {
+          "term": "mammoplasty",
+          "breakdown": "mamm/o + -plasty",
+          "meaning": "乳房整形术"
+        }
+      ]
+    },
+    {
+      "id": "root-cis",
+      "form": "cis",
+      "meaning": "切",
+      "kind": "词根",
+      "unit": 6,
+      "page": 191,
+      "preview": 82,
+      "originalHeading": "✂️ cis (cut) – to cut",
+      "words": [
+        {
+          "term": "incision",
+          "breakdown": "in- + cis + -ion",
+          "meaning": "切口"
+        },
+        {
+          "term": "excision",
+          "breakdown": "ex- + cis + -ion",
+          "meaning": "切除"
+        },
+        {
+          "term": "circumcision",
+          "breakdown": "circum- + cis + -ion",
+          "meaning": "包皮环切术"
+        }
+      ]
+    },
+    {
+      "id": "root-geno",
+      "form": "gen/o",
+      "meaning": "产生；起源",
+      "kind": "词根",
+      "unit": 6,
+      "page": 192,
+      "preview": 83,
+      "originalHeading": "🌱 gen/o (originate) – to produce or originate",
+      "words": [
+        {
+          "term": "pathogen",
+          "breakdown": "path/o + gen",
+          "meaning": "病原体"
+        },
+        {
+          "term": "carcinogen",
+          "breakdown": "carcin/o + gen",
+          "meaning": "致癌物"
+        },
+        {
+          "term": "hydrogen",
+          "breakdown": "hydr/o + gen",
+          "meaning": "氢"
+        },
+        {
+          "term": "mutagen",
+          "breakdown": "mut/a + gen",
+          "meaning": "诱变剂"
+        }
+      ]
+    },
+    {
+      "id": "root-lympho",
+      "form": "lymph/o",
+      "meaning": "淋巴组织",
+      "kind": "词根",
+      "unit": 6,
+      "page": 193,
+      "preview": 84,
+      "originalHeading": "🫁 lymph/o (lymphatic tissue) – relating to lymph or lymphatic system",
+      "words": [
+        {
+          "term": "lymphoma",
+          "breakdown": "lymph/o + -oma",
+          "meaning": "淋巴瘤"
+        },
+        {
+          "term": "lymphocyte",
+          "breakdown": "lymph/o + -cyte",
+          "meaning": "淋巴细胞"
+        },
+        {
+          "term": "lymphadenitis",
+          "breakdown": "lymph/o + aden/o (腺)+ -itis",
+          "meaning": "淋巴腺/结炎"
+        },
+        {
+          "term": "lymphangiogram",
+          "breakdown": "lymph/o + angi/o + -gram",
+          "meaning": "淋巴管造影"
+        }
+      ]
+    },
+    {
+      "id": "root-adeno",
+      "form": "aden/o",
+      "meaning": "腺",
+      "kind": "词根",
+      "unit": 6,
+      "page": 194,
+      "preview": 85,
+      "originalHeading": "🩺 aden/o (gland) – relating to a gland",
+      "words": [
+        {
+          "term": "adenoma",
+          "breakdown": "aden/o + -oma",
+          "meaning": "腺瘤"
+        },
+        {
+          "term": "adenopathy",
+          "breakdown": "aden/o + -pathy",
+          "meaning": "腺病"
+        },
+        {
+          "term": "adenoidectomy",
+          "breakdown": "adenoid + -ectomy",
+          "meaning": "腺样体切除术"
+        },
+        {
+          "term": "adenocarcinoma",
+          "breakdown": "aden/o + carcin/o + -oma",
+          "meaning": "腺癌"
+        }
+      ]
+    },
+    {
+      "id": "root-thrombo",
+      "form": "thromb/o",
+      "meaning": "血液凝块",
+      "kind": "词根",
+      "unit": 6,
+      "page": 195,
+      "preview": 86,
+      "originalHeading": "🩸 thromb/o (clotting of blood) – relating to blood clot",
+      "words": [
+        {
+          "term": "thrombosis",
+          "breakdown": "thromb/o + -osis",
+          "meaning": "血栓形成"
+        },
+        {
+          "term": "thrombocyte",
+          "breakdown": "thromb/o + -cyte",
+          "meaning": "血小板"
+        },
+        {
+          "term": "thrombolysis",
+          "breakdown": "thromb/o + -lysis",
+          "meaning": "血栓溶解"
+        },
+        {
+          "term": "thrombectomy",
+          "breakdown": "thromb/o + -ectomy",
+          "meaning": "血栓切除术"
+        }
+      ]
+    },
+    {
+      "id": "root-myelo",
+      "form": "myel/o",
+      "meaning": "脊髓；骨髓",
+      "kind": "词根",
+      "unit": 6,
+      "page": 196,
+      "preview": 87,
+      "originalHeading": "🧠 myel/o (spinal cord) – relating to the spinal cord or bone marrow",
+      "words": [
+        {
+          "term": "myelopathy",
+          "breakdown": "myel/o + -pathy",
+          "meaning": "脊髓病"
+        },
+        {
+          "term": "myelitis",
+          "breakdown": "myel/o + -itis",
+          "meaning": "脊髓炎"
+        },
+        {
+          "term": "myelogram",
+          "breakdown": "myel/o + -gram",
+          "meaning": "脊髓造影图"
+        },
+        {
+          "term": "myeloblast",
+          "breakdown": "myel/o + -blast",
+          "meaning": "成髓细胞"
+        }
+      ]
+    },
+    {
+      "id": "root-pan",
+      "form": "pan",
+      "meaning": "全部；每一个",
+      "kind": "词根",
+      "unit": 6,
+      "page": 197,
+      "preview": 88,
+      "originalHeading": "🌐 pan (all; every) – all or entire",
+      "words": [
+        {
+          "term": "pandemic",
+          "breakdown": "pan + dem/o + -ic",
+          "meaning": "大流行病"
+        },
+        {
+          "term": "panarthritis",
+          "breakdown": "pan + arthr/o + -itis",
+          "meaning": "全身关节炎；多发关节炎"
+        },
+        {
+          "term": "pancytopenia",
+          "breakdown": "pan + cyt/o + -penia",
+          "meaning": "全血细胞减少"
+        },
+        {
+          "term": "panhysterectomy",
+          "breakdown": "pan + hyster/o + -ectomy",
+          "meaning": "全子宫切除术"
+        }
+      ]
+    },
+    {
+      "id": "root-syn",
+      "form": "syn-",
+      "meaning": "一起；同时",
+      "kind": "前缀",
+      "unit": 6,
+      "page": 198,
+      "preview": 89,
+      "originalHeading": "🤝 syn- (together; at the same time) – together or joined",
+      "words": [
+        {
+          "term": "synthesis",
+          "breakdown": "syn- + thesis（放置）",
+          "meaning": "合成"
+        },
+        {
+          "term": "syndrome",
+          "breakdown": "syn- + drome（奔跑）",
+          "meaning": "综合征"
+        },
+        {
+          "term": "synapse",
+          "breakdown": "syn- + apse（接触）",
+          "meaning": "突触"
+        },
+        {
+          "term": "synchronous",
+          "breakdown": "syn- + chron/o（时间） + -ous",
+          "meaning": "同步的"
+        }
+      ]
+    },
+    {
+      "id": "root-mono",
+      "form": "mon/o",
+      "meaning": "一个；单一",
+      "kind": "前缀",
+      "unit": 6,
+      "page": 199,
+      "preview": 90,
+      "originalHeading": "1️⃣ mon/o (one) – single or alone",
+      "words": [
+        {
+          "term": "monoclonal",
+          "breakdown": "mon/o + clonal",
+          "meaning": "单克隆的"
+        },
+        {
+          "term": "monocyte",
+          "breakdown": "mon/o + -cyte",
+          "meaning": "单核细胞"
+        },
+        {
+          "term": "mononuclear",
+          "breakdown": "mon/o + nuclear",
+          "meaning": "单核的"
+        },
+        {
+          "term": "monoplegia",
+          "breakdown": "mon/o + plegia",
+          "meaning": "单瘫"
+        }
+      ]
+    },
+    {
+      "id": "root-hetero",
+      "form": "heter/o",
+      "meaning": "其他；不同；相反",
+      "kind": "前缀",
+      "unit": 6,
+      "page": 200,
+      "preview": 91,
+      "originalHeading": "🔄 heter/o (other; different) – different or opposite",
+      "words": [
+        {
+          "term": "heterosexual",
+          "breakdown": "heter/o + sexual",
+          "meaning": "异性恋的"
+        },
+        {
+          "term": "heterogeneous",
+          "breakdown": "heter/o + gene + ous",
+          "meaning": "异质的"
+        },
+        {
+          "term": "heteroplasty",
+          "breakdown": "heter/o + -plasty",
+          "meaning": "异种移植术"
+        },
+        {
+          "term": "heterochromia",
+          "breakdown": "heter/o + chrom/o （颜色） + -ia",
+          "meaning": "异色症"
+        }
+      ]
+    },
+    {
+      "id": "root-epi",
+      "form": "ep/i-",
+      "meaning": "在……上；在……旁；附着于",
+      "kind": "前缀",
+      "unit": 6,
+      "page": 201,
+      "preview": 92,
+      "originalHeading": "📍 ep/i- (upon; besides; over; attached to)",
+      "words": [
+        {
+          "term": "epidermis",
+          "breakdown": "epi- + derm/o + -is",
+          "meaning": "表皮"
+        },
+        {
+          "term": "epiglottis",
+          "breakdown": "epi- + glottis（声门）",
+          "meaning": "会厌"
+        },
+        {
+          "term": "epicardium",
+          "breakdown": "epi- + cardi/o + -um",
+          "meaning": "心外膜"
+        },
+        {
+          "term": "epinephrine",
+          "breakdown": "epi- + nephros + -ine",
+          "meaning": "肾上腺素"
+        }
+      ]
+    },
+    {
+      "id": "root-leuko",
+      "form": "leuk/o",
+      "meaning": "白色",
+      "kind": "前缀",
+      "unit": 6,
+      "page": 202,
+      "preview": 93,
+      "originalHeading": "⚪ leuk/o (white) – white or colorless",
+      "words": [
+        {
+          "term": "leukemia",
+          "breakdown": "leuk/o + -emia",
+          "meaning": "白血病"
+        },
+        {
+          "term": "leukocyte",
+          "breakdown": "leuk/o + -cyte",
+          "meaning": "白细胞"
+        },
+        {
+          "term": "leukoplakia",
+          "breakdown": "leuk/o + plak （斑块）+ -ia",
+          "meaning": "白斑病（黏膜）"
+        },
+        {
+          "term": "leucoderma",
+          "breakdown": "leuk/o + derma",
+          "meaning": "白癜风"
+        }
+      ]
+    },
+    {
+      "id": "root-erythro",
+      "form": "erythr/o",
+      "meaning": "红色",
+      "kind": "前缀",
+      "unit": 6,
+      "page": 203,
+      "preview": 94,
+      "originalHeading": "🔴 erythr/o (red) – red or reddish",
+      "words": [
+        {
+          "term": "erythrocyte",
+          "breakdown": "erythr/o + -cyte",
+          "meaning": "红细胞"
+        },
+        {
+          "term": "erythropoiesis",
+          "breakdown": "erythr/o + -poiesis（生成）",
+          "meaning": "红细胞生成"
+        },
+        {
+          "term": "erythroderma",
+          "breakdown": "erythr/o + derma",
+          "meaning": "红皮病"
+        },
+        {
+          "term": "erythroblast",
+          "breakdown": "erythr/o + -blast",
+          "meaning": "成红血球细胞"
+        }
+      ]
+    },
+    {
+      "id": "root-poly",
+      "form": "poly-",
+      "meaning": "多个；许多",
+      "kind": "前缀",
+      "unit": 6,
+      "page": 204,
+      "preview": 95,
+      "originalHeading": "🔢 poly- (many) – many or multiple",
+      "words": [
+        {
+          "term": "polycythemia",
+          "breakdown": "poly- + cyt/o + -hemia",
+          "meaning": "红细胞增多症"
+        },
+        {
+          "term": "polyarthritis",
+          "breakdown": "poly- + arthr/o + -itis",
+          "meaning": "多关节炎"
+        },
+        {
+          "term": "polymyositis",
+          "breakdown": "poly- + my/o + -itis",
+          "meaning": "多发性肌炎"
+        },
+        {
+          "term": "polyuria",
+          "breakdown": "poly- + uria",
+          "meaning": "多尿症"
+        }
+      ]
+    },
+    {
+      "id": "root-allo",
+      "form": "all/o",
+      "meaning": "其他；不同",
+      "kind": "前缀",
+      "unit": 6,
+      "page": 205,
+      "preview": 96,
+      "originalHeading": "🔄 all/o (other; different) – other or different",
+      "words": [
+        {
+          "term": "allopathy",
+          "breakdown": "all/o + -pathy",
+          "meaning": "对抗疗法"
+        },
+        {
+          "term": "allograft",
+          "breakdown": "all/o + graft",
+          "meaning": "异体移植"
+        },
+        {
+          "term": "allogeneic",
+          "breakdown": "all/o + genic",
+          "meaning": "同种异体的"
+        },
+        {
+          "term": "alloplasty",
+          "breakdown": "all/o + -plasty",
+          "meaning": "异种移植术"
+        }
+      ]
+    },
+    {
+      "id": "root-ics",
+      "form": "-ics",
+      "meaning": "……的科学研究或应用",
+      "kind": "后缀",
+      "unit": 6,
+      "page": 206,
+      "preview": 97,
+      "originalHeading": "📚 -ics (the scientific study or use of something)",
+      "words": [
+        {
+          "term": "genetics",
+          "breakdown": "gen/o + -ics",
+          "meaning": "遗传学"
+        },
+        {
+          "term": "orthopedics",
+          "breakdown": "orth/o + ped/o + -ics",
+          "meaning": "骨科"
+        },
+        {
+          "term": "pediatrics",
+          "breakdown": "ped/o + -iatrics",
+          "meaning": "儿科学"
+        },
+        {
+          "term": "acoustics",
+          "breakdown": "acoust/o + -ics",
+          "meaning": "声学"
+        }
+      ]
+    }
+  ]
+}

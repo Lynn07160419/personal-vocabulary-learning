@@ -33,4 +33,15 @@ assert scored['state']['events'][-1]['scope'] == session['scope']
 resumed = request('/api/cet')
 assert resumed['state']['events'] == scored['state']['events']
 assert request('/api/cet', action)['state']['events'] == scored['state']['events']
-print('Isolated release check passed: catalog, 10 reading tasks, save, resume and retry.')
+snapshot = request('/api/cet', {'id': str(uuid.uuid4()), 'revision': resumed['revision'],
+    'epoch': resumed['state']['epoch'], 'type': 'lesson', 'sessionId': session['id'], 'eventId': action['id']})
+for task in session['tasks'][1:6]:
+    snapshot = request('/api/cet', {'id': str(uuid.uuid4()), 'revision': snapshot['revision'],
+        'epoch': snapshot['state']['epoch'], 'type': 'review', 'sessionId': session['id'],
+        'taskId': task['id'], 'grade': 3, 'hintLevel': 0, 'answer': '', 'seconds': 10})
+snapshot = request('/api/cet', {'id': str(uuid.uuid4()), 'revision': snapshot['revision'],
+    'epoch': snapshot['state']['epoch'], 'type': 'start', 'kind': 'spotlight-review'})
+review = snapshot['state']['sessions'][-1]
+assert review['scope'] == 'xhs-day4-review-20261207'
+assert any(task['wordId'] == session['tasks'][0]['wordId'] for task in review['tasks'])
+print('Isolated release check passed: catalog, assessment, retry and focused weak-word review.')

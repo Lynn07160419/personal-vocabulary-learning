@@ -104,8 +104,9 @@ export function cetReport(s:CetState,words:CetWord[],now=new Date()){
 }
 function taskIndex(s:CetState){const answered=new Set<string>(),tested=new Set<string>(),reading=new Map<string,boolean>();for(const e of s.events){answered.add(e.taskId);tested.add(cetKey(e.wordId,e.skill));if(e.skill==='reading')reading.set(e.wordId,e.independent);}return {answered,tested,reading};}
 function needsAnswer(task:CetTask,session:CetSession,index:ReturnType<typeof taskIndex>){return !index.answered.has(task.id)&&(session.assessment!=='full'||(!index.tested.has(cetKey(task.wordId,task.skill))&&(task.skill==='reading'||index.reading.get(task.wordId))));}
-export type CetSessionKind=CetSession['kind']|'spotlight';
-export function activeSession(s:CetState,kind?:CetSessionKind){const index=taskIndex(s);return s.sessions.findLast(x=>(!kind||(kind==='spotlight'?x.scope===xhsDay4.id:kind==='practice'?x.kind==='practice'&&!x.scope:x.kind===kind))&&(!!x.lessonEventId||x.tasks.some(t=>needsAnswer(t,x,index))));}
+export type CetSessionKind=CetSession['kind']|'spotlight'|'spotlight-review';
+const spotlightReviewScope='xhs-day4-review-20261207' as const;
+export function activeSession(s:CetState,kind?:CetSessionKind){const index=taskIndex(s);return s.sessions.findLast(x=>(!kind||(kind==='spotlight'?x.scope===xhsDay4.id:kind==='spotlight-review'?x.scope===spotlightReviewScope:kind==='practice'?x.kind==='practice'&&!x.scope:x.kind===kind))&&(!!x.lessonEventId||x.tasks.some(t=>needsAnswer(t,x,index))));}
 export function currentTask(s:CetState,session:CetSession){const index=taskIndex(s);return session.tasks.find(t=>needsAnswer(t,session,index));}
 export function spotlightProgress(s:CetState,words:CetWord[]){
  const byTerm=new Map(words.map(w=>[normalize(w.term),w]));
@@ -119,6 +120,17 @@ function spacingChecker(s:CetState,now:Date){
  for(let i=s.events.length-1;i>=0&&recent.size<5;i--)recent.add(s.events[i].wordId);
  return (wordId:string)=>!last.has(wordId)||+now-Date.parse(last.get(wordId)!)>=120000||!recent.has(wordId);
 }
+export function spotlightReview(s:CetState,words:CetWord[],now=new Date()){
+ const allowed=new Set(s.events.filter(e=>e.scope===xhsDay4.id&&e.skill==='reading').map(e=>e.wordId));
+ const isSpaced=spacingChecker(s,now),map=histories(s);
+ const pending=words.filter(w=>allowed.has(w.id)&&!!w.meaning).flatMap(word=>{
+  const latest=map.get(cetKey(word.id,'reading'))?.at(-1),card=s.cards[cetKey(word.id,'reading')];
+  if(!latest)return [];
+  const weak=!latest.independent,due=!!card&&Date.parse(card.due)<=+now;
+  return weak||due?[{word,weak,available:isSpaced(word.id)}]:[];
+ });
+ return {pending:pending.length,available:pending.filter(item=>item.available).length,items:pending};
+}
 export function makeSession(s:CetState,words:CetWord[],kind:CetSessionKind,now=new Date(),uuid=()=>crypto.randomUUID(),random=Math.random):CetSession{
  const ready=words.filter(w=>w.meaning),tasks:CetTask[]=[];
  if(kind==='spotlight'){
@@ -128,6 +140,11 @@ export function makeSession(s:CetState,words:CetWord[],kind:CetSessionKind,now=n
   candidates.slice(0,10).forEach(w=>tasks.push({id:uuid(),wordId:w.id,skill:'reading',kind:'check'}));
   if(!tasks.length)throw new LearningError('剩余词刚练过，先休息两分钟再继续。');
   return {id:uuid(),kind:'practice',scope:'xhs-day4-20261207',tasks,startedAt:now.toISOString()};
+ }else if(kind==='spotlight-review'){
+  const candidates=shuffled(spotlightReview(s,ready,now).items.filter(item=>item.available),random).sort((a,b)=>Number(b.weak)-Number(a.weak));
+  candidates.slice(0,10).forEach(({word})=>tasks.push({id:uuid(),wordId:word.id,skill:'reading',kind:'check'}));
+  if(!tasks.length)throw new LearningError('这组词暂时没有可复习的题；刚练过的词请间隔两分钟或先练其他词。');
+  return {id:uuid(),kind:'practice',scope:spotlightReviewScope,tasks,startedAt:now.toISOString()};
  }else if(kind==='diagnostic'){
   const map=histories(s),coverage=diagnosticCoverage(s,ready,map),skill=coverage.stage;
   if(!skill)throw new LearningError('全库已逐词完成摸底；词义薄弱的词先进入学习，再补测暂缓的能力。');

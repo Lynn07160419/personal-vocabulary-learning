@@ -57,6 +57,18 @@ test('CET HTTP round trip: full diagnostic batches beyond sixty, restart, lost r
   assert.deepEqual(s.state.stage,oldStage);assert.deepEqual(s.state.sessions.find((x:{id:string})=>x.id===practice.id),oldPractice);
   await stop();await start();const resumed=await get();assert.equal(resumed.state.sessions.find((x:{id:string})=>x.id===spotlight.id).lessonEventId,check.id);assert.equal(resumed.state.events.filter((e:{id:string})=>e.id===check.id).length,1);
   assert.equal((await post({...check,id:randomUUID()})).status,409);
+  s=await(await post({id:randomUUID(),revision:resumed.revision,epoch:resumed.state.epoch,type:'lesson',sessionId:spotlight.id,eventId:check.id})).json();
+  for(const task of spotlight.tasks.slice(1,6)){
+   const response=await post({id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'review',sessionId:spotlight.id,taskId:task.id,grade:3,hintLevel:0,answer:'',seconds:10});assert.equal(response.status,200);s=await response.json();
+  }
+  const focusedStart={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'start',kind:'spotlight-review'};
+  const focusedReceipt=await(await post(focusedStart,'/api/cet?compact=1')).json();assert(focusedReceipt.delta);s=applyCetDelta(s,focusedReceipt);assert(s);
+  const focused=s.state.sessions.at(-1);assert.equal(focused.scope,'xhs-day4-review-20261207');assert(focused.tasks.some((t:{wordId:string})=>t.wordId===spotlight.tasks[0].wordId));
+  assert.deepEqual(s.state.stage,oldStage);assert.deepEqual(s.state.sessions.find((x:{id:string})=>x.id===practice.id),oldPractice);
+  const focusedTask=focused.tasks.find((t:{wordId:string})=>t.wordId===spotlight.tasks[0].wordId);
+  const focusedAnswer={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'review',sessionId:focused.id,taskId:focusedTask.id,grade:3,hintLevel:0,answer:'',seconds:10};
+  s=await(await post(focusedAnswer)).json();const retried=await(await post(focusedAnswer)).json();assert.equal(retried.state.events.filter((e:{id:string})=>e.id===focusedAnswer.id).length,1);
+  assert.equal(s.state.events.at(-1).scope,'xhs-day4-review-20261207');assert.deepEqual(s.state.stage,oldStage);
   const status=await(await fetch(origin+'/api/cet/ai')).json();assert.equal(status.configured,false);
  }finally{await stop();}
 });

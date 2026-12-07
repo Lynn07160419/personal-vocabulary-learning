@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import source from '../sources/cet/xhs-day4-20261207.json';
 import {initialCetState,cetStateSchema,type CetState,type CetWord,type CetAction} from '../lib/cet-model';
-import {activeSession,applyCetAction,currentTask,readingFirstQueues,spotlightProgress,cetReport} from '../lib/cet-engine';
+import {activeSession,applyCetAction,currentTask,readingFirstQueues,spotlightProgress,spotlightReview,cetReport} from '../lib/cet-engine';
 import {applyCetDelta,cetUpdateResponse} from '../lib/cet-sync';
 
 const words:CetWord[]=source.terms.map(term=>({id:'id-'+term,term,meaning:'测试词义',pos:'n.',variants:[],pages:[1],starred:false,derivative:false}));
@@ -53,4 +53,40 @@ test('five independent reading batches preserve the old review and record real o
  assert.equal(activeSession(s,'spotlight'),undefined);assert.equal(activeSession(s,'practice')?.id,oldSessionId);
  const pruned={...s,sessions:s.sessions.filter(x=>!x.scope)};
  assert.equal(spotlightProgress(cetStateSchema.parse(JSON.parse(JSON.stringify(pruned))),words).answered,50);
+});
+
+test('a separate focused review prioritizes assessed weak words without replacing either queue',()=>{
+ let s=initialCetState();const oldSessionId=randomUUID(),oldTaskId=randomUUID();
+ const oldWord=words[0];
+ s.events.push({id:randomUUID(),taskId:randomUUID(),sessionId:randomUUID(),wordId:oldWord.id,skill:'reading',at:new Date(+at-86400000).toISOString(),grade:1,hintLevel:0,answer:'',independent:false,delayed:false,seconds:10,kind:'diagnostic'});
+ s.sessions.push({id:oldSessionId,kind:'practice',startedAt:at.toISOString(),tasks:[{id:oldTaskId,wordId:oldWord.id,skill:'reading',kind:'review'}]});
+ s.stage={index:7,words:[{wordId:oldWord.id,skill:'reading'}],passed:[],createdAt:new Date(+at-3600000).toISOString()};
+ const oldStage=structuredClone(s.stage),oldSession=structuredClone(s.sessions[0]);
+ s=applyCetAction(s,action(s,{type:'start',kind:'spotlight'}),words,at);
+ const testSession=activeSession(s,'spotlight')!;
+ for(const grade of [1,2,3]){
+  const task=currentTask(s,testSession)!;
+  const request=action(s,{type:'review',sessionId:testSession.id,taskId:task.id,grade,hintLevel:0,answer:'',seconds:10});
+  s=applyCetAction(s,request,words,new Date(+at+1000));
+  if(grade!==3)s=applyCetAction(s,action(s,{type:'lesson',sessionId:testSession.id,eventId:request.id}),words,new Date(+at+2000));
+ }
+ assert.equal(spotlightProgress(s,words).answered,3);
+ assert.equal(spotlightReview(s,words,new Date(+at+3000)).available,0);
+ const candidates=spotlightReview(s,words,new Date(+at+180000));
+ assert(candidates.items.filter(item=>item.weak).length>=2);
+ s=cetStateSchema.parse(applyCetAction(s,action(s,{type:'start',kind:'spotlight-review'}),words,new Date(+at+180000)));
+ const review=activeSession(s,'spotlight-review')!;
+ assert(review.tasks.length>=2);assert(review.tasks.every(task=>task.kind==='check'&&task.skill==='reading'));
+ assert(candidates.items.find(item=>item.word.id===review.tasks[0].wordId)?.weak);
+ assert.equal(activeSession(s,'spotlight')?.id,testSession.id);
+ assert.equal(activeSession(s,'practice')?.id,oldSessionId);
+ assert.deepEqual(s.stage,oldStage);assert.deepEqual(s.sessions.find(x=>x.id===oldSessionId),oldSession);
+ const task=currentTask(s,review)!;
+ const request=action(s,{type:'review',sessionId:review.id,taskId:task.id,grade:3,hintLevel:0,answer:'',seconds:10});
+ const before={revision:1,state:s};s=cetStateSchema.parse(applyCetAction(s,request,words,new Date(+at+181000)));
+ assert.equal(s.events.at(-1)?.scope,'xhs-day4-review-20261207');
+ assert.equal(spotlightProgress(s,words).answered,3);
+ assert.deepEqual(s.stage,oldStage);assert.deepEqual(s.sessions.find(x=>x.id===oldSessionId),oldSession);
+ assert.deepEqual(applyCetDelta(before,cetUpdateResponse(before,{revision:2,state:s},request)),{revision:2,state:s});
+ assert.equal(applyCetAction(s,request,words,new Date(+at+182000)),s);
 });

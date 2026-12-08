@@ -37,7 +37,7 @@ export const settingsSchema=z.object({examDate:z.string().regex(/^\d{4}-\d{2}-\d
 export type CetSettings=z.infer<typeof settingsSchema>;
 const taskSchema=z.object({id:z.string().uuid(),wordId:z.string(),skill:cetSkill,kind:z.enum(['diagnostic','review','new','check'])});
 export type CetTask=z.infer<typeof taskSchema>;
-const spotlightScope=z.enum(['xhs-day4-20261207','xhs-day4-review-20261207','exam-words-20261208','exam-review-20261208']);
+const spotlightScope=z.enum(['xhs-day4-20261207','xhs-day4-review-20261207','exam-words-20261208','exam-review-20261208','exam2-words-20261208','exam2-review-20261208']);
 export const sessionSchema=z.object({id:z.string().uuid(),kind:z.enum(['diagnostic','practice']),scope:spotlightScope.optional(),assessment:z.literal('full').optional(),tasks:z.array(taskSchema).max(60),startedAt:z.string().datetime(),lessonEventId:z.string().uuid().nullable().optional()});
 export type CetSession=z.infer<typeof sessionSchema>;
 // One stage locks at most 30 word+ability goals. passed stores cetKey(wordId, skill).
@@ -62,7 +62,7 @@ export type CetState=z.infer<typeof cetStateSchema>;
 export type CetSnapshot={revision:number;state:CetState};
 const base={id:z.string().uuid(),revision:z.number().int().nonnegative(),epoch:z.string().uuid()};
 export const cetActionSchema=z.discriminatedUnion('type',[
- z.object({...base,type:z.literal('start'),kind:z.enum(['diagnostic','practice','spotlight','spotlight-review','exam','exam-review'])}),
+ z.object({...base,type:z.literal('start'),kind:z.enum(['diagnostic','practice','spotlight','spotlight-review','exam','exam-review','paper2','paper2-review'])}),
  z.object({...base,type:z.literal('review'),sessionId:z.string().uuid(),taskId:z.string().uuid(),grade:z.number().int().min(1).max(3),hintLevel:z.number().int().min(0).max(120),answer:z.string().max(500),seconds:z.number().min(1).max(300)}),
  z.object({...base,type:z.literal('lesson'),sessionId:z.string().uuid(),eventId:z.string().uuid()}),
  z.object({...base,type:z.literal('personal-note'),wordId:z.string(),text:z.string().max(5000),baseVersion:z.number().int().nonnegative()}),

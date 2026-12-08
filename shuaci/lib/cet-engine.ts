@@ -4,6 +4,7 @@ import {shuffled,spellingCorrect} from './engine';
 import {cetKey,cetSkills,type CetState,type CetWord,type CetTask,type CetSession,type CetAction,type CetSkill} from './cet-model';
 import xhsDay4 from '../sources/cet/xhs-day4-20261207.json';
 import examWords from '../sources/cet/exam-words-20261208.json';
+import paper2Words from '../sources/cet/exam2-words-20261208.json';
 const scheduler=fsrs({request_retention:0.9});
 const shanghaiDateFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
 export const shanghaiDay=(date:Date|string)=>shanghaiDateFormatter.format(new Date(date));
@@ -105,10 +106,11 @@ export function cetReport(s:CetState,words:CetWord[],now=new Date()){
 }
 function taskIndex(s:CetState){const answered=new Set<string>(),tested=new Set<string>(),reading=new Map<string,boolean>();for(const e of s.events){answered.add(e.taskId);tested.add(cetKey(e.wordId,e.skill));if(e.skill==='reading')reading.set(e.wordId,e.independent);}return {answered,tested,reading};}
 function needsAnswer(task:CetTask,session:CetSession,index:ReturnType<typeof taskIndex>){return !index.answered.has(task.id)&&(session.assessment!=='full'||(!index.tested.has(cetKey(task.wordId,task.skill))&&(task.skill==='reading'||index.reading.get(task.wordId))));}
-export type CetSessionKind=CetSession['kind']|'spotlight'|'spotlight-review'|'exam'|'exam-review';
+export type CetSessionKind=CetSession['kind']|'spotlight'|'spotlight-review'|'exam'|'exam-review'|'paper2'|'paper2-review';
 const spotlightReviewScope='xhs-day4-review-20261207' as const;
 const examReviewScope='exam-review-20261208' as const;
-export function activeSession(s:CetState,kind?:CetSessionKind){const index=taskIndex(s);return s.sessions.findLast(x=>(!kind||(kind==='spotlight'?x.scope===xhsDay4.id:kind==='spotlight-review'?x.scope===spotlightReviewScope:kind==='exam'?x.scope===examWords.id:kind==='exam-review'?x.scope===examReviewScope:kind==='practice'?x.kind==='practice'&&!x.scope:x.kind===kind))&&(!!x.lessonEventId||x.tasks.some(t=>needsAnswer(t,x,index))));}
+const paper2ReviewScope='exam2-review-20261208' as const;
+export function activeSession(s:CetState,kind?:CetSessionKind){const index=taskIndex(s);return s.sessions.findLast(x=>(!kind||(kind==='spotlight'?x.scope===xhsDay4.id:kind==='spotlight-review'?x.scope===spotlightReviewScope:kind==='exam'?x.scope===examWords.id:kind==='exam-review'?x.scope===examReviewScope:kind==='paper2'?x.scope===paper2Words.id:kind==='paper2-review'?x.scope===paper2ReviewScope:kind==='practice'?x.kind==='practice'&&!x.scope:x.kind===kind))&&(!!x.lessonEventId||x.tasks.some(t=>needsAnswer(t,x,index))));}
 export function currentTask(s:CetState,session:CetSession){const index=taskIndex(s);return session.tasks.find(t=>needsAnswer(t,session,index));}
 export function spotlightProgress(s:CetState,words:CetWord[]){
  const byTerm=new Map(words.map(w=>[normalize(w.term),w]));
@@ -151,9 +153,39 @@ export function examReview(s:CetState,words:CetWord[],now=new Date()){
  });
  return {pending:items.length,available:items.filter(item=>item.available).length,items};
 }
+export function paper2Progress(s:CetState,words:CetWord[]){
+ const byTerm=new Map(words.map(w=>[normalize(w.term),w]));
+ const selected=paper2Words.entries.map(item=>byTerm.get(normalize(item.term))).filter((word):word is CetWord=>!!word&&!!word.meaning);
+ const ids=new Set(selected.map(w=>w.id));
+ const answered=new Set(s.events.filter(e=>e.scope===paper2Words.id&&e.skill==='reading'&&ids.has(e.wordId)).map(e=>e.wordId));
+ return {total:paper2Words.entries.length,answered:answered.size,remaining:selected.filter(w=>!answered.has(w.id)),complete:selected.length===paper2Words.entries.length&&answered.size===paper2Words.entries.length,available:selected.length===paper2Words.entries.length};
+}
+export function paper2Review(s:CetState,words:CetWord[],now=new Date()){
+ const allowed=new Set(s.events.filter(e=>e.scope===paper2Words.id&&e.skill==='reading').map(e=>e.wordId));
+ const spaced=spacingChecker(s,now),map=histories(s);
+ const items=words.filter(w=>allowed.has(w.id)&&!!w.meaning).flatMap(word=>{
+  const latest=map.get(cetKey(word.id,'reading'))?.at(-1),card=s.cards[cetKey(word.id,'reading')];
+  if(!latest)return [];
+  const weak=!latest.independent,due=!!card&&Date.parse(card.due)<=+now;
+  return weak||due?[{word,weak,available:spaced(word.id)}]:[];
+ });
+ return {pending:items.length,available:items.filter(item=>item.available).length,items};
+}
 export function makeSession(s:CetState,words:CetWord[],kind:CetSessionKind,now=new Date(),uuid=()=>crypto.randomUUID(),random=Math.random):CetSession{
  const ready=words.filter(w=>w.meaning),tasks:CetTask[]=[];
- if(kind==='exam'){
+ if(kind==='paper2'){
+  const progress=paper2Progress(s,ready);if(!progress.available)throw new LearningError('第二套试卷词语还未准备完整，请稍后重试。');
+  if(progress.complete)throw new LearningError('这组试卷词语已练完。');
+  const spaced=spacingChecker(s,now),candidates=shuffled(progress.remaining.filter(w=>spaced(w.id)),random);
+  candidates.slice(0,10).forEach(w=>tasks.push({id:uuid(),wordId:w.id,skill:'reading',kind:'check'}));
+  if(!tasks.length)throw new LearningError('剩余词刚练过，先间隔两分钟再继续。');
+  return {id:uuid(),kind:'practice',scope:'exam2-words-20261208',tasks,startedAt:now.toISOString()};
+ }else if(kind==='paper2-review'){
+  const candidates=shuffled(paper2Review(s,ready,now).items.filter(item=>item.available),random).sort((a,b)=>Number(b.weak)-Number(a.weak));
+  candidates.slice(0,10).forEach(({word})=>tasks.push({id:uuid(),wordId:word.id,skill:'reading',kind:'check'}));
+  if(!tasks.length)throw new LearningError('刚练过的词请先间隔两分钟或练其他词。');
+  return {id:uuid(),kind:'practice',scope:paper2ReviewScope,tasks,startedAt:now.toISOString()};
+ }else if(kind==='exam'){
   const progress=examProgress(s,ready);if(!progress.available)throw new LearningError('试卷词语还未准备完整，请稍后重试。');
   if(progress.complete)throw new LearningError('这组试卷词语已练完。');
   const spaced=spacingChecker(s,now),candidates=shuffled(progress.remaining.filter(w=>spaced(w.id)),random);

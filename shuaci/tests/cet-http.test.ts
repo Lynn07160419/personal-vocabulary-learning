@@ -13,7 +13,7 @@ test('CET HTTP round trip: full diagnostic batches beyond sixty, restart, lost r
  const get=async()=>(await fetch(origin+'/api/cet')).json();
  const post=(body:unknown,path='/api/cet',source=origin)=>fetch(origin+path,{method:'POST',headers:{Origin:source,'Content-Type':'application/json'},body:JSON.stringify(body)});
  try{
-  await start();let s=await get();const catalog=await(await fetch(origin+'/api/cet/catalog')).json();assert.equal(catalog.words.length,7864);assert.equal(catalog.words.find((w:{term:string})=>w.term==='telemedicine')?.meaning,'远程医疗');assert.equal(catalog.words.find((w:{term:string})=>w.term==='sustainable')?.spotlightMeaning,'可持续的');assert.equal(catalog.words.find((w:{term:string})=>w.term==='judgment')?.spotlightMeaning,'判断力；识别力');
+  await start();let s=await get();const catalog=await(await fetch(origin+'/api/cet/catalog')).json();assert.equal(catalog.words.length,7866);assert.equal(catalog.words.find((w:{term:string})=>w.term==='telemedicine')?.meaning,'远程医疗');assert.equal(catalog.words.find((w:{term:string})=>w.term==='sustainable')?.spotlightMeaning,'可持续的');assert.equal(catalog.words.find((w:{term:string})=>w.term==='judgment')?.spotlightMeaning,'判断力；识别力');assert.equal(catalog.words.find((w:{term:string})=>w.term==='look away from')?.meaning,'把视线从……移开；回避、无视（问题）');assert(catalog.words.find((w:{term:string})=>w.term==='polarization')?.variants.includes('polarisation'));
   const note=await fetch(origin+'/api/cet/note?term=deceive');assert.equal(note.status,200);assert((await note.json()).enrichment.his.includes('decipere'));
   const startAction={id:randomUUID(),revision:s.revision,epoch:s.state.epoch,type:'start',kind:'diagnostic'};
   assert.equal((await post(startAction,'/api/cet','https://other.example')).status,403);

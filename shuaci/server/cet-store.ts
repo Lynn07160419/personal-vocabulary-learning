@@ -8,6 +8,7 @@ import {cetWordSchema,cetStateSchema,initialCetState,aiResultSchema,enrichmentEn
 import {applyCetAction,readingFirstQueues} from '../lib/cet-engine';
 import {cetWordFamily} from './cet-word-families';
 import xhsDay4 from '../sources/cet/xhs-day4-20261207.json';
+import examWords from '../sources/cet/exam-words-20261208.json';
 let catalogCache:{words:CetWord[];metadata:unknown;notes:Record<string,unknown>}|undefined;
 export function cetCatalog(){
  if(catalogCache)return catalogCache;
@@ -16,14 +17,16 @@ export function cetCatalog(){
  const raw=JSON.parse(readFileSync(file,'utf8')),items:Array<Record<string,unknown>>=Array.isArray(raw)?raw:raw.entries;
  const existing=new Set(items.map(r=>normalize(String(r.term))));
  const supplemental=existing.has(normalize(xhsDay4.supplementalWord.term))?[]:[xhsDay4.supplementalWord];
+ const examSupplemental=examWords.entries.filter(item=>item.supplemental&&!existing.has(normalize(item.term))).map(item=>({term:item.term,meaning:item.meaning,pos:item.pos,variants:item.term==='polarization'?['polarisation']:[],pages:[],starred:false,derivative:false,definitionSource:'试卷补充；'+item.sourceName,definitionStatus:'supplemental',definitionSourceUrl:item.sourceUrl}));
  const focusMeanings:Record<string,string>=xhsDay4.sourceMeanings;
- const words=z.array(cetWordSchema).max(20000).parse([...items,...supplemental].map((r:Record<string,unknown>)=>({...r,spotlightMeaning:focusMeanings[normalize(String(r.term))],id:createHash('sha256').update('cet2016:'+normalize(String(r.term))).digest('hex').slice(0,24)})));
+ const words=z.array(cetWordSchema).max(20000).parse([...items,...supplemental,...examSupplemental].map((r:Record<string,unknown>)=>({...r,spotlightMeaning:focusMeanings[normalize(String(r.term))],id:createHash('sha256').update('cet2016:'+normalize(String(r.term))).digest('hex').slice(0,24)})));
  if(new Set(words.map(w=>w.id)).size!==words.length)throw Error('Catalog contains duplicate forms');
  const notesFile=join(folder,'learning-notes.json'),notes:Record<string,unknown>={};
  if(existsSync(notesFile)){const rows=JSON.parse(readFileSync(notesFile,'utf8'));for(const note of Array.isArray(rows)?rows:rows.entries??[])notes[normalize(note.term)]=learningNoteSchema.parse(note);}
  if(supplemental.length&&!notes[normalize(xhsDay4.supplementalNote.term)])notes[normalize(xhsDay4.supplementalNote.term)]=learningNoteSchema.parse(xhsDay4.supplementalNote);
+ for(const item of examWords.entries.filter(x=>x.supplemental))if(!notes[normalize(item.term)])notes[normalize(item.term)]=learningNoteSchema.parse({...item,meaningFocus:item.meaning,mnemonic:'',confusable:[]});
  const metaFile=['catalog-metadata.json','metadata.json','catalog-meta.json'].map(f=>join(folder,f)).find(existsSync);
- const metadata={...(metaFile?JSON.parse(readFileSync(metaFile,'utf8')):{officialHeadwordCount:5418,sourceUrl:'https://cet.neea.edu.cn/res/Home/1704/55b02330ac17274664f06d9d3db8249d.pdf',note:'来源统计与提取审计见项目 sources/cet。'}),supplementalCount:supplemental.length};
+ const metadata={...(metaFile?JSON.parse(readFileSync(metaFile,'utf8')):{officialHeadwordCount:5418,sourceUrl:'https://cet.neea.edu.cn/res/Home/1704/55b02330ac17274664f06d9d3db8249d.pdf',note:'来源统计与提取审计见项目 sources/cet。'}),supplementalCount:supplemental.length+examSupplemental.length};
  return catalogCache={words,metadata,notes};
 }
 // 词条补充内容体积较大（约 11MB），不随 catalog 下发；前端点开词条时按词请求。

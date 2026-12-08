@@ -1,0 +1,126 @@
+{
+  "id": "exam-words-20261208",
+  "description": "用户在试卷中遇到的词；词条以原形合并，试卷中的 anticipated 以原形 anticipate 记录。",
+  "entries": [
+    {
+      "term": "compromise",
+      "prompt": "compromise",
+      "meaning": "妥协；折中；损害，危及",
+      "contextEnglish": "Both sides made a compromise, but they refused to compromise safety.",
+      "contextChinese": "双方作出了让步，但他们拒绝以安全为代价。",
+      "collocation": "reach a compromise；compromise safety",
+      "pos": "n./v.",
+      "sourceUrl": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/compromise",
+      "supplemental": false,
+      "sourceName": "Cambridge Dictionary"
+    },
+    {
+      "term": "anticipate",
+      "prompt": "anticipated",
+      "meaning": "预料到；预计；期待",
+      "contextEnglish": "We had anticipated a quiet afternoon, but the library was packed.",
+      "contextChinese": "我们原以为下午会很安静，可图书馆里挤满了人。",
+      "collocation": "anticipate a problem；as anticipated",
+      "pos": "v.",
+      "sourceUrl": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/anticipate",
+      "supplemental": false,
+      "sourceName": "Cambridge Dictionary"
+    },
+    {
+      "term": "conventional",
+      "prompt": "conventional",
+      "meaning": "传统的；常规的；惯常的",
+      "contextEnglish": "The study compares conventional teaching with online learning.",
+      "contextChinese": "这项研究比较了传统教学与在线学习。",
+      "collocation": "conventional methods",
+      "pos": "adj.",
+      "sourceUrl": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/conventional",
+      "supplemental": false,
+      "sourceName": "Cambridge Dictionary"
+    },
+    {
+      "term": "automation",
+      "prompt": "automation",
+      "meaning": "自动化",
+      "contextEnglish": "Automation has changed how the factory operates.",
+      "contextChinese": "自动化改变了这家工厂的运作方式。",
+      "collocation": "industrial automation",
+      "pos": "n.",
+      "sourceUrl": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/automation",
+      "supplemental": false,
+      "sourceName": "Cambridge Dictionary"
+    },
+    {
+      "term": "pursuit",
+      "prompt": "pursuit",
+      "meaning": "追求；追寻；追赶",
+      "contextEnglish": "The pursuit of a good grade should not come at the expense of sleep.",
+      "contextChinese": "追求好成绩不应以牺牲睡眠为代价。",
+      "collocation": "in pursuit of；the pursuit of knowledge",
+      "pos": "n.",
+      "sourceUrl": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/pursuit",
+      "supplemental": false,
+      "sourceName": "Cambridge Dictionary"
+    },
+    {
+      "term": "neglect",
+      "prompt": "neglect",
+      "meaning": "忽视；疏忽；忽略",
+      "contextEnglish": "It is easy to neglect your health when exams are close.",
+      "contextChinese": "考试临近时很容易忽视自己的健康。",
+      "collocation": "neglect your health",
+      "pos": "v./n.",
+      "sourceUrl": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/neglect",
+      "supplemental": false,
+      "sourceName": "Cambridge Dictionary"
+    },
+    {
+      "term": "commitment",
+      "prompt": "commitment",
+      "meaning": "承诺；投入；奉献；责任",
+      "contextEnglish": "Her commitment to the volunteer project impressed the whole team.",
+      "contextChinese": "她对志愿项目的投入给整个团队留下了深刻印象。",
+      "collocation": "commitment to a goal；make a commitment",
+      "pos": "n.",
+      "sourceUrl": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/commitment",
+      "supplemental": false,
+      "sourceName": "Cambridge Dictionary"
+    },
+    {
+      "term": "polarization",
+      "prompt": "polarization",
+      "meaning": "两极分化；（物理）偏振",
+      "contextEnglish": "The discussion showed the polarization of opinions on campus.",
+      "contextChinese": "这场讨论反映出校园里意见的两极分化。",
+      "collocation": "political polarization；polarization of opinion",
+      "pos": "n.",
+      "sourceUrl": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/polarization",
+      "supplemental": true,
+      "sourceName": "Cambridge Dictionary"
+    },
+    {
+      "term": "look away from",
+      "prompt": "look away from",
+      "meaning": "把视线从……移开；回避、无视（问题）",
+      "contextEnglish": "It is tempting to look away from a problem when the solution seems difficult.",
+      "contextChinese": "当解决办法看似困难时，人们很容易回避问题。",
+      "collocation": "look away from the screen；look away from a problem",
+      "pos": "phr.",
+      "sourceUrl": "https://www.idea.org/words/look_away",
+      "supplemental": true,
+      "sourceName": "IDEA.org Words"
+    },
+    {
+      "term": "restrain",
+      "prompt": "restrain",
+      "meaning": "抑制；控制；制止；约束",
+      "contextEnglish": "She tried to restrain her anger during the discussion.",
+      "contextChinese": "讨论时她努力控制自己的怒气。",
+      "collocation": "restrain your anger；restrain yourself",
+      "pos": "v.",
+      "sourceUrl": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/restrain",
+      "supplemental": false,
+      "sourceName": "Cambridge Dictionary"
+    }
+  ]
+}

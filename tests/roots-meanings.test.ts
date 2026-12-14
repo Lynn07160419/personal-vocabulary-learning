@@ -39,7 +39,7 @@ test('course variants keep their own meanings while sharing unchanged historical
 });
 
 test('supplementary translations stay separate from course Chinese and are visibly labeled',()=>{
- assert.equal(rootItems.filter(i=>i.kind==='word').length,366);assert.equal(pendingMeaningItems.length,0);assert.equal(translatedMeaningItems.length,17);
+ assert.equal(rootItems.filter(i=>i.kind==='word').length,369);assert.equal(pendingMeaningItems.length,0);assert.equal(translatedMeaningItems.length,17);
  for(const item of translatedMeaningItems){
   const original=[...exercise.items,...exercise56.items].find(i=>i.term===item.term)!
   assert.equal(original.meaning,null);assert(item.sources.every(s=>s.meaning===''));
@@ -80,7 +80,8 @@ test('restored words with two spaced consolidations stay learned without changin
 test('exercise words with Chinese elsewhere in the slides retain exact text and real page provenance',()=>{
  for(const [id,meaning,unit,page] of [['electroencephalogram','脑电图',3,139],['oncogene','（致）癌基因',4,53],['antigen','抗原',4,77],['immunotherapy','免疫治疗',4,227]] as const){
   const item=rootItemMap.get('word-'+id)!;
-  assert.equal(item.courseMeaning??item.meaning,meaning);assert.equal(item.translation,undefined);assert(item.sources.some(s=>s.unit===unit&&s.page===page&&s.meaning===meaning&&s.quote?.includes(meaning)));
+  // immunotherapy is also in the Unit 2 table (免疫疗法); its Unit 4 wording stays on that source.
+  if(id!=='immunotherapy')assert.equal(item.courseMeaning??item.meaning,meaning);assert.equal(item.translation,undefined);assert(item.sources.some(s=>s.unit===unit&&s.page===page&&s.meaning===meaning&&s.quote?.includes(meaning)));
  }
- assert.equal(rootItemMap.get('word-electroencephalogram')!.sources[0].preview,null);
+ assert.equal(rootItemMap.get('word-electroencephalogram')!.sources.find(s=>s.unit===3)!.preview,null);
 });

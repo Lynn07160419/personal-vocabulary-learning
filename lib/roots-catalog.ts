@@ -1,5 +1,6 @@
 import source from './roots-source.json';
 import source56 from './roots-source-56.json';
+import source12 from './roots-source-12.json';
 import supplement from './roots-supplement.json';
 import exercise from './roots-exercise-source.json';
 import exercise56 from './roots-exercise-56.json';
@@ -13,16 +14,28 @@ export type RootItem={id:string;term:string;meaning:string;kind:'root'|'word';un
 export type ExamEntry={term:string;meaning:string;units:number[];numbers:number[]};
 type RootGroup=typeof source.groups[number]&{supplemental?:boolean;reference?:string;note?:string;sourceKind?:string};
 export const originalRootGroups=source.groups;
-// Units 1–2 have no courseware tables here; their families follow the exam list's own blocks.
-const examGroups=finalList.groups.map(g=>({...g,page:0,preview:null,words:[],sourceKind:'reference',supplemental:true,originalHeading:'按期末词表分组',note:'按期末词表第 '+g.unit+' 单元分组补充。中文释义为补充说明，非课件原文。'})) as unknown as RootGroup[];
-export const rootGroups:RootGroup[]=[...source.groups,...supplement.groups,...source56.groups,...examGroups];
+// A course group that shares its id with an earlier supplement (cardi/o, pulmon/o)
+// replaces that supplement's text in place; the supplement's study note stays.
+function mergeGroups(list:RootGroup[]):RootGroup[]{
+ const out:RootGroup[]=[];
+ for(const g of list){
+  const i=out.findIndex(o=>o.id===g.id);
+  if(i<0){out.push(g);continue;}
+  const old=out[i];if(g.supplemental)throw Error('Supplement after course group: '+g.id);
+  out[i]={...g,note:old.note,reference:old.reference,words:[...g.words,...old.words.filter(w=>!g.words.some(x=>x.term===w.term))]};
+ }
+ return out;
+}
+export const rootGroups:RootGroup[]=mergeGroups([...source.groups,...supplement.groups,...source56.groups,...source12.groups] as RootGroup[]);
+/** Roots and affixes taught in a unit's own slides (Units 1–6), without the reference-only supplements. */
+export const courseRootIds=new Set(rootGroups.filter(g=>!g.supplemental).map(g=>g.id));
 export const examSource=finalList.source;
 /** Scope id for the final-exam word list (all of Units 1–6). */
 export const EXAM_UNIT=99;
 export const focusRootIds=supplement.groups.map(g=>g.id);
 export const sourceURL=source.source;
 // Historic IDs are stable storage keys, never a reason to rewrite course text.
-const historicalWordIds:Record<string,string>={mutagene:'word-mutagen',carcinogene:'word-carcinogen'};
+const historicalWordIds:Record<string,string>={mutagene:'word-mutagen',carcinogene:'word-carcinogen',prostatodynia:'word-prostadynia'};
 const notes:Record<string,{note:string;reference?:string}>={
  autopsy:{note:'课件拆分为 auto- + -opsy，释义为“尸检”。auto- 表示自己，-opsy 表示观察、检查；本词原意是“亲自查看”，后来用于尸检。',reference:'https://pmc.ncbi.nlm.nih.gov/articles/PMC11790747/'},
  necropsy:{note:'课件拆分为 necr/o + -opsy，释义为“尸体解剖”。necr/o 表示死亡、尸体，-opsy 表示观察、检查；与 autopsy 共用 -opsy，前面的词根不同。',reference:'https://www.tabers.com/tabersonline/view/Tabers-Dictionary/768749/all/autopsy'},
@@ -43,7 +56,9 @@ for(const g of rootGroups){
 }
 for(const {term,meaning,translation,families,sources}of [...exercise.items,...exercise56.items]){
  const id='word-'+term;
- if(items.some(i=>i.id===id))throw Error('Duplicate extra: '+term);
+ // A Unit 1–2 slide table can list a word that a later exercise also uses: keep the table's Chinese, add the exercise as a source.
+ const known=items.find(i=>i.id===id);
+ if(known){if(!known.sources.some(s=>s.unit<=2))throw Error('Duplicate extra: '+term);for(const s of sources){known.sources.push(s);if(!known.units.includes(s.unit))known.units.push(s.unit);}for(const f of families)if(!known.families.includes(f))known.families.push(f);continue;}
  // Keep the original Chinese field empty when the slides do not provide it.
  // Supplementary translations are separate provenance, not rewritten sources.
  const translated=meaning===null?translation:undefined;
@@ -53,30 +68,28 @@ for(const {term,meaning,translation,families,sources}of [...exercise.items,...ex
 // and any differing courseware wording is kept alongside as courseMeaning.
 const examEntries=new Map<string,ExamEntry>();
 for(const r of finalList.rows){const e=examEntries.get(r.term)??{term:r.term,meaning:r.meaning,units:[],numbers:[]};if(!e.units.includes(r.unit))e.units.push(r.unit);e.numbers.push(r.no);examEntries.set(r.term,e);}
-const examFamily=(no:number)=>finalList.blocks.find(b=>no>=b.from&&no<=b.to)?.family;
 for(const e of examEntries.values()){
  const id=historicalWordIds[e.term]??'word-'+e.term.toLowerCase();let item=items.find(i=>i.id===id);
  if(!item){item={id,term:e.term,meaning:e.meaning,kind:'word',units:[],families:[],sources:[],aliases:[]};items.push(item);}
  if(item.meaning!==e.meaning&&item.meaningStatus!=='pending'&&!item.translation)item.courseMeaning=item.meaning;
  if(item.meaningStatus){item.meaningStatus=undefined;item.note=undefined;}
  item.meaning=e.meaning;item.exam=e;
- const fams=[...e.numbers.map(examFamily),...((finalList.extraFamilies as Record<string,string[]>)[e.term]??[])].filter((f):f is string=>!!f);
+ const fams=(finalList.extraFamilies as Record<string,string[]>)[e.term]??[];
  for(const f of fams)if(!item.families.includes(f))item.families.push(f);
  for(const u of e.units)if(!item.units.includes(u))item.units.push(u);
 }
-// New Unit 1–2 words have no slide breakdown: also link the word roots (4+ letters) they visibly contain.
+// Exam words with no slide breakdown: also link the word roots (4+ letters) they visibly contain.
 const examStems=rootGroups.filter(g=>g.kind==='词根').map(g=>({id:g.id,stem:g.form.split('/')[0].replace(/[^a-z]/gi,'').toLowerCase()})).filter(g=>g.stem.length>=4);
 for(const i of items)if(i.exam&&!i.sources.length)for(const g of examStems)if(i.term.toLowerCase().includes(g.stem)&&!i.families.includes(g.id))i.families.push(g.id);
-export const examRootIds=new Set(items.filter(i=>i.exam).flatMap(i=>i.families));
-for(const b of finalList.blocks){const root=items.find(i=>i.id===b.family),u=finalList.rows.find(r=>r.no===b.from)!.unit;if(root&&!root.units.includes(u))root.units.push(u);}
 export const rootItems=items;
 export const rootItemMap=new Map(rootItems.map(i=>[i.id,i]));
-// Keep historical IDs valid; only words actually appearing in Units 3–6 enter practice.
+// Keep historical IDs valid. Words enter practice from the exam list or from Units 3–6 slides;
+// Unit 1–2 slide words that are not on the exam list stay as examples only.
 export function inStudyScope(item:RootItem){return item.kind==='root'||!!item.exam||(item.meaningStatus!=='pending'&&item.sources.some(s=>s.unit>=3&&s.unit<=6));}
 export const studyRootItems=rootItems.filter(inStudyScope);
 export const pendingMeaningItems=rootItems.filter(i=>i.meaningStatus==='pending');
 export const translatedMeaningItems=studyRootItems.filter(i=>i.meaningStatus==='translated');
-export function matchesRootUnit(item:RootItem,unit:number){if(unit===EXAM_UNIT)return item.kind==='word'?!!item.exam:examRootIds.has(item.id);return !unit||(unit===-1?item.families.some(id=>focusRootIds.includes(id)):unit===56?item.units.some(u=>u===5||u===6):item.units.includes(unit));}
+export function matchesRootUnit(item:RootItem,unit:number){if(unit===EXAM_UNIT)return item.kind==='word'?!!item.exam:courseRootIds.has(item.id);return !unit||(unit===-1?item.families.some(id=>focusRootIds.includes(id)):unit===56?item.units.some(u=>u===5||u===6):item.units.includes(unit));}
 // When a shared historical word is spelled or translated differently in a
 // later unit, display that unit's own slide text without changing its record ID.
 // Exam words always answer with the exam list's Chinese; a different slide wording stays visible.
@@ -103,7 +116,7 @@ rootItemMap.get('root-abdomino')!.note='abdomin/o 指腹部。腹部是一个区
 rootItemMap.get('root-neuro')!.note='neur/o 指神经；nephr/o 和 ren/o 指肾。注意 neur- 与 nephr- 的字母差别。';
 // Lesson groups also contain distractors. Only actual word parts trigger linked review.
 const partsToRoots=new Map(rootGroups.map(g=>[g.form,g.id]));
-for(const [part,id] of Object.entries({'-blast':'root-blast','-blasto':'root-blast','-blastic':'root-blast','blast/o':'root-blast','-cyte':'root-cyte','-cytic':'root-cyte','epi-':'root-epi','mon/o-':'root-mono','heter/o-':'root-hetero','leuk/o-':'root-leuko','erythr/o-':'root-erythro','all/o-':'root-allo'}))partsToRoots.set(part,id);
+for(const [part,id] of Object.entries({'pulm/o':'root-pulmono','pulmon/o':'root-pulmono','electr/o':'root-electro','bio':'root-bio','lip/o':'root-lipo','sept/ic':'root-septo','phag/e':'root-phago','-ar/-ary':'root-ary',therapy:'root-therapy','-blast':'root-blast','-blasto':'root-blast','-blastic':'root-blast','blast/o':'root-blast','-cyte':'root-cyte','-cytic':'root-cyte','epi-':'root-epi','mon/o-':'root-mono','heter/o-':'root-hetero','leuk/o-':'root-leuko','erythr/o-':'root-erythro','all/o-':'root-allo'}))partsToRoots.set(part,id);
 const extraParts:Record<string,string[]>={spinal:['root-spino'],glia:['root-glio'],thoracic:['root-thoraco'],'-gen':['root-gene'],'-gen(e)':['root-gene']};
 export function relatedRootIds(item:RootItem):string[]{
  if(item.kind!=='word'||['mutilation','endoscopy'].includes(item.term))return [];
@@ -148,5 +161,5 @@ for(const item of rootItems.filter(i=>i.kind==='word'))for(const id of relatedRo
  const root=rootItemMap.get(id)!;root.units=[...new Set([...root.units,...item.units])].sort();
 }
 // Do not mark a synonym or a broader overlapping definition as a wrong choice.
-const overlappingMeanings=[['root-cerebro','root-encephalo'],['root-onco','root-oma'],['root-abdomino','root-laparo'],['root-pneumo','root-pulmono'],['root-cysto','root-vesico'],['root-nephro','root-reno'],['root-tic','root-logical','root-ous','root-ar'],['root-vaso','root-vasculo','root-angio'],['root-con','root-syn'],['root-pluri','root-poly'],['root-hetero','root-allo'],['word-autopsy','word-necropsy'],['word-cerebrogram','word-encephalogram']];
+const overlappingMeanings=[['root-cerebro','root-encephalo'],['root-onco','root-oma'],['root-abdomino','root-laparo'],['root-pneumo','root-pulmono'],['root-cysto','root-vesico'],['root-nephro','root-reno'],['root-tic','root-logical','root-ous','root-ar','root-al','root-ary'],['root-patho','root-pathy','root-pathic'],['root-logist','root-ician'],['root-genic','root-gene','root-genesis','root-geno'],['root-vaso','root-vasculo','root-angio'],['root-con','root-syn'],['root-pluri','root-poly'],['root-hetero','root-allo'],['word-autopsy','word-necropsy'],['word-cerebrogram','word-encephalogram']];
 export function distractorsFor(item:RootItem,unit=0){const overlaps=overlappingMeanings.filter(ids=>ids.includes(item.id)).flat();return studyRootItems.filter(i=>i.kind===item.kind&&i.id!==item.id&&!overlaps.includes(i.id)&&matchesRootUnit(i,unit)).map(i=>wordInUnit(i,unit)).filter(i=>i.meaning!==item.meaning).filter((v,i,a)=>a.findIndex(w=>w.meaning===v.meaning)===i);}

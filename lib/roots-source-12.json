@@ -1,0 +1,1060 @@
+{
+ "source": "https://my.feishu.cn/wiki/KDTgwSHtkiyvnZkDnxecpTsLnuc",
+ "extractedAt": "2026-12-14",
+ "files": {
+  "1": "Unit 1 Healing with code and care.pptx（飞书预览逐页核对，第 44–60 页）",
+  "2": "Unit 2 Guardians.pptx（第 30–46 页）"
+ },
+ "groups": [
+  {
+   "id": "root-cardio",
+   "form": "cardi/o",
+   "meaning": "心脏",
+   "kind": "词根",
+   "unit": 1,
+   "page": 45,
+   "preview": 45,
+   "originalHeading": "cardi/o (heart) - 心脏",
+   "words": [
+    {
+     "term": "cardiology",
+     "breakdown": "cardi/o + -logy",
+     "meaning": "心脏病学（研究心脏）"
+    },
+    {
+     "term": "cardiomegaly",
+     "breakdown": "cardi/o + -megaly",
+     "meaning": "心脏肥大"
+    },
+    {
+     "term": "pericardium",
+     "breakdown": "peri- + cardi/o + -um",
+     "meaning": "心包膜（心脏外围的膜）"
+    },
+    {
+     "term": "electrocardiogram",
+     "breakdown": "electr/o + cardi/o + -gram",
+     "meaning": "心电图"
+    }
+   ]
+  },
+  {
+   "id": "root-pulmono",
+   "form": "pulm/o, pulmon/o",
+   "meaning": "肺",
+   "kind": "词根",
+   "unit": 1,
+   "page": 46,
+   "preview": 46,
+   "originalHeading": "pulm/o, pulmon/o （lung）- 肺",
+   "words": [
+    {
+     "term": "pulmonary",
+     "breakdown": "pulmon/o + -ary",
+     "meaning": "肺的（形容词）"
+    },
+    {
+     "term": "pulmonologist",
+     "breakdown": "pulmon/o + -logist",
+     "meaning": "肺科医生"
+    },
+    {
+     "term": "pulmonitis",
+     "breakdown": "pulmon/o + -itis",
+     "meaning": "肺炎"
+    },
+    {
+     "term": "cardiopulmonary",
+     "breakdown": "cardi/o + pulmon/o + -ary",
+     "meaning": "心肺的"
+    }
+   ]
+  },
+  {
+   "id": "root-fibro",
+   "form": "fibr/o",
+   "meaning": "纤维",
+   "kind": "词根",
+   "unit": 1,
+   "page": 47,
+   "preview": 47,
+   "originalHeading": "fibr/o （fiber）- 纤维",
+   "words": [
+    {
+     "term": "fibroma",
+     "breakdown": "fibr/o + -oma",
+     "meaning": "纤维瘤"
+    },
+    {
+     "term": "fibrosis",
+     "breakdown": "fibr/o + -osis",
+     "meaning": "纤维化（组织硬化）"
+    },
+    {
+     "term": "fibromyalgia",
+     "breakdown": "fibr/o + my/o + -algia",
+     "meaning": "纤维肌痛"
+    },
+    {
+     "term": "fibrosarcoma",
+     "breakdown": "fibr/o + sarc/o + -oma",
+     "meaning": "纤维肉瘤"
+    }
+   ]
+  },
+  {
+   "id": "root-myo",
+   "form": "my/o",
+   "meaning": "肌肉",
+   "kind": "词根",
+   "unit": 1,
+   "page": 48,
+   "preview": 48,
+   "originalHeading": "my/o （muscle）- 肌肉",
+   "words": [
+    {
+     "term": "myalgia",
+     "breakdown": "my/o + -algia",
+     "meaning": "肌肉疼痛"
+    },
+    {
+     "term": "myopathy",
+     "breakdown": "my/o + -pathy",
+     "meaning": "肌肉疾病"
+    },
+    {
+     "term": "electromyography",
+     "breakdown": "electr/o + my/o + -graphy",
+     "meaning": "肌电图"
+    },
+    {
+     "term": "myocardium",
+     "breakdown": "my/o + cardi/o + -um",
+     "meaning": "心肌"
+    }
+   ]
+  },
+  {
+   "id": "root-bio",
+   "form": "bi/o",
+   "meaning": "生命",
+   "kind": "词根",
+   "unit": 1,
+   "page": 49,
+   "preview": 49,
+   "originalHeading": "bi/o （life）- 生命",
+   "words": [
+    {
+     "term": "biology",
+     "breakdown": "bi/o + -logy",
+     "meaning": "生物学"
+    },
+    {
+     "term": "biopsy",
+     "breakdown": "bi/o + -opsy",
+     "meaning": "活组织检查（取生命组织观察）"
+    },
+    {
+     "term": "antibiotic",
+     "breakdown": "anti- + bi/o + -tic",
+     "meaning": "抗生素（对生命体的抗性）"
+    },
+    {
+     "term": "symbiosis",
+     "breakdown": "sym- + bi/o + -sis",
+     "meaning": "共生"
+    }
+   ]
+  },
+  {
+   "id": "root-ophthalmo",
+   "form": "ophthalm/o",
+   "meaning": "眼睛",
+   "kind": "词根",
+   "unit": 1,
+   "page": 50,
+   "preview": 50,
+   "originalHeading": "ophthalm/o （eye）- 眼睛",
+   "words": [
+    {
+     "term": "ophthalmology",
+     "breakdown": "ophthalm/o + -logy",
+     "meaning": "眼科学"
+    },
+    {
+     "term": "ophthalmoscope",
+     "breakdown": "ophthalm/o + -scope",
+     "meaning": "检眼镜"
+    },
+    {
+     "term": "ophthalmoplegia",
+     "breakdown": "ophthalm/o + -plegia",
+     "meaning": "眼肌麻痹"
+    },
+    {
+     "term": "ophthalmologist",
+     "breakdown": "ophthalm/o + -logist",
+     "meaning": "眼科医生"
+    }
+   ]
+  },
+  {
+   "id": "root-urino",
+   "form": "urin/o",
+   "meaning": "尿液",
+   "kind": "词根",
+   "unit": 1,
+   "page": 51,
+   "preview": 51,
+   "originalHeading": "urin/o （urine）- 尿液",
+   "words": [
+    {
+     "term": "urinalysis",
+     "breakdown": "urin/o + -analysis",
+     "meaning": "尿液分析"
+    },
+    {
+     "term": "urinary",
+     "breakdown": "urin/o + -ary",
+     "meaning": "尿的（与尿有关）"
+    },
+    {
+     "term": "urination",
+     "breakdown": "urin/o + -ation",
+     "meaning": "排尿"
+    },
+    {
+     "term": "urinometer",
+     "breakdown": "urin/o + -meter",
+     "meaning": "尿比重计"
+    }
+   ]
+  },
+  {
+   "id": "root-electro",
+   "form": "electro-",
+   "meaning": "与电相关",
+   "kind": "前缀",
+   "unit": 1,
+   "page": 53,
+   "preview": 53,
+   "originalHeading": "electro-（relating to electricity）– 与电相关",
+   "words": [
+    {
+     "term": "electrocardiogram",
+     "breakdown": "electro- + cardi/o + -gram",
+     "meaning": "心电图"
+    },
+    {
+     "term": "electroencephalogram",
+     "breakdown": "electro- + encephal/o + -gram",
+     "meaning": "脑电图"
+    },
+    {
+     "term": "electromyography",
+     "breakdown": "electro- + my/o + -graphy",
+     "meaning": "肌电图"
+    },
+    {
+     "term": "electrotherapy",
+     "breakdown": "electro- + therapy",
+     "meaning": "电疗"
+    },
+    {
+     "term": "electrolysis",
+     "breakdown": "electro- + -lysis",
+     "meaning": "电分解，电解"
+    }
+   ]
+  },
+  {
+   "id": "root-logist",
+   "form": "-logist",
+   "meaning": "某领域专家",
+   "kind": "后缀",
+   "unit": 1,
+   "page": 54,
+   "preview": 54,
+   "originalHeading": "-logist（expert in a particular field）– 某领域专家",
+   "words": [
+    {
+     "term": "cardiologist",
+     "breakdown": "cardi/o + -logist",
+     "meaning": "心脏病专家"
+    },
+    {
+     "term": "neurologist",
+     "breakdown": "neur/o + -logist",
+     "meaning": "神经科医生"
+    },
+    {
+     "term": "dermatologist",
+     "breakdown": "dermat/o + -logist",
+     "meaning": "皮肤科医生"
+    },
+    {
+     "term": "pulmonologist",
+     "breakdown": "pulmon/o + -logist",
+     "meaning": "肺科专家"
+    },
+    {
+     "term": "ophthalmologist",
+     "breakdown": "ophthalm/o + -logist",
+     "meaning": "眼科医生"
+    }
+   ]
+  },
+  {
+   "id": "root-ician",
+   "form": "-an",
+   "meaning": "专家、从业者",
+   "kind": "后缀",
+   "unit": 1,
+   "page": 55,
+   "preview": 55,
+   "originalHeading": "-an（specialist）– 专家、从业者",
+   "words": [
+    {
+     "term": "physician",
+     "breakdown": "physi/o + -an",
+     "meaning": "医生"
+    },
+    {
+     "term": "technician",
+     "breakdown": "techn/o + -an",
+     "meaning": "技术员"
+    },
+    {
+     "term": "pediatrician",
+     "breakdown": "pedi/o + -an",
+     "meaning": "儿科医生"
+    },
+    {
+     "term": "dietitian",
+     "breakdown": "diet + -an",
+     "meaning": "营养师"
+    }
+   ]
+  },
+  {
+   "id": "root-osis",
+   "form": "-osis",
+   "meaning": "病理状态",
+   "kind": "后缀",
+   "unit": 1,
+   "page": 56,
+   "preview": 56,
+   "originalHeading": "-osis（abnormal or diseased condition）– 病理状态",
+   "words": [
+    {
+     "term": "fibrosis",
+     "breakdown": "fibr/o + -osis",
+     "meaning": "纤维化"
+    },
+    {
+     "term": "tuberculosis",
+     "breakdown": "tubercul/o + -osis",
+     "meaning": "肺结核"
+    },
+    {
+     "term": "neurosis",
+     "breakdown": "neur/o + -osis",
+     "meaning": "神经症"
+    },
+    {
+     "term": "cirrhosis",
+     "breakdown": "cirrh/o + -osis",
+     "meaning": "肝硬化"
+    },
+    {
+     "term": "dermatosis",
+     "breakdown": "dermat/o + -osis",
+     "meaning": "皮肤病"
+    }
+   ]
+  },
+  {
+   "id": "root-pathy",
+   "form": "-pathy",
+   "meaning": "疾病",
+   "kind": "后缀",
+   "unit": 1,
+   "page": 57,
+   "preview": 57,
+   "originalHeading": "-pathy（disease）– 疾病",
+   "words": [
+    {
+     "term": "neuropathy",
+     "breakdown": "neur/o + -pathy",
+     "meaning": "神经病"
+    },
+    {
+     "term": "cardiomyopathy",
+     "breakdown": "cardi/o + my/o + -pathy",
+     "meaning": "心肌病"
+    },
+    {
+     "term": "retinopathy",
+     "breakdown": "retin/o + -pathy",
+     "meaning": "视网膜病变"
+    },
+    {
+     "term": "psychopathy",
+     "breakdown": "psych/o + -pathy",
+     "meaning": "精神病态"
+    },
+    {
+     "term": "arthropathy",
+     "breakdown": "arthr/o + -pathy",
+     "meaning": "关节病"
+    }
+   ]
+  },
+  {
+   "id": "root-ary",
+   "form": "-ary",
+   "meaning": "与…有关的",
+   "kind": "后缀",
+   "unit": 1,
+   "page": 58,
+   "preview": 58,
+   "originalHeading": "-ary（pertaining to; connected with）– 与…有关的",
+   "words": [
+    {
+     "term": "pulmonary",
+     "breakdown": "pulmon/o + -ary",
+     "meaning": "肺的"
+    },
+    {
+     "term": "urinary",
+     "breakdown": "urin/o + -ary",
+     "meaning": "尿的"
+    },
+    {
+     "term": "coronary",
+     "breakdown": "coron/o + -ary",
+     "meaning": "冠状的"
+    },
+    {
+     "term": "muscular",
+     "breakdown": "muscul/o + -ar/-ary",
+     "meaning": "肌肉的"
+    }
+   ]
+  },
+  {
+   "id": "root-gram",
+   "form": "-gram",
+   "meaning": "图、记录",
+   "kind": "后缀",
+   "unit": 1,
+   "page": 59,
+   "preview": 59,
+   "originalHeading": "-gram（record; something written or drawn）– 图、记录",
+   "words": [
+    {
+     "term": "electrocardiogram",
+     "breakdown": "electro- + cardi/o + -gram",
+     "meaning": "心电图"
+    },
+    {
+     "term": "angiogram",
+     "breakdown": "angi/o + -gram",
+     "meaning": "血管造影图"
+    },
+    {
+     "term": "sonogram",
+     "breakdown": "son/o + -gram",
+     "meaning": "超声波图像"
+    },
+    {
+     "term": "mammogram",
+     "breakdown": "mamm/o + -gram",
+     "meaning": "乳腺X光检查图"
+    }
+   ]
+  },
+  {
+   "id": "root-metric",
+   "form": "-metric",
+   "meaning": "测量相关",
+   "kind": "后缀",
+   "unit": 1,
+   "page": 60,
+   "preview": 60,
+   "originalHeading": "-metric（relating to measurement）– 测量相关",
+   "words": [
+    {
+     "term": "optometric",
+     "breakdown": "opt/o + -metric",
+     "meaning": "视力测量的"
+    },
+    {
+     "term": "psychometric",
+     "breakdown": "psych/o + -metric",
+     "meaning": "心理测量的"
+    },
+    {
+     "term": "spirometric",
+     "breakdown": "spir/o + -metric",
+     "meaning": "肺活量测量的"
+    },
+    {
+     "term": "biometric",
+     "breakdown": "bio + -metric",
+     "meaning": "生物测量的"
+    }
+   ]
+  },
+  {
+   "id": "root-prostato",
+   "form": "prostat/o",
+   "meaning": "前列腺",
+   "kind": "词根",
+   "unit": 2,
+   "page": 31,
+   "preview": 31,
+   "originalHeading": "prostat/o (prostate) – 前列腺",
+   "words": [
+    {
+     "term": "prostatitis",
+     "breakdown": "prostat/o + -itis",
+     "meaning": "前列腺炎"
+    },
+    {
+     "term": "prostatectomy",
+     "breakdown": "prostat/o + -ectomy（切除）",
+     "meaning": "前列腺切除术"
+    },
+    {
+     "term": "prostatodynia",
+     "breakdown": "prostat/o + -dynia",
+     "meaning": "前列腺疼痛"
+    },
+    {
+     "term": "prostatocystitis",
+     "breakdown": "prostat/o + cyst/o + -itis",
+     "meaning": "前列腺膀胱炎"
+    }
+   ]
+  },
+  {
+   "id": "root-patho",
+   "form": "path/o",
+   "meaning": "疾病",
+   "kind": "词根",
+   "unit": 2,
+   "page": 32,
+   "preview": 32,
+   "originalHeading": "🦠 path/o (disease) – 疾病",
+   "words": [
+    {
+     "term": "pathology",
+     "breakdown": "path/o + -logy",
+     "meaning": "病理学"
+    },
+    {
+     "term": "pathogen",
+     "breakdown": "path/o + -gen",
+     "meaning": "病原体"
+    },
+    {
+     "term": "pathogenesis",
+     "breakdown": "path/o + -genesis（起源）",
+     "meaning": "发病机制"
+    },
+    {
+     "term": "psychopathy",
+     "breakdown": "psych/o + path/o + -y",
+     "meaning": "精神病态"
+    },
+    {
+     "term": "myopathy",
+     "breakdown": "my/o + path/o + -y",
+     "meaning": "肌病"
+    }
+   ]
+  },
+  {
+   "id": "root-bacterio",
+   "form": "bacteri/o",
+   "meaning": "细菌",
+   "kind": "词根",
+   "unit": 2,
+   "page": 33,
+   "preview": 33,
+   "originalHeading": "🔬 bacteri/o (bacteria) – 细菌",
+   "words": [
+    {
+     "term": "bacteriology",
+     "breakdown": "bacteri/o + -logy",
+     "meaning": "细菌学"
+    },
+    {
+     "term": "bactericidal",
+     "breakdown": "bacteri/o + -cidal（杀）",
+     "meaning": "杀菌的"
+    },
+    {
+     "term": "bacteriostatic",
+     "breakdown": "bacteri/o + -static（停滞的）",
+     "meaning": "抑菌的"
+    },
+    {
+     "term": "bacteremia",
+     "breakdown": "bacteri/o + -emia（表示血液中的某种物质；表示特定血液状况或疾病）",
+     "meaning": "菌血症"
+    },
+    {
+     "term": "bacteriuria",
+     "breakdown": "bacteri/o + -uria",
+     "meaning": "细菌尿"
+    }
+   ]
+  },
+  {
+   "id": "root-viro",
+   "form": "vir",
+   "meaning": "毒或病毒",
+   "kind": "词根",
+   "unit": 2,
+   "page": 34,
+   "preview": 34,
+   "originalHeading": "🧪 vir (poison/virus) – 毒或病毒",
+   "words": [
+    {
+     "term": "viral",
+     "breakdown": "vir + -al",
+     "meaning": "病毒的"
+    },
+    {
+     "term": "virulence",
+     "breakdown": "vir + -ulence（多）",
+     "meaning": "毒力，致病性"
+    },
+    {
+     "term": "virology",
+     "breakdown": "vir + -logy",
+     "meaning": "病毒学"
+    },
+    {
+     "term": "viremia",
+     "breakdown": "vir + -emia",
+     "meaning": "病毒血症"
+    },
+    {
+     "term": "antiviral",
+     "breakdown": "anti- + vir + -al",
+     "meaning": "抗病毒的"
+    }
+   ]
+  },
+  {
+   "id": "root-lipo",
+   "form": "lip",
+   "meaning": "脂肪",
+   "kind": "词根",
+   "unit": 2,
+   "page": 35,
+   "preview": 35,
+   "originalHeading": "🧈 lip (fat) – 脂肪",
+   "words": [
+    {
+     "term": "lipid",
+     "breakdown": "lip + -id",
+     "meaning": "脂类"
+    },
+    {
+     "term": "lipoma",
+     "breakdown": "lip/o + -oma",
+     "meaning": "脂肪瘤"
+    },
+    {
+     "term": "liposuction",
+     "breakdown": "lip/o + suction（吸）",
+     "meaning": "抽脂"
+    },
+    {
+     "term": "lipolysis",
+     "breakdown": "lip/o + -lysis",
+     "meaning": "脂肪分解"
+    },
+    {
+     "term": "lipogenesis",
+     "breakdown": "lip/o + -genesis",
+     "meaning": "脂肪生成"
+    }
+   ]
+  },
+  {
+   "id": "root-immuno",
+   "form": "immun/o",
+   "meaning": "免疫，自由",
+   "kind": "词根",
+   "unit": 2,
+   "page": 36,
+   "preview": 36,
+   "originalHeading": "🛡️ immun/o (free; exempt / immunity) – 免疫，自由",
+   "words": [
+    {
+     "term": "immunity",
+     "breakdown": "immun/o + -ity",
+     "meaning": "免疫力"
+    },
+    {
+     "term": "immunology",
+     "breakdown": "immun/o + -logy",
+     "meaning": "免疫学"
+    },
+    {
+     "term": "immunotherapy",
+     "breakdown": "immun/o + therapy",
+     "meaning": "免疫疗法"
+    },
+    {
+     "term": "immunodeficiency",
+     "breakdown": "immun/o + deficiency（缺乏）",
+     "meaning": "免疫缺陷"
+    },
+    {
+     "term": "autoimmune",
+     "breakdown": "auto- + immun/o + -e",
+     "meaning": "自身免疫的"
+    }
+   ]
+  },
+  {
+   "id": "root-septo",
+   "form": "sep",
+   "meaning": "感染；腐败",
+   "kind": "词根",
+   "unit": 2,
+   "page": 37,
+   "preview": 37,
+   "originalHeading": "🧫 sep (infection; rotting; decaying) – 感染；腐败",
+   "words": [
+    {
+     "term": "sepsis",
+     "breakdown": "sep + -sis",
+     "meaning": "败血症"
+    },
+    {
+     "term": "septic",
+     "breakdown": "sept/ic",
+     "meaning": "感染的"
+    },
+    {
+     "term": "aseptic",
+     "breakdown": "a- + sept/ic",
+     "meaning": "无菌的"
+    },
+    {
+     "term": "antiseptic",
+     "breakdown": "anti- + sept/ic",
+     "meaning": "抗菌的"
+    },
+    {
+     "term": "septicemia",
+     "breakdown": "sept/ic + -emia",
+     "meaning": "败血症"
+    }
+   ]
+  },
+  {
+   "id": "root-phago",
+   "form": "phag/o",
+   "meaning": "吞噬，吞食",
+   "kind": "词根",
+   "unit": 2,
+   "page": 38,
+   "preview": 38,
+   "originalHeading": "🍽️ phag/o (eat; devour) – 吞噬，吞食",
+   "words": [
+    {
+     "term": "phagocyte",
+     "breakdown": "phag/o + -cyte",
+     "meaning": "吞噬细胞"
+    },
+    {
+     "term": "phagocytosis",
+     "breakdown": "phag/o + cyt/o + -osis",
+     "meaning": "吞噬作用"
+    },
+    {
+     "term": "macrophage",
+     "breakdown": "macro- + phag/e",
+     "meaning": "巨噬细胞"
+    },
+    {
+     "term": "bacteriophage",
+     "breakdown": "bacteri/o + phag/e",
+     "meaning": "噬菌体"
+    },
+    {
+     "term": "phagolysosome",
+     "breakdown": "phag/o + lys/o + -some",
+     "meaning": "吞噬溶酶体"
+    }
+   ]
+  },
+  {
+   "id": "root-anti",
+   "form": "anti-",
+   "meaning": "对抗，抗…",
+   "kind": "前缀",
+   "unit": 2,
+   "page": 40,
+   "preview": 40,
+   "originalHeading": "❌ anti- (against) – 对抗，抗…",
+   "words": [
+    {
+     "term": "antibiotic",
+     "breakdown": "anti- + bi/o + -tic",
+     "meaning": "抗生素"
+    },
+    {
+     "term": "antiseptic",
+     "breakdown": "anti- + sept/ic",
+     "meaning": "抗菌的"
+    },
+    {
+     "term": "antiviral",
+     "breakdown": "anti- + vir + -al",
+     "meaning": "抗病毒的"
+    },
+    {
+     "term": "antifungal",
+     "breakdown": "anti- + fungal",
+     "meaning": "抗真菌的"
+    },
+    {
+     "term": "antitoxin",
+     "breakdown": "anti- + toxin",
+     "meaning": "抗毒素"
+    }
+   ]
+  },
+  {
+   "id": "root-auto",
+   "form": "auto-",
+   "meaning": "自身，自我",
+   "kind": "前缀",
+   "unit": 2,
+   "page": 41,
+   "preview": 41,
+   "originalHeading": "🔁 auto- (self) – 自身，自我",
+   "words": [
+    {
+     "term": "autoimmune",
+     "breakdown": "auto- + immun/o + -e",
+     "meaning": "自身免疫的"
+    },
+    {
+     "term": "autopsy",
+     "breakdown": "auto- + -opsy（看见）",
+     "meaning": "尸体解剖"
+    },
+    {
+     "term": "autograft",
+     "breakdown": "auto- + graft（移植）",
+     "meaning": "自体移植"
+    },
+    {
+     "term": "autolysis",
+     "breakdown": "auto- + -lysis",
+     "meaning": "自体溶解"
+    },
+    {
+     "term": "autosome",
+     "breakdown": "auto- + -some（体）",
+     "meaning": "常染色体"
+    }
+   ]
+  },
+  {
+   "id": "root-nano",
+   "form": "nano-",
+   "meaning": "纳米，极小的",
+   "kind": "前缀",
+   "unit": 2,
+   "page": 42,
+   "preview": 42,
+   "originalHeading": "⚛️ nano- (small) – 纳米，极小的",
+   "words": [
+    {
+     "term": "nanomedicine",
+     "breakdown": "nano- + medicine",
+     "meaning": "纳米医学"
+    },
+    {
+     "term": "nanotechnology",
+     "breakdown": "nano- + technology",
+     "meaning": "纳米技术"
+    },
+    {
+     "term": "nanoparticle",
+     "breakdown": "nano- + particle",
+     "meaning": "纳米粒子"
+    },
+    {
+     "term": "nanosensor",
+     "breakdown": "nano- + sensor",
+     "meaning": "纳米传感器"
+    },
+    {
+     "term": "nanocarrier",
+     "breakdown": "nano- + carrier",
+     "meaning": "纳米载体"
+    }
+   ]
+  },
+  {
+   "id": "root-al",
+   "form": "-al",
+   "meaning": "与……相关的",
+   "kind": "后缀",
+   "unit": 2,
+   "page": 43,
+   "preview": 43,
+   "originalHeading": "📌 -al (relating to) – 与……相关的",
+   "words": [
+    {
+     "term": "skeletal",
+     "breakdown": "skelet/on + -al",
+     "meaning": "骨骼的"
+    },
+    {
+     "term": "neural",
+     "breakdown": "neur/o + -al",
+     "meaning": "神经的"
+    },
+    {
+     "term": "abdominal",
+     "breakdown": "abdomin/o + -al",
+     "meaning": "腹部的"
+    },
+    {
+     "term": "cervical",
+     "breakdown": "cervic/o + -al",
+     "meaning": "颈部的，子宫颈的"
+    },
+    {
+     "term": "cranial",
+     "breakdown": "crani/o（颅骨） + -al",
+     "meaning": "颅骨的"
+    }
+   ]
+  },
+  {
+   "id": "root-genic",
+   "form": "-genic",
+   "meaning": "生成的，引起的",
+   "kind": "后缀",
+   "unit": 2,
+   "page": 44,
+   "preview": 44,
+   "originalHeading": "🧬 -genic (producing; originating from) – 生成的，引起的",
+   "words": [
+    {
+     "term": "pathogenic",
+     "breakdown": "path/o + -genic",
+     "meaning": "致病的"
+    },
+    {
+     "term": "carcinogenic",
+     "breakdown": "carcin/o + -genic",
+     "meaning": "致癌的"
+    },
+    {
+     "term": "allergenic",
+     "breakdown": "allergen + -ic",
+     "meaning": "引起过敏的"
+    },
+    {
+     "term": "iatrogenic",
+     "breakdown": "iatr/o（医生） + -genic",
+     "meaning": "医源性的"
+    },
+    {
+     "term": "mutagenic",
+     "breakdown": "muta（改变）- + -genic",
+     "meaning": "诱变的"
+    }
+   ]
+  },
+  {
+   "id": "root-itis",
+   "form": "-itis",
+   "meaning": "炎症",
+   "kind": "后缀",
+   "unit": 2,
+   "page": 45,
+   "preview": 45,
+   "originalHeading": "🔥 -itis (inflammation) – 炎症",
+   "words": [
+    {
+     "term": "tonsillitis",
+     "breakdown": "tonsill/o + -itis",
+     "meaning": "扁桃体炎"
+    },
+    {
+     "term": "arthritis",
+     "breakdown": "arthr/o + -itis",
+     "meaning": "关节炎"
+    },
+    {
+     "term": "gastritis",
+     "breakdown": "gastr/o + -itis",
+     "meaning": "胃炎"
+    },
+    {
+     "term": "bronchitis",
+     "breakdown": "bronch/o + -itis",
+     "meaning": "支气管炎"
+    },
+    {
+     "term": "hepatitis",
+     "breakdown": "hepat/o + -itis",
+     "meaning": "肝炎"
+    }
+   ]
+  },
+  {
+   "id": "root-logy",
+   "form": "-logy",
+   "meaning": "学科，学说",
+   "kind": "后缀",
+   "unit": 2,
+   "page": 46,
+   "preview": 46,
+   "originalHeading": "📚 -logy (science; theory; study) – 学科，学说",
+   "words": [
+    {
+     "term": "biology",
+     "breakdown": "bio + -logy",
+     "meaning": "生物学"
+    },
+    {
+     "term": "pathology",
+     "breakdown": "path/o + -logy",
+     "meaning": "病理学"
+    },
+    {
+     "term": "immunology",
+     "breakdown": "immun/o + -logy",
+     "meaning": "免疫学"
+    },
+    {
+     "term": "dermatology",
+     "breakdown": "dermat/o + -logy",
+     "meaning": "皮肤科"
+    },
+    {
+     "term": "neurology",
+     "breakdown": "neur/o + -logy",
+     "meaning": "神经学"
+    }
+   ]
+  }
+ ]
+}

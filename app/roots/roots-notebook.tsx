@@ -2,7 +2,7 @@
 
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen,ChevronDown,Download,Headphones,Leaf,RotateCcw,Shuffle,Volume2,X} from 'lucide-react';
-import {rootGroups,studyRootItems,translatedMeaningItems,rootItemMap,inStudyScope,matchesRootUnit,wordInFamily,wordInUnit,familyWords,distractorsFor,sourceURL,type RootItem} from '@/lib/roots-catalog';
+import {rootGroups,studyRootItems,translatedMeaningItems,rootItemMap,inStudyScope,matchesRootUnit,wordInFamily,wordInUnit,familyWords,wordBreakdowns,distractorsFor,sourceURL,type RootItem} from '@/lib/roots-catalog';
 import {filteredRoots,cramRootQueue,cramRootStats,focusedRootReviews,linkedRootReviews,weakRootItems,continueCramRound,continueShuffleRound,shuffleProgress,shuffleQueue,shuffleKey,rootsKey,rootsStateSchema,type RootSkill,type RootFilter,type RootsAction,type RootsSnapshot} from '@/lib/roots-learning';
 import {recordingFor,hasRecording} from '@/lib/roots-audio';
 import {createId} from '@/lib/id';
@@ -15,6 +15,11 @@ type Round={family?:string;shuffle?:{key:string;passId:string};ids:string[];inde
 const draftKey='roots-learning-draft:owner:v1';
 const dateLabel=(iso:string)=>new Date(iso).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
 function download(value:unknown){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='词根词缀备份-'+new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'})+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function WordParts({item,unit}:{item:RootItem;unit:number}){
+ const rows=wordBreakdowns(item,unit),family=item.families.map(id=>rootItemMap.get(id)?.term).join(' · ');
+ if(!rows.length){const roots=item.families.map(id=>rootItemMap.get(id)).filter((r):r is RootItem=>!!r);if(!roots.length)return null;return <div className="rw-parts" aria-label="涉及的词根"><div className="rw-parts-row">{roots.map((root,n)=><span key={root.id} className="rw-part-wrap">{n>0&&<span className="rw-part-plus" aria-hidden>·</span>}<span className="rw-part is-root is-family"><b lang="en">{root.term}</b><small>{root.meaning}</small></span></span>)}</div><p className="rw-parts-caption">课件构词练习中的词，未给逐段拆分；以上为所属词族</p></div>;}
+ return <div className="rw-parts" aria-label="构词拆分">{rows.map((parts,r)=><div key={r} className="rw-parts-row">{parts.map((p,n)=>{const root=p.rootId?rootItemMap.get(p.rootId):undefined;const own=!!p.rootId&&item.families.includes(p.rootId);return <span key={n} className="rw-part-wrap">{n>0&&<span className="rw-part-plus" aria-hidden>+</span>}<span className={'rw-part'+(root?' is-root':'')+(own?' is-family':'')}><b lang="en">{p.text}</b><small>{root?root.meaning:p.gloss??'课件未单列'}</small>{root&&<em>{own?'本组词根':root.units.length?'Unit '+root.units.join('/'):'补充词根'}</em>}</span></span>;})}</div>)}<p className="rw-parts-caption">按课件拆分；课件词族：{family}</p></div>;
+}
 function SourceDetails({item}:{item:RootItem}){const audio=recordingFor(item.id);return <details className="rw-source"><summary>出处与读音{item.note?' · 有学习提示':''}<ChevronDown size={13}/></summary>{item.note&&<p className="rw-note">{item.note}{item.reference&&<> <a href={item.reference} target="_blank" rel="noreferrer">核对来源 ↗</a></>}</p>}{item.translation&&<p>补充译文：{item.translation.text}<MeaningOrigin item={item}/>{item.translation.basis}{item.translation.reference&&<> · <a href={item.translation.reference} target="_blank" rel="noreferrer">核对词义 ↗</a></>}</p>}{item.sources.map((s,i)=><p key={i}>Unit {s.unit} · PPT 第 {s.page} 页{s.preview===null?'（隐藏页）':` / 飞书预览第 ${s.preview} 页`}<br/><span lang="en">{s.term}</span>{s.meaning&&<>：{s.meaning}</>}{s.quote&&<><br/><span className="rw-muted">{s.quote}</span></>}</p>)}{audio?<p>读音：<a href={audio.sourceUrl} target="_blank" rel="noreferrer">{audio.sourceName} · {audio.accent}</a>（{audio.headword}）{audio.note&&<><br/>{audio.note}</>}{audio.attribution&&<><br/>{audio.attribution} {audio.assetSourceUrl&&<a href={audio.assetSourceUrl} target="_blank" rel="noreferrer">录音原页</a>} {audio.licenseUrl&&<a href={audio.licenseUrl} target="_blank" rel="noreferrer">{audio.license}</a>}</>}</p>:<p>这一项暂缺可核对的录音，仍可练看词识义。</p>}<a href={sourceURL} target="_blank" rel="noreferrer">打开课程原页 ↗</a></details>;}
 
 export default function RootsNotebook({local}:{local:boolean}){
@@ -199,7 +204,7 @@ export default function RootsNotebook({local}:{local:boolean}){
      <div className="rw-recall-actions"><button className="rw-primary" disabled={!!pending||busy||(round.skill==='listening'&&!round.heard)} onClick={reveal}>揭晓中文 <ArrowRight size={18}/></button>{!round.choices&&<button className="rw-text-button" disabled={!!pending||busy||(round.skill==='listening'&&!round.heard)} onClick={()=>setRound({...round,assisted:true,choices:true})}>想不起来，给我选项</button>}</div>
     </>:
     <><p className="rw-definition">{item.meaning}<MeaningOrigin item={item}/></p>{chosen&&<p className={chosen===item.id?'rw-good':'rw-correct'}>{chosen===item.id?'选对了。下一次试着不看选项想起它。':'这次记住这个意思就好，后面还会再遇到。'}</p>}
-     {item.kind==='word'&&<p className="rw-family-hint">课件词族：{item.families.map(id=>rootItemMap.get(id)?.term).join(' · ')}</p>}
+     {item.kind==='word'&&<WordParts item={item} unit={unit}/>}
      {item.kind==='root'&&<p className="rw-family-hint" lang="en">{familyWords(item.id,unit).slice(0,3).map(w=>w.term).join(' · ')}</p>}
      <SourceDetails item={item}/>
      {round.receipt?<p className="rw-muted" role="status">已同步，正在进入下一题…</p>:

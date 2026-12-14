@@ -82,6 +82,28 @@ export function relatedRootIds(item:RootItem):string[]{
  }
  return [...ids];
 }
+// Word-detail view: each part of the slide's own breakdown, linked to a
+// course root when one exists. Glosses in brackets are the slide's text.
+export type WordPart={text:string;gloss?:string;rootId?:string};
+export function wordBreakdowns(item:RootItem,unit=0):WordPart[][]{
+ if(item.kind!=='word'||['mutilation','endoscopy'].includes(item.term))return [];
+ const inUnit=item.sources.filter(s=>unit===56?s.unit===5||s.unit===6:unit>0?s.unit===unit:true);
+ const seen=new Map<string,WordPart[]>(),out:WordPart[][]=[];
+ for(const s of inUnit.length?inUnit:item.sources){
+  if(s.breakdown.includes('构词练习')||!s.breakdown.includes('+'))continue;
+  const parts:WordPart[]=s.breakdown.split('+').map(raw=>{
+   const part=raw.trim(),m=part.match(/^(.*?)\s*[（(]\s*(.*?)\s*[）)]\s*$/),text=(m?m[1]:part).trim(),gloss=m?.[2];
+   let rootId=partsToRoots.get(text)??extraParts[text]?.[0];
+   if(s.unit===6&&text==='gen')rootId='root-geno';
+   return {text,gloss,rootId};
+  });
+  // The same word can sit in two slide groups with or without a bracketed gloss.
+  const key=parts.map(p=>p.text).join('+'),prev=seen.get(key);
+  if(prev){prev.forEach((p,n)=>{p.gloss??=parts[n].gloss;});continue;}
+  seen.set(key,parts);out.push(parts);
+ }
+ return out;
+}
 for(const item of rootItems.filter(i=>i.kind==='word'))for(const id of relatedRootIds(item).filter(id=>focusRootIds.includes(id))){
  if(!item.families.includes(id))item.families.push(id);
  const root=rootItemMap.get(id)!;root.units=[...new Set([...root.units,...item.units])].sort();

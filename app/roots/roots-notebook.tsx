@@ -26,7 +26,7 @@ export default function RootsNotebook({local}:{local:boolean}){
  const [snapshot,setSnapshot]=useState<RootsSnapshot|null>(null),[csrf,setCsrf]=useState(''),[view,setView]=useState<View>('families');
  const [unit,setUnit]=useState(56),[selected,setSelected]=useState('root-hemo'),[revealedWords,setRevealedWords]=useState<string[]>([]),[rootHidden,setRootHidden]=useState(false);
  const [skill,setSkill]=useState<RootSkill>('reading'),[kind,setKind]=useState<'root'|'word'>('root');
- const [round,setRound]=useState<Round|null>(null),[pending,setPending]=useState<RootsAction|null>(null),[conflict,setConflict]=useState(false),[busy,setBusy]=useState(false);
+ const [round,setRound]=useState<Round|null>(null),[pending,setPending]=useState<RootsAction|null>(null),[conflict,setConflict]=useState(false),[busy,setBusy]=useState(false),[slowSave,setSlowSave]=useState(false);
  const [message,setMessage]=useState(''),[loaded,setLoaded]=useState(false),[speaking,setSpeaking]=useState(false);
  const [syncError,setSyncError]=useState(false),[syncedAt,setSyncedAt]=useState('');
  const [restore,setRestore]=useState<RootsSnapshot['state']|null>(null),[search,setSearch]=useState(''),[chosen,setChosen]=useState<string|null>(null);
@@ -77,6 +77,7 @@ export default function RootsNotebook({local}:{local:boolean}){
   try{const raw=localStorage.getItem(draftKey);if(raw){const d=JSON.parse(raw);if(d.round&&Array.isArray(d.round.ids)&&d.round.ids.length<=300&&d.round.ids.every((id:unknown)=>typeof id==='string'&&rootItemMap.has(id))&&Number.isInteger(d.round.index)&&d.round.index>=0&&['reading','listening'].includes(d.round.skill)&&['learn','recall','answer'].includes(d.round.phase)){const exposed=d.round.phase==='learn';setRound({...d.round,phase:exposed?'recall':d.round.phase,assisted:exposed||d.round.assisted,heard:false});setView('study');if(exposed)setMessage('这一题在旧版已显示过答案，本次会作为提示后的练习记录。');}if(d.pending){setPending(d.pending);setMessage('本轮有未确认保存的操作，请重试同步。');}}}catch{setMessage('浏览器草稿无法读取，已保存的学习记录不受影响。');}
   return()=>{live=false;audioToken.current++;player.current?.pause();};
  },[]);
+ useEffect(()=>{if(!(busy&&pending)){setSlowSave(false);return;}const t=window.setTimeout(()=>setSlowSave(true),2500);return()=>clearTimeout(t);},[busy,pending]);
  syncTick.current=()=>{if(!loaded||document.visibilityState==='hidden'||locked.current||refreshing.current)return;if(pendingRef.current){if(!conflict&&pendingRef.current.type!=='restore')void commit(pendingRef.current);return;}refreshing.current=true;void refresh().catch(()=>{}).finally(()=>{refreshing.current=false;});};
  useEffect(()=>{const sync=()=>syncTick.current(),timer=window.setInterval(sync,5000);window.addEventListener('focus',sync);window.addEventListener('online',sync);document.addEventListener('visibilitychange',sync);return()=>{clearInterval(timer);window.removeEventListener('focus',sync);window.removeEventListener('online',sync);document.removeEventListener('visibilitychange',sync);};},[]);
  useEffect(()=>{if(!loaded)return;try{if(round||pending)localStorage.setItem(draftKey,JSON.stringify({round,pending}));else localStorage.removeItem(draftKey);}catch{setMessage('浏览器暂存失败；未同步时请勿关闭本页。');}},[round,pending,loaded]);
@@ -130,7 +131,10 @@ export default function RootsNotebook({local}:{local:boolean}){
      advanceRound({...current,completed:current.completed+1,mistakes:saved.grade<=2?[...new Set([...current.mistakes,action.itemId])]:current.mistakes},next);
     }
    }else if(action.type==='shuffle-start'){openShuffle(next,action.filter);}else{setRestore(null);setRound(null);setMessage('备份已恢复。恢复前的数据库已自动留存。');}
-  }catch(e){setSyncError(true);setMessage(e instanceof TypeError?'学习服务暂时断开。本次输入已保留，连接恢复后会自动重试。':e instanceof Error?e.message:'尚未同步，连接恢复后会自动重试。');}
+  }catch(e){setSyncError(true);const timedOut=e instanceof DOMException&&(e.name==='TimeoutError'||e.name==='AbortError');
+   setMessage(timedOut?'网络较慢，这次回答还没确认保存。已保留，正在自动重试…':e instanceof TypeError?'学习服务暂时断开。本次输入已保留，连接恢复后会自动重试。':e instanceof Error?e.message:'尚未同步，连接恢复后会自动重试。');
+   // A lost or slow reply is retried with the same id, which the server treats as idempotent.
+   if((timedOut||e instanceof TypeError)&&pendingRef.current?.type==='review')window.setTimeout(()=>syncTick.current(),1500);}
   finally{locked.current=false;setBusy(false);}
  }
  async function reconcile(){
@@ -207,7 +211,7 @@ export default function RootsNotebook({local}:{local:boolean}){
      {item.kind==='word'&&<WordParts item={item} unit={unit}/>}
      {item.kind==='root'&&<p className="rw-family-hint" lang="en">{familyWords(item.id,unit).slice(0,3).map(w=>w.term).join(' · ')}</p>}
      <SourceDetails item={item}/>
-     {round.receipt?<p className="rw-muted" role="status">已同步，正在进入下一题…</p>:
+     {round.receipt?<p className="rw-muted" role="status">已同步，正在进入下一题…</p>:pending?.type==='review'?<p className="rw-card-saving" role="status">{busy?(slowSave?'网络有点慢，还在保存这次回答，不会丢失…':'正在保存…'):conflict?'这次回答需要先核对最新进度。':'这次回答还没确认保存，正在自动重试…'}{!busy&&<button className="rw-text-button" onClick={()=>void(conflict?reconcile():commit(pending))}>{conflict?'核对最新进度':'立即重试'}</button>}</p>:
      <><p className="rw-grade-caption">{round.assisted?'这次用过提示，先记为需要再练。':'揭晓前，你想起来了吗？'}</p><div className="rw-grades">{(round.assisted?[1]:[1,2,3]).map(n=><button key={n} className={n===3?'rw-primary':''} disabled={busy||!!pending||(round.skill==='listening'&&!round.heard)} onClick={()=>grade(n)}><span>{round.assisted?'记下来，下次再认':['没想起','回忆不完整','完整想起'][n-1]}</span><kbd>{n}</kbd></button>)}</div>{round.skill==='listening'&&!round.heard&&<p className="rw-muted">刷新或播放中断后，需要重新播放一次再记录。</p>}</>}
     </>}
    </div>}

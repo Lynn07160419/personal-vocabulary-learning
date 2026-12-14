@@ -11,3 +11,9 @@
 构建在本机不含 `shuaci/` 的干净导出中完成：该目录当前的类型错误会阻断整站构建，与本次改动无关。
 
 服务器快照：`/var/backups/vocabulary-word-parts-20261214/`；本机快照：`/Users/lynn/Documents/网页备份/词根词缀/20261214-word-parts/`。旧程序目录 `/var/www/personal-vocabulary-before-word-parts-20261214` 保留，回滚时只移回程序目录，不要恢复旧 SQLite。
+
+## 补充释义（同日第二次发布）
+
+课件拆分中未单列讲解的 130 个成分（如 cephal/o、-us、-itis）补充中文释义，存于 `lib/roots-part-glossary.json`，卡片上标注“补充释义”，说明为非课件原文；课件括号内的原注照常显示。程序 commit `ce90eca86553bc49f7801ac52a63c43808e0cdda`，脚本 `deploy/deploy-part-meanings-20261214.sh`。
+
+切换前后学习库 revision 均为 890，177 条答题记录、52 张卡片、乱序进度保留，payload 未变（SHA256 `ec525ae65280c0b458bcfef5addcd3de18fa963e6a02005d7de968937b9ac2f5`）。服务器快照 `/var/backups/vocabulary-part-meanings-20261214/`，本机快照 `/Users/lynn/Documents/网页备份/词根词缀/20261214-part-meanings/`。

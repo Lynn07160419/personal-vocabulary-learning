@@ -3,6 +3,7 @@ import source56 from './roots-source-56.json';
 import supplement from './roots-supplement.json';
 import exercise from './roots-exercise-source.json';
 import exercise56 from './roots-exercise-56.json';
+import partGlossary from './roots-part-glossary.json';
 
 export type SourceRef={unit:number;page:number;preview:number|null;term:string;meaning:string;breakdown:string;quote?:string};
 export type MeaningTranslation={text:string;basis:string;reference:string|null};
@@ -84,7 +85,8 @@ export function relatedRootIds(item:RootItem):string[]{
 }
 // Word-detail view: each part of the slide's own breakdown, linked to a
 // course root when one exists. Glosses in brackets are the slide's text.
-export type WordPart={text:string;gloss?:string;rootId?:string};
+export type WordPart={text:string;gloss?:string;rootId?:string;supplement?:string};
+const supplementMeanings:Record<string,string>=partGlossary.parts;
 export function wordBreakdowns(item:RootItem,unit=0):WordPart[][]{
  if(item.kind!=='word'||['mutilation','endoscopy'].includes(item.term))return [];
  const inUnit=item.sources.filter(s=>unit===56?s.unit===5||s.unit===6:unit>0?s.unit===unit:true);
@@ -95,7 +97,7 @@ export function wordBreakdowns(item:RootItem,unit=0):WordPart[][]{
    const part=raw.trim(),m=part.match(/^(.*?)\s*[（(]\s*(.*?)\s*[）)]\s*$/),text=(m?m[1]:part).trim(),gloss=m?.[2];
    let rootId=partsToRoots.get(text)??extraParts[text]?.[0];
    if(s.unit===6&&text==='gen')rootId='root-geno';
-   return {text,gloss,rootId};
+   return rootId?{text,gloss,rootId}:{text,gloss,supplement:supplementMeanings[text]};
   });
   // The same word can sit in two slide groups with or without a bracketed gloss.
   const key=parts.map(p=>p.text).join('+'),prev=seen.get(key);

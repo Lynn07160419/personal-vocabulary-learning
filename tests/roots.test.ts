@@ -9,15 +9,15 @@ import {recordingFor,hasRecording} from '../lib/roots-audio';
 const review=(overrides:Partial<Extract<RootsAction,{type:'review'}>>={}):Extract<RootsAction,{type:'review'}>=>({type:'review',id:randomUUID(),revision:0,itemId:'word-neurology',skill:'reading',grade:3,assisted:false,heard:false,cardVersion:0,...overrides});
 const now=new Date('2026-11-15T08:00:00Z');
 test('30 source families and all 115 example rows retain original terms, meanings and page references',()=>{
- assert.equal(originalRootGroups.length,30);assert.equal(rootGroups.filter(g=>g.unit!==5&&g.unit!==6).length,42);assert(rootItems.filter(i=>i.kind==='word').length>=126);
+ assert.equal(originalRootGroups.length,30);assert.equal(rootGroups.filter(g=>g.unit!==5&&g.unit!==6).length,70);assert(rootItems.filter(i=>i.kind==='word').length>=126);
  assert.equal(originalRootGroups.filter(g=>g.unit===3).length,17);assert.equal(originalRootGroups.filter(g=>g.unit===4).length,13);
  assert.equal(rootItems.length,new Set(rootItems.map(i=>i.id)).size);
  assert.equal(originalRootGroups.reduce((n,g)=>n+g.words.length,0),115);
  for(const g of rootGroups)for(const w of g.words)assert(rootItems.some(i=>i.sources.some(s=>s.unit===g.unit&&s.page===g.page&&s.term===w.term&&s.meaning===w.meaning)));
- for(const i of rootItems){assert(i.meaning);assert(i.sources.length||i.reference);assert(i.sources.every(s=>(s.preview===null||s.preview>0)&&s.page>0));assert(i.families.every(f=>rootItemMap.has(f)));}
+ for(const i of rootItems){assert(i.meaning);assert(i.sources.length||i.reference||i.exam||i.note?.startsWith('按期末词表'));assert(i.sources.every(s=>(s.preview===null||s.preview>0)&&s.page>0));assert(i.families.every(f=>rootItemMap.has(f)));}
  assert(rootItemMap.get('word-mutagen')?.aliases.includes('mutagene'));
  assert.equal(rootItemMap.get('word-carcinogen')?.term,'carcinogene');
- assert.equal(rootItemMap.get('word-oncocyte')?.meaning,'肿瘤细胞');assert.equal(rootItemMap.get('word-encephalogram')?.meaning,'脑电图');
+ assert.equal(rootItemMap.get('word-oncocyte')?.courseMeaning,'肿瘤细胞');assert.equal(rootItemMap.get('word-encephalogram')?.courseMeaning,'脑电图');
  assert(familyWords('root-opsy').some(w=>w.term==='endoscopy'&&w.note));
 });
 test('reading and listening use separate cards, and no spelling action is accepted',()=>{

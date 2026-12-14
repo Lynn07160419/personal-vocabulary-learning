@@ -43,20 +43,22 @@ test('switching devices or listening cannot bypass the longer consolidation gap;
  assert.equal(cramRootStats(full,filter,now).remaining,0);assert(cramRootStats(full,filter,now).consolidation>0);
  assert.equal(cramRootQueue(full,filter,10,{now}).length,2);
 });
-test('only Unit 3–6 examples are exposed, while out-of-scope history and requested extra roots remain intact',()=>{
- assert.equal(rootItems.filter(i=>i.kind==='word').length,254);assert.equal(studyRootItems.filter(i=>i.kind==='word').length,252);
+test('only Unit 3–6 or final-exam examples are exposed, while history and requested extra roots remain intact',()=>{
+ assert.equal(rootItems.filter(i=>i.kind==='word').length,366);assert.equal(studyRootItems.filter(i=>i.kind==='word').length,366);
+ const inScope=(i:{sources:{unit:number}[];exam?:unknown})=>!!i.exam||i.sources.some(s=>s.unit>=3&&s.unit<=6);
  let s=emptyRoots();for(const id of ['word-abdominal','word-hepatitis'])s=grade(s,id,1,now);
  const before=JSON.stringify(s);assert.deepEqual(rootsStateSchema.parse(JSON.parse(before)),s);
  for(const skill of ['reading','listening'] as const){
-  assert(filteredRoots({...filter,skill}).every(i=>i.sources.some(s=>s.unit>=3&&s.unit<=6)));
-  assert(cramRootQueue(s,{...filter,skill},1000,{now}).every(i=>i.sources.some(s=>s.unit>=3&&s.unit<=6)));
+  assert(filteredRoots({...filter,skill}).every(inScope));
+  assert(cramRootQueue(s,{...filter,skill},1000,{now}).every(inScope));
  }
- for(const group of rootGroups)assert(familyWords(group.id).every(i=>i.sources.some(s=>s.unit>=3&&s.unit<=6)));
- for(const item of studyRootItems.filter(i=>i.kind==='word'))assert(distractorsFor(item).every(i=>i.sources.some(s=>s.unit>=3&&s.unit<=6)));
- assert(!continueCramRound(['word-abdominal','word-hepatitis'],'reading',s,new Date(+now+600000)).length);
- assert.deepEqual(linkedRootReviews(s,'reading'),{});assert.equal(JSON.stringify(s),before);
+ for(const group of rootGroups)assert(familyWords(group.id).every(inScope));
+ for(const item of studyRootItems.filter(i=>i.kind==='word'))assert(distractorsFor(item).every(inScope));
+ // abdominal and hepatitis are on the final-exam list (Unit 2), so they are now practised.
+ assert(continueCramRound(['word-abdominal','word-hepatitis'],'reading',s,new Date(+now+600000)).length);
+ assert.equal(JSON.stringify(s),before);
  for(const id of ['root-thoraco','root-hepato','root-abdomino','root-laparo'])assert(filteredRoots({...filter,kind:'root'}).some(i=>i.id===id));
- assert(rootItemMap.has('word-abdominal'));assert.equal(familyWords('root-abdomino').length,0);
+ assert(rootItemMap.has('word-abdominal'));assert.deepEqual(familyWords('root-abdomino').map(w=>w.term),['abdominal']);
 });
 
 test('organ roots use verified sources, link existing lesson words and exclude same-meaning distractors',()=>{
@@ -68,13 +70,14 @@ test('organ roots use verified sources, link existing lesson words and exclude s
   const failed=grade(state,'word-'+word,2,now);assert(linkedRootReviews(failed,'reading')['root-'+root]?.includes('word-'+word));
   assert(familyWords('root-'+root).some(i=>i.id==='word-'+word));
  }
- for(const id of ['root-pulmono','root-cysto','root-vesico','root-reno'])assert.equal(familyWords(id).length,0);
+ for(const id of ['root-vesico','root-reno'])assert.equal(familyWords(id).length,0);
+ assert.deepEqual(familyWords('root-pulmono').map(w=>w.term),['pulmonary','pulmonologist','pulmonitis','cardiopulmonary']);assert.deepEqual(familyWords('root-cysto').map(w=>w.term),['prostatocystitis']);
  for(const [a,b] of [['root-pneumo','root-pulmono'],['root-cysto','root-vesico'],['root-nephro','root-reno']]){
   assert(!distractorsFor(rootItemMap.get(a)!).some(i=>i.id===b));assert(!distractorsFor(rootItemMap.get(b)!).some(i=>i.id===a));
  }
  assert(distractorsFor(rootItemMap.get('root-nephro')!).some(i=>i.id==='root-neuro'));
  assert(rootItemMap.get('root-cysto')!.sources.some(s=>s.unit===2&&s.page===31));
- assert.equal(rootItemMap.get('word-autopsy')!.meaning,'尸检');
- assert.equal(rootItemMap.get('word-necropsy')!.meaning,'尸体解剖');
+ assert.equal(rootItemMap.get('word-autopsy')!.courseMeaning,'尸检');assert.equal(rootItemMap.get('word-autopsy')!.meaning,'尸体解剖');
+ assert.equal(rootItemMap.get('word-necropsy')!.courseMeaning,'尸体解剖');assert.equal(rootItemMap.get('word-necropsy')!.meaning,'尸体剖检');
  assert.equal(rootItemMap.get('word-necropsy')!.sources[0].meaning,'尸体解剖');
 });

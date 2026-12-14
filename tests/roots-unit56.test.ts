@@ -15,7 +15,7 @@ test('Unit 5/6 tables keep all original terms, meanings, breaks and page referen
  assert.equal(source56.groups.reduce((n,g)=>n+g.words.length,0),129);
  for(const group of source56.groups)for(const row of group.words){
   const item=familyWords(group.id).find(w=>w.term===row.term);
-  assert(item,`${group.form}: ${row.term}`);assert.equal(item.meaning,row.meaning);
+  assert(item,`${group.form}: ${row.term}`);assert.equal(item.courseMeaning??item.meaning,row.meaning);
   assert(item.sources.some(s=>s.unit===group.unit&&s.page===group.page&&s.preview===group.preview&&s.term===row.term&&s.meaning===row.meaning&&s.breakdown===row.breakdown));
  }
  assert.equal(wordInUnit(rootItemMap.get('word-carcinogen')!,6).term,'carcinogen');
@@ -39,7 +39,8 @@ test('Unit 5, Unit 6 and combined study support independent reading, listening a
   assert(cramRootQueue(emptyRoots(),family,10,{now}).every(i=>i.families.includes('root-osteo')));
   const shuffle={type:'shuffle-start',id:randomUUID(),revision:0,filter:{...reading}} as const;
   const state=applyRootsAction(emptyRoots(),shuffle,now);assert.equal(shuffleProgress(state,reading).total,filteredRoots(reading).length);
-  for(const group of rootGroups)assert(familyWords(group.id,unit).every(w=>w.sources.some(s=>unit===56?s.unit===5||s.unit===6:s.unit===unit)));
+  const inUnit=(u:number)=>unit===56?u===5||u===6:u===unit;
+  for(const group of rootGroups)assert(familyWords(group.id,unit).every(w=>w.sources.some(s=>inUnit(s.unit))||w.exam?.units.some(inUnit)));
  }
  const legacyId='word-neurology',legacyAction={type:'review',id:randomUUID(),revision:0,itemId:legacyId,skill:'reading',grade:3,assisted:false,heard:false,cardVersion:0} as RootsAction;
  const legacy=applyRootsAction(emptyRoots(),legacyAction,now),before=JSON.stringify(legacy);

@@ -14,22 +14,23 @@ test('all 115 course table rows display the exact source spelling and Chinese me
  let checked=0;
  for(const group of originalRootGroups)for(const row of group.words){
   const item=familyWords(group.id).find(i=>i.term===row.term);
-  assert(item,`${group.id}: ${row.term}`);assert.equal(item.meaning,row.meaning);
+  assert(item,`${group.id}: ${row.term}`);assert.equal(item.courseMeaning??item.meaning,row.meaning);
+  if(item.exam)assert.equal(item.meaning,item.exam.meaning);
   assert.deepEqual(wordInFamily(rootItemMap.get(item.id)!,group.id),item);checked++;
  }
  assert.equal(checked,115);
- for(const item of studyRootItems.filter(i=>i.kind==='word'&&!i.translation))assert(item.sources.some(s=>s.term===item.term&&s.meaning===item.meaning),item.id);
- assert.equal(rootItemMap.get('word-encephalogram')!.meaning,'脑电图');
- assert.equal(rootItemMap.get('word-oncocyte')!.meaning,'肿瘤细胞');
+ for(const item of studyRootItems.filter(i=>i.kind==='word'&&!i.translation&&i.sources.length))assert(item.sources.some(s=>s.term===item.term&&s.meaning===(item.courseMeaning??item.meaning)),item.id);
+ assert.equal(rootItemMap.get('word-encephalogram')!.courseMeaning,'脑电图');assert.equal(rootItemMap.get('word-encephalogram')!.meaning,'脑图');
+ assert.equal(rootItemMap.get('word-oncocyte')!.courseMeaning,'肿瘤细胞');
  assert.equal(rootItemMap.get('word-oncogene')!.meaning,'（致）癌基因');
- assert.equal(rootItemMap.get('word-autopsy')!.meaning,'尸检');
- assert.equal(rootItemMap.get('word-necropsy')!.meaning,'尸体解剖');
+ assert.equal(rootItemMap.get('word-autopsy')!.courseMeaning,'尸检');
+ assert.equal(rootItemMap.get('word-necropsy')!.courseMeaning,'尸体解剖');
 });
 
 test('course variants keep their own meanings while sharing unchanged historical storage IDs',()=>{
  const muta=familyWords('root-muta').find(i=>i.term==='mutagen')!,gene=familyWords('root-gene').find(i=>i.term==='mutagene')!;
  assert.equal(muta.id,'word-mutagen');assert.equal(gene.id,muta.id);
- assert.equal(muta.meaning,'诱变剂');assert.equal(gene.meaning,'致突变因子');
+ assert.equal(muta.meaning,'诱变剂');assert.equal(gene.meaning,'诱变剂');assert.equal(gene.courseMeaning,'致突变因子');
  const cancer=familyWords('root-gene').find(i=>i.term==='carcinogene')!;assert.equal(cancer.id,'word-carcinogen');assert.equal(cancer.meaning,'致癌物');
  let state=emptyRoots();for(const itemId of [muta.id,cancer.id])state=applyRootsAction(state,{type:'review',id:randomUUID(),revision:0,itemId,skill:'reading',grade:3,assisted:false,heard:false,cardVersion:0});
  const before=JSON.stringify(state);wordInFamily(rootItemMap.get(muta.id)!,'root-gene');
@@ -38,7 +39,7 @@ test('course variants keep their own meanings while sharing unchanged historical
 });
 
 test('supplementary translations stay separate from course Chinese and are visibly labeled',()=>{
- assert.equal(rootItems.filter(i=>i.kind==='word').length,254);assert.equal(pendingMeaningItems.length,0);assert.equal(translatedMeaningItems.length,19);
+ assert.equal(rootItems.filter(i=>i.kind==='word').length,366);assert.equal(pendingMeaningItems.length,0);assert.equal(translatedMeaningItems.length,17);
  for(const item of translatedMeaningItems){
   const original=[...exercise.items,...exercise56.items].find(i=>i.term===item.term)!
   assert.equal(original.meaning,null);assert(item.sources.every(s=>s.meaning===''));
@@ -46,7 +47,7 @@ test('supplementary translations stay separate from course Chinese and are visib
   assert(item.translation!.basis==='课件英文释义译文'||item.translation!.reference?.startsWith('https://'));
   assert(renderToStaticMarkup(createElement(MeaningOrigin,{item})).includes('非课件原文'));
  }
- assert.equal(translatedMeaningItems.filter(i=>i.translation!.basis==='课件英文释义译文').length,11);
+ assert.equal(translatedMeaningItems.filter(i=>i.translation!.basis==='课件英文释义译文').length,10);
  for(const item of studyRootItems.filter(i=>!i.translation))assert.equal(renderToStaticMarkup(createElement(MeaningOrigin,{item})), '');
 });
 
@@ -79,7 +80,7 @@ test('restored words with two spaced consolidations stay learned without changin
 test('exercise words with Chinese elsewhere in the slides retain exact text and real page provenance',()=>{
  for(const [id,meaning,unit,page] of [['electroencephalogram','脑电图',3,139],['oncogene','（致）癌基因',4,53],['antigen','抗原',4,77],['immunotherapy','免疫治疗',4,227]] as const){
   const item=rootItemMap.get('word-'+id)!;
-  assert.equal(item.meaning,meaning);assert.equal(item.translation,undefined);assert(item.sources.some(s=>s.unit===unit&&s.page===page&&s.meaning===meaning&&s.quote?.includes(meaning)));
+  assert.equal(item.courseMeaning??item.meaning,meaning);assert.equal(item.translation,undefined);assert(item.sources.some(s=>s.unit===unit&&s.page===page&&s.meaning===meaning&&s.quote?.includes(meaning)));
  }
  assert.equal(rootItemMap.get('word-electroencephalogram')!.sources[0].preview,null);
 });

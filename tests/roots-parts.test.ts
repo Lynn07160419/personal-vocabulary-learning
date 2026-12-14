@@ -5,7 +5,7 @@ import {rootItemMap,studyRootItems,wordBreakdowns} from '../lib/roots-catalog';
 const parts=(term:string,unit=56)=>wordBreakdowns(rootItemMap.get('word-'+term)!,unit);
 
 test('word detail shows every slide part and links course roots',()=>{
- assert.deepEqual(parts('lymphadenitis'),[[{text:'lymph/o',gloss:undefined,rootId:'root-lympho'},{text:'aden/o',gloss:'腺',rootId:'root-adeno'},{text:'-itis',gloss:undefined,supplement:'炎；炎症'}]]);
+ assert.deepEqual(parts('lymphadenitis'),[[{text:'lymph/o',gloss:undefined,rootId:'root-lympho'},{text:'aden/o',gloss:'腺',rootId:'root-adeno'},{text:'-itis',gloss:undefined,rootId:'root-itis'}]]);
  assert.deepEqual(parts('alveolar')[0].map(p=>[p.text,p.rootId]),[['alveol/o',undefined],['-ar','root-ar']]);
 });
 

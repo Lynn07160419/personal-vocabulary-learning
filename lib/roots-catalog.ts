@@ -4,13 +4,21 @@ import supplement from './roots-supplement.json';
 import exercise from './roots-exercise-source.json';
 import exercise56 from './roots-exercise-56.json';
 import partGlossary from './roots-part-glossary.json';
+import finalList from './roots-final-list.json';
 
 export type SourceRef={unit:number;page:number;preview:number|null;term:string;meaning:string;breakdown:string;quote?:string};
 export type MeaningTranslation={text:string;basis:string;reference:string|null};
-export type RootItem={id:string;term:string;meaning:string;kind:'root'|'word';units:number[];families:string[];sources:SourceRef[];note?:string;reference?:string;aliases:string[];meaningStatus?:'pending'|'translated';translation?:MeaningTranslation};
+export type RootItem={id:string;term:string;meaning:string;kind:'root'|'word';units:number[];families:string[];sources:SourceRef[];note?:string;reference?:string;aliases:string[];meaningStatus?:'pending'|'translated';translation?:MeaningTranslation;exam?:ExamEntry;courseMeaning?:string};
+// One word of the final-exam list, with every unit and row number it appears under.
+export type ExamEntry={term:string;meaning:string;units:number[];numbers:number[]};
 type RootGroup=typeof source.groups[number]&{supplemental?:boolean;reference?:string;note?:string;sourceKind?:string};
 export const originalRootGroups=source.groups;
-export const rootGroups:RootGroup[]=[...source.groups,...supplement.groups,...source56.groups];
+// Units 1–2 have no courseware tables here; their families follow the exam list's own blocks.
+const examGroups=finalList.groups.map(g=>({...g,page:0,preview:null,words:[],sourceKind:'reference',supplemental:true,originalHeading:'按期末词表分组',note:'按期末词表第 '+g.unit+' 单元分组补充。中文释义为补充说明，非课件原文。'})) as unknown as RootGroup[];
+export const rootGroups:RootGroup[]=[...source.groups,...supplement.groups,...source56.groups,...examGroups];
+export const examSource=finalList.source;
+/** Scope id for the final-exam word list (all of Units 1–6). */
+export const EXAM_UNIT=99;
 export const focusRootIds=supplement.groups.map(g=>g.id);
 export const sourceURL=source.source;
 // Historic IDs are stable storage keys, never a reason to rewrite course text.
@@ -41,27 +49,55 @@ for(const {term,meaning,translation,families,sources}of [...exercise.items,...ex
  const translated=meaning===null?translation:undefined;
  items.push({id,term,meaning:meaning??translated?.text??'课件未列中文释义',meaningStatus:meaning===null?(translated?'translated':'pending'):undefined,translation:translated,kind:'word',units:[...new Set(sources.map(s=>s.unit))],families,sources,aliases:[],note:meaning===null&&!translated?'对应练习页未列中文释义，暂不出题；已有学习记录保留。':undefined});
 }
+// The exam list is authoritative for the exam: its Chinese becomes the answer,
+// and any differing courseware wording is kept alongside as courseMeaning.
+const examEntries=new Map<string,ExamEntry>();
+for(const r of finalList.rows){const e=examEntries.get(r.term)??{term:r.term,meaning:r.meaning,units:[],numbers:[]};if(!e.units.includes(r.unit))e.units.push(r.unit);e.numbers.push(r.no);examEntries.set(r.term,e);}
+const examFamily=(no:number)=>finalList.blocks.find(b=>no>=b.from&&no<=b.to)?.family;
+for(const e of examEntries.values()){
+ const id=historicalWordIds[e.term]??'word-'+e.term.toLowerCase();let item=items.find(i=>i.id===id);
+ if(!item){item={id,term:e.term,meaning:e.meaning,kind:'word',units:[],families:[],sources:[],aliases:[]};items.push(item);}
+ if(item.meaning!==e.meaning&&item.meaningStatus!=='pending'&&!item.translation)item.courseMeaning=item.meaning;
+ if(item.meaningStatus){item.meaningStatus=undefined;item.note=undefined;}
+ item.meaning=e.meaning;item.exam=e;
+ const fams=[...e.numbers.map(examFamily),...((finalList.extraFamilies as Record<string,string[]>)[e.term]??[])].filter((f):f is string=>!!f);
+ for(const f of fams)if(!item.families.includes(f))item.families.push(f);
+ for(const u of e.units)if(!item.units.includes(u))item.units.push(u);
+}
+// New Unit 1–2 words have no slide breakdown: also link the word roots (4+ letters) they visibly contain.
+const examStems=rootGroups.filter(g=>g.kind==='词根').map(g=>({id:g.id,stem:g.form.split('/')[0].replace(/[^a-z]/gi,'').toLowerCase()})).filter(g=>g.stem.length>=4);
+for(const i of items)if(i.exam&&!i.sources.length)for(const g of examStems)if(i.term.toLowerCase().includes(g.stem)&&!i.families.includes(g.id))i.families.push(g.id);
+export const examRootIds=new Set(items.filter(i=>i.exam).flatMap(i=>i.families));
+for(const b of finalList.blocks){const root=items.find(i=>i.id===b.family),u=finalList.rows.find(r=>r.no===b.from)!.unit;if(root&&!root.units.includes(u))root.units.push(u);}
 export const rootItems=items;
 export const rootItemMap=new Map(rootItems.map(i=>[i.id,i]));
 // Keep historical IDs valid; only words actually appearing in Units 3–6 enter practice.
-export function inStudyScope(item:RootItem){return item.kind==='root'||(item.meaningStatus!=='pending'&&item.sources.some(s=>s.unit>=3&&s.unit<=6));}
+export function inStudyScope(item:RootItem){return item.kind==='root'||!!item.exam||(item.meaningStatus!=='pending'&&item.sources.some(s=>s.unit>=3&&s.unit<=6));}
 export const studyRootItems=rootItems.filter(inStudyScope);
 export const pendingMeaningItems=rootItems.filter(i=>i.meaningStatus==='pending');
 export const translatedMeaningItems=studyRootItems.filter(i=>i.meaningStatus==='translated');
-export function matchesRootUnit(item:RootItem,unit:number){return !unit||(unit===-1?item.families.some(id=>focusRootIds.includes(id)):unit===56?item.units.some(u=>u===5||u===6):item.units.includes(unit));}
+export function matchesRootUnit(item:RootItem,unit:number){if(unit===EXAM_UNIT)return item.kind==='word'?!!item.exam:examRootIds.has(item.id);return !unit||(unit===-1?item.families.some(id=>focusRootIds.includes(id)):unit===56?item.units.some(u=>u===5||u===6):item.units.includes(unit));}
 // When a shared historical word is spelled or translated differently in a
 // later unit, display that unit's own slide text without changing its record ID.
+// Exam words always answer with the exam list's Chinese; a different slide wording stays visible.
+function examView(base:RootItem,shown:RootItem):RootItem{
+ if(!base.exam||shown===base)return shown;
+ const course=shown.meaning!==base.exam.meaning?shown.meaning:base.courseMeaning;
+ return {...shown,meaning:base.exam.meaning,courseMeaning:course};
+}
 export function wordInUnit(item:RootItem,unit:number):RootItem{
- if(item.kind!=='word'||![5,6,56].includes(unit))return item;
+ if(item.kind!=='word')return item;
+ if(unit===EXAM_UNIT)return item.exam&&item.exam.term!==item.term?{...item,term:item.exam.term}:item;
+ if(![5,6,56].includes(unit))return item;
  const ref=item.sources.find(s=>(unit===56?s.unit===5||s.unit===6:s.unit===unit)&&s.meaning);
- return ref?{...item,term:ref.term,meaning:ref.meaning}:item;
+ return ref?examView(item,{...item,term:ref.term,meaning:ref.meaning}):item;
 }
 export function wordInFamily(item:RootItem,family?:string):RootItem{
  const group=family?rootGroups.find(g=>g.id===family):undefined;
  const row=group?.words.find(w=>(historicalWordIds[w.term]??'word-'+w.term.toLowerCase())===item.id);
- return row?{...item,term:row.term,meaning:row.meaning}:item;
+ return row?examView(item,{...item,term:row.term,meaning:row.meaning}):item;
 }
-export function familyWords(id:string,unit=0){return studyRootItems.filter(i=>i.kind==='word'&&i.families.includes(id)&&matchesRootUnit(i,unit)).map(i=>{const word=wordInFamily(wordInUnit(i,unit),id);return unit===5||unit===6?wordInUnit(word,unit):word;});}
+export function familyWords(id:string,unit=0){return studyRootItems.filter(i=>i.kind==='word'&&i.families.includes(id)&&matchesRootUnit(i,unit)).map(i=>{const word=wordInFamily(wordInUnit(i,unit),id);return unit===5||unit===6||unit===EXAM_UNIT?wordInUnit(word,unit):word;});}
 rootItemMap.get('root-hepato')!.note='hepat/o 指肝脏；第三单元的 hepatic、hepatopathic 中也能见到它。';
 rootItemMap.get('root-abdomino')!.note='abdomin/o 指腹部。腹部是一个区域，其中包括胃、肝等器官；gastr/o 专指胃。此处单独记忆词根含义。';
 rootItemMap.get('root-neuro')!.note='neur/o 指神经；nephr/o 和 ren/o 指肾。注意 neur- 与 nephr- 的字母差别。';
@@ -73,6 +109,7 @@ export function relatedRootIds(item:RootItem):string[]{
  if(item.kind!=='word'||['mutilation','endoscopy'].includes(item.term))return [];
  if(item.term==='hepatic')return ['root-hepato']; // hepat- + -ic, not the lesson's -tic distractor.
  const ids=new Set<string>();
+ if(!item.sources.length)return [...item.families];
  for(const source of item.sources){
   if(source.breakdown.includes('构词练习')){for(const id of item.families)ids.add(id);continue;}
   for(const part of source.breakdown.split('+').map(p=>p.trim())){

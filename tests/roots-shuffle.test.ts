@@ -57,7 +57,7 @@ test('shuffle scopes stay separate and listening includes only existing recordin
   if(skill==='listening')assert(p.remaining.every(hasRecording));
  }
  assert.equal(Object.keys(state.shufflePasses!).length,4);assert.equal(state.events.length,0);assert.deepEqual(state.cards,{});
- assert(!rootsActionSchema.safeParse({...start(),filter:{...filter,unit:1}}).success);
+ assert(!rootsActionSchema.safeParse({...start(),filter:{...filter,unit:7}}).success);
 });
 
 test('shuffle starts rebase safely, are idempotent, and do not disguise a backup restore',()=>{
@@ -73,7 +73,7 @@ test('shuffle starts rebase safely, are idempotent, and do not disguise a backup
 
 test('invalid pass snapshots cannot inject out-of-scope items, duplicates or future offsets',()=>{
  const state=applyRootsAction(emptyRoots(),start(),now),key=shuffleKey(filter),pass=state.shufflePasses![key];
- for(const bad of [{...pass,ids:['word-abdominal']},{...pass,ids:[pass.ids[0],pass.ids[0]]},{...pass,afterEvent:1}])assert(!rootsStateSchema.safeParse({...state,shufflePasses:{[key]:bad}}).success);
+ for(const bad of [{...pass,ids:['word-not-in-catalog']},{...pass,ids:[pass.ids[0],pass.ids[0]]},{...pass,afterEvent:1}])assert(!rootsStateSchema.safeParse({...state,shufflePasses:{[key]:bad}}).success);
 });
 
 test('missed and incomplete items recur after five distinct other answers, never on planned gaps alone',()=>{

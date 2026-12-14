@@ -31,3 +31,11 @@
 - 发布脚本：`deploy/deploy-keyboard-20261214.sh`。第一次运行因临时验证服务名沿用旧名而在切换前停止，线上未受影响；改名后重跑成功。
 - 只换程序，未替换学习库：切换前后同步版本 1122，答题记录 408 条，卡片 127 张，乱序进度 1 份，payloadUnchanged=true。
 - 服务器备份：`/var/backups/vocabulary-keyboard-20261214/`（initial.sqlite、cutover.sqlite、verification.json）；旧程序保留在 `/var/www/personal-vocabulary-before-keyboard-20261214`。
+
+## 期末词表（2026-12-14）
+
+- 代码提交：2db3b41922140bb3ff2d4f2da311a4dced894631（上一版 52d2141）。
+- 内容：整合《医学英语第1-6单元中英对照词表》384 行、342 个词。新增“期末词表 · 第 1–6 单元”范围（默认）和 Unit 1、Unit 2。答案以词表中文为准，课件写法不同的 61 个词在答案下方保留“课件原文”。第 1–2 单元按词表相邻词的共同成分分为 28 组，词根释义标为补充说明、非课件原文。乱序一遍的上限由 300 项提高到 1000 项。
+- 发布脚本：`deploy/deploy-final-list-20261214.sh`，切换后另经正式站 API 读回学习记录核对。
+- 只换程序，未替换学习库：切换前后同步版本 1250，答题记录 536 条，卡片 167 张，乱序进度 1 份，payloadUnchanged=true；API 读回 1250 / 536 / 167。
+- 服务器备份：`/var/backups/vocabulary-final-list-20261214/`；旧程序保留在 `/var/www/personal-vocabulary-before-final-list-20261214`。

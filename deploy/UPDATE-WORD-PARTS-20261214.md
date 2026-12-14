@@ -23,3 +23,11 @@
 12:10 一次评分请求在用户与服务器之间延迟十余秒才到达（服务器负载约 0.05、无换页，答案最终已保存），页面期间只把按钮置灰、没有任何说明。现在卡片上依次显示“正在保存…”“网络有点慢，还在保存这次回答，不会丢失…”；超时或断线后 1.5 秒用同一答案 ID 自动重试（服务器按幂等处理，不会重复计数），并提供“立即重试”。本地以人为延迟 14 秒的请求验证：自动重试后进入下一题，该答案只记录一次。
 
 程序 commit `ab5ec102c7b612114314dab7ec016c5f22b3a0c0`，脚本 `deploy/deploy-save-status-20261214.sh`。切换前后学习库 revision 均为 933，220 条答题记录、69 张卡片、乱序进度保留，payload 未变（SHA256 `5368e388e6b5ba3e5b41b4cc2edc7dd219098526ea366ac7a37ad2d4f1029b0e`）。服务器快照 `/var/backups/vocabulary-save-status-20261214/`，本机快照 `/Users/lynn/Documents/网页备份/词根词缀/20261214-save-status/`。
+
+## 键盘操作与例词搜索（2026-12-14）
+
+- 代码提交：52d21418307a6a17e10ddf90f5649960d0562ccb（上一版 ab5ec10）。
+- 内容：练习、切换页面、词族浏览、开始练习都可只用键盘完成，按 `?` 查看快捷键；搜索框直接列出匹配的例词（英文或中文释义），回车跳到该词并展开释义。
+- 发布脚本：`deploy/deploy-keyboard-20261214.sh`。第一次运行因临时验证服务名沿用旧名而在切换前停止，线上未受影响；改名后重跑成功。
+- 只换程序，未替换学习库：切换前后同步版本 1122，答题记录 408 条，卡片 127 张，乱序进度 1 份，payloadUnchanged=true。
+- 服务器备份：`/var/backups/vocabulary-keyboard-20261214/`（initial.sqlite、cutover.sqlite、verification.json）；旧程序保留在 `/var/www/personal-vocabulary-before-keyboard-20261214`。
